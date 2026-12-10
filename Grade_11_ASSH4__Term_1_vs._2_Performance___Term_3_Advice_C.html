@@ -1,0 +1,2580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>Grade 11 – ASSH4 General Mathematics Performance &amp; Term 3 Advisory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Semantic tokens */
+      --positive: #2b6e52;
+      --positive-bg: #e8f3ee;
+      --warning: #785008;
+      --warning-bg: #f5e6c4;
+      --error-bg: #fdeceb;
+      --secondary-bg: #e7eff2;
+      --neutral-pill-bg: #ebe8df;
+      --focus: #1f4e5f;
+      --shadow-focus: 0 0 0 2px var(--background), 0 0 0 4px var(--focus);
+      --shadow-hover: 0 4px 14px color-mix(in srgb, var(--on-surface) 7%, transparent);
+
+      /* Type scale (Dashboard) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier Chrome */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--badge-radius);
+      white-space: nowrap;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 72ch;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.125rem 0.375rem;
+      border-radius: var(--badge-radius);
+    }
+
+    /* Callout / Methodology banner */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-md);
+      align-items: center;
+      margin-top: var(--space-md);
+    }
+    .aside-box p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      max-width: 82ch;
+    }
+    .aside-box strong {
+      color: var(--secondary);
+    }
+
+    /* Navigation / Term Switcher */
+    .workspace-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .tab-btn .tab-badge {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .tab-btn[aria-selected="true"] .tab-badge {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--secondary);
+      background: var(--secondary-bg);
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-top: 3px solid var(--secondary);
+    }
+    .kpi-card.accent-gold {
+      border-top-color: var(--primary-container);
+    }
+    .kpi-card.accent-positive {
+      border-top-color: var(--positive);
+    }
+    .kpi-card.accent-warning {
+      border-top-color: var(--warning);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.625rem, 1.35rem + 0.9vw, 2.125rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .delta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.125rem 0.375rem;
+      border-radius: var(--badge-radius);
+    }
+    .delta-up { background: var(--positive-bg); color: var(--positive); }
+    .delta-down { background: var(--error-bg); color: var(--error); }
+    .delta-warn { background: var(--warning-bg); color: var(--warning); }
+    .delta-neutral { background: var(--neutral-pill-bg); color: var(--on-surface-variant); }
+
+    /* Panel Grids (Asymmetric) */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .equal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 330px;
+      margin-top: var(--space-sm);
+    }
+    .chart-box.tall {
+      min-height: 460px;
+    }
+    .chart-box.short {
+      min-height: 270px;
+    }
+
+    .card-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 460px;
+      overflow-y: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: 0.625rem 0.75rem;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th.num, tbody td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    thead th.sortable {
+      cursor: pointer;
+      user-select: none;
+    }
+    thead th.sortable:hover {
+      background: var(--surface-container-high);
+    }
+    tbody td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+    tbody tr:hover {
+      background: var(--surface-container);
+    }
+    tbody tr.clickable-row {
+      cursor: pointer;
+    }
+    tbody tr.row-highlight {
+      background: var(--warning-bg);
+    }
+
+    /* Tags & Status badges */
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      white-space: nowrap;
+    }
+    .tag-advancing { background: var(--secondary-bg); color: var(--secondary); }
+    .tag-benchmarking { background: var(--positive-bg); color: var(--positive); }
+    .tag-connecting { background: var(--positive-bg); color: var(--positive); }
+    .tag-developing { background: var(--warning-bg); color: var(--warning); }
+    .tag-emerging { background: var(--error-bg); color: var(--error); }
+    .tag-gold { background: var(--primary-container); color: var(--on-primary-container); }
+    .tag-neutral { background: var(--neutral-pill-bg); color: var(--on-surface-variant); }
+
+    /* Insight Callouts */
+    .insight-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .insight-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-sm);
+      align-items: start;
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .insight-item:last-child { border-bottom: none; }
+    .insight-item p { margin: 0; font-size: 0.875rem; }
+
+    /* Filters bar for Item Analysis & Student Cards */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 180px;
+    }
+    .field-group label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .field-control {
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+    }
+    select.field-control {
+      padding-right: 2rem;
+    }
+
+    /* Priority Filter Chips */
+    .chip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-chip {
+      min-height: 40px;
+      padding: 0.375rem 0.75rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-chip:hover { background: var(--surface-container); }
+    .filter-chip[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .filter-chip .chip-count {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      padding: 0.05rem 0.35rem;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Student Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .student-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      height: 100%;
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .student-card.is-highlighted {
+      outline: 3px solid var(--primary-container);
+      box-shadow: var(--shadow-hover);
+    }
+    .student-card.tier-urgent { border-top: 4px solid var(--error); }
+    .student-card.tier-bridge { border-top: 4px solid var(--warning); }
+    .student-card.tier-consolidate { border-top: 4px solid var(--positive); }
+    .student-card.tier-advance { border-top: 4px solid var(--secondary); }
+
+    .student-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .student-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      line-height: 1.2;
+      margin: 0.25rem 0 0 0;
+      color: var(--on-surface);
+    }
+    .student-submeta {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+
+    .metrics-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+    }
+    @container (max-width: 340px) {
+      .metrics-pair { grid-template-columns: 1fr; }
+    }
+    .metric-mini {
+      background: var(--surface-container);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .metric-mini-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Progress Track Visual inside card */
+    .progress-track-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .track-bar {
+      position: relative;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .track-fill-t1 {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      background: var(--data-context);
+      opacity: 0.7;
+    }
+    .track-fill-t2 {
+      position: absolute;
+      left: 0; top: 2px; bottom: 2px;
+      background: var(--data-1);
+    }
+    .track-fill-t2.is-drop {
+      background: var(--error);
+    }
+    .track-pass-line {
+      position: absolute;
+      left: 75%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--on-surface);
+      z-index: 2;
+    }
+
+    .advice-block {
+      background: var(--background);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .advice-block.urgent { border-left-color: var(--error); }
+    .advice-block.bridge { border-left-color: var(--warning); }
+    .advice-block.consolidate { border-left-color: var(--positive); }
+    .advice-block h4 {
+      margin: 0 0 4px 0;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+    .advice-block.urgent h4 { color: var(--error); }
+    .advice-block.bridge h4 { color: var(--warning); }
+    .advice-block.consolidate h4 { color: var(--positive); }
+    .advice-block p {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .action-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+    }
+    .action-chip {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Signatories & Sources Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .dossier-footer strong {
+      color: var(--on-surface);
+      display: block;
+    }
+
+    .hidden-panel { display: none; }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .split-grid, .equal-grid {
+        grid-template-columns: 1fr;
+      }
+      .aside-box {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .figure-card, .student-card {
+        padding: var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 420px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">GRADE 11 – ASSH4</span>
+          <span class="dossier-meta">General Mathematics · SY 2026–2027 · Molave Vocational Technical School</span>
+        </div>
+        <span class="dossier-meta">Active Cohort: 31 Learners · Teacher: N. C. Parojinog</span>
+      </div>
+      <h1 class="title">General Mathematics Trimester Performance &amp; Term 3 Advisory</h1>
+      <p class="standfirst">Comparative analytics across Term 1 and Term 2 summative exams (60 items), Bloom’s taxonomy diagnostics, SF9 trimester grades, and individualized Term 3 intervention plans.</p>
+
+      <div class="aside-box" role="note" aria-label="Cohort Exclusion Methodology">
+        <p><strong>Cohort Scope &amp; Exclusion Protocol:</strong> Per advisory directive, <strong>REMONDE, CHRISTINE JHOY (Student #28)</strong> is completely excluded from all class metrics, term comparisons, rankings, and Term 3 advice cards (classified special case under an alternative continuity-of-learning mode). All learner statistics cover the <strong>31 active students</strong> exclusively. Note: Item-level difficulty (DF) and discrimination (DX) tables preserve the 32-script source instrument diagnostics where per-student item response matrices are unavailable.</p>
+        <span class="status-tag tag-gold">n = 31 Active Cohort</span>
+      </div>
+    </header>
+
+    <!-- VIEW NAVIGATION -->
+    <nav class="workspace-nav" aria-label="Dashboard term views">
+      <div class="tab-group" role="tablist" aria-label="Performance Views">
+        <button class="tab-btn" role="tab" id="tab-compare" aria-selected="true" onclick="switchView('compare')">
+          <i data-lucide="git-compare-arrows" aria-hidden="true" style="width:16px;height:16px;"></i>
+          Term 1 vs. Term 2 Comparison
+          <span class="tab-badge">Δ +18.8%p</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-term1" aria-selected="false" onclick="switchView('term1')">
+          <i data-lucide="file-bar-chart" aria-hidden="true" style="width:16px;height:16px;"></i>
+          Term 1 Deep Dive
+          <span class="tab-badge">53.6% MPS</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-term2" aria-selected="false" onclick="switchView('term2')">
+          <i data-lucide="trending-up" aria-hidden="true" style="width:16px;height:16px;"></i>
+          Term 2 Deep Dive
+          <span class="tab-badge">72.4% MPS</span>
+        </button>
+      </div>
+      <button class="jump-btn" type="button" onclick="scrollToAdvisory()">
+        <i data-lucide="users" aria-hidden="true" style="width:16px;height:16px;"></i>
+        Jump to 31 Term 3 Advice Cards
+      </button>
+    </nav>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 1: TERM 1 VS TERM 2 COMPARISON                          -->
+    <!-- ============================================================ -->
+    <section id="view-compare" aria-labelledby="tab-compare">
+      <div class="kpi-grid" id="compare-kpis"></div>
+
+      <div class="split-grid" style="margin-top: var(--space-lg);">
+        <article class="figure-card">
+          <div class="card-header-row">
+            <div>
+              <span class="mono-label">01 · Trajectory Across 31 Learners</span>
+              <h2 class="card-title">Term 1 vs. Term 2 Exam Mastery (%)</h2>
+            </div>
+            <span class="mono-label">Click any bar to inspect student card</span>
+          </div>
+          <p style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);">28 of 31 learners improved by +4 to +24 raw points; 3 learners regressed (Paculba −15 pts, Vargas −11 pts, Roble −1 pt). Dashed marker denotes the 75% DepEd passing threshold (45/60).</p>
+          <div class="chart-box tall">
+            <canvas id="chart-compare-students" aria-label="Paired bar chart comparing Term 1 and Term 2 exam percentages for all 31 active students"></canvas>
+          </div>
+        </article>
+
+        <div style="display:grid; gap: var(--space-lg);">
+          <article class="figure-card">
+            <div class="card-header-row">
+              <div>
+                <span class="mono-label">02 · Proficiency Tier Migration</span>
+                <h2 class="card-title">Exam vs. SF9 Grade Bands (n = 31)</h2>
+              </div>
+            </div>
+            <div class="chart-box short">
+              <canvas id="chart-compare-bands" aria-label="Grouped bar chart showing student counts across proficiency tiers for T1 Exam, T2 Exam, T1 SF9, and T2 SF9"></canvas>
+            </div>
+          </article>
+
+          <article class="figure-card">
+            <div class="card-header-row">
+              <div>
+                <span class="mono-label">03 · Key Diagnostic Takeaways</span>
+                <h2 class="card-title">Why Exam Mastery Still Trails SF9</h2>
+              </div>
+            </div>
+            <ul class="insight-list" id="compare-insights"></ul>
+          </article>
+        </div>
+      </div>
+
+      <div class="equal-grid" style="margin-top: var(--space-lg);">
+        <article class="figure-card">
+          <div class="card-header-row">
+            <div>
+              <span class="mono-label">04 · Cognitive Demand Shift</span>
+              <h2 class="card-title">Bloom’s Taxonomy: T1 vs. T2 Exam Design &amp; Accuracy</h2>
+            </div>
+          </div>
+          <p style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);">Term 1 balanced all six cognitive levels (including 10 Creating items). Term 2 concentrated 48.3% of items (29/60) in Applying—where class accuracy dropped to 63.5% due to 5 zero-correct items.</p>
+          <div class="chart-box">
+            <canvas id="chart-compare-bloom" aria-label="Grouped bar chart comparing Bloom's taxonomy accuracy between Term 1 and Term 2"></canvas>
+          </div>
+        </article>
+
+        <article class="figure-card">
+          <div class="card-header-row">
+            <div>
+              <span class="mono-label">05 · Term 2 Cross-Section Benchmark</span>
+              <h2 class="card-title">ASSH4 vs. ASSH5 &amp; TECHPRO2 (SF9 General Math)</h2>
+            </div>
+            <span class="status-tag tag-benchmarking">Top Section</span>
+          </div>
+          <p style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);">Excluding Student #28 lifts ASSH4’s Term 2 SF9 mean from 90.31 (96.9% pass) to <strong>90.84 (100.0% pass, 25 Advancing)</strong>, extending its lead over ASSH5 (85.50) and TECHPRO2 (83.66).</p>
+          <div class="chart-box short">
+            <canvas id="chart-cross-section" aria-label="Bar chart comparing Term 2 SF9 mean grades across Grade 11 ASSH4, ASSH5, and TECHPRO2"></canvas>
+          </div>
+          <div class="table-wrap" style="margin-top:var(--space-md); max-height:none;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Section (Term 2 SF9)</th>
+                  <th class="num">n</th>
+                  <th class="num">Mean</th>
+                  <th class="num">Range</th>
+                  <th class="num">Advancing (90+)</th>
+                  <th class="num">Pass Rate</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-highlight">
+                  <td><strong>G11 – ASSH4 (Adjusted)</strong></td>
+                  <td class="num">31</td>
+                  <td class="num">90.84</td>
+                  <td class="num">83–94</td>
+                  <td class="num">25 (80.6%)</td>
+                  <td class="num">100.0%</td>
+                </tr>
+                <tr>
+                  <td>G11 – ASSH4 (Source Report)</td>
+                  <td class="num">32</td>
+                  <td class="num">90.31</td>
+                  <td class="num">74–94</td>
+                  <td class="num">25 (78.1%)</td>
+                  <td class="num">96.9%</td>
+                </tr>
+                <tr>
+                  <td>G11 – ASSH5</td>
+                  <td class="num">32</td>
+                  <td class="num">85.50</td>
+                  <td class="num">80–93</td>
+                  <td class="num">4 (12.5%)</td>
+                  <td class="num">100.0%</td>
+                </tr>
+                <tr>
+                  <td>G11 – TECHPRO2</td>
+                  <td class="num">29</td>
+                  <td class="num">83.66</td>
+                  <td class="num">60–91</td>
+                  <td class="num">3 (10.3%)</td>
+                  <td class="num">96.6%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 2: TERM 1 DEEP DIVE                                     -->
+    <!-- ============================================================ -->
+    <section id="view-term1" class="hidden-panel" aria-labelledby="tab-term1">
+      <div class="kpi-grid" id="term1-kpis"></div>
+
+      <div class="split-grid" style="margin-top: var(--space-lg);">
+        <article class="figure-card">
+          <div class="card-header-row">
+            <div>
+              <span class="mono-label">Term 1 · Score Distribution (n = 31)</span>
+              <h2 class="card-title">Student Exam Scores Ranked (Out of 60 Items)</h2>
+            </div>
+            <span class="status-tag tag-emerging">Only 1 Passed (≥75%)</span>
+          </div>
+          <div class="chart-box tall">
+            <canvas id="chart-t1-students" aria-label="Horizontal bar chart of Term 1 exam scores for 31 active students"></canvas>
+          </div>
+        </article>
+
+        <div style="display:grid; gap: var(--space-lg);">
+          <article class="figure-card">
+            <div class="card-header-row">
+              <div>
+                <span class="mono-label">Term 1 · Cognitive Profile</span>
+                <h2 class="card-title">Bloom’s Level Mean Difficulty (60 Items)</h2>
+              </div>
+            </div>
+            <div class="chart-box short">
+              <canvas id="chart-t1-bloom" aria-label="Bar chart of Term 1 mean difficulty across six Bloom's taxonomy levels"></canvas>
+            </div>
+          </article>
+
+          <article class="figure-card">
+            <div class="card-header-row">
+              <div>
+                <span class="mono-label">Term 1 · Item Quality Audit</span>
+                <h2 class="card-title">Difficulty vs. Discrimination (DX)</h2>
+              </div>
+              <span class="status-tag tag-connecting">60/60 DF in 20–90%</span>
+            </div>
+            <p style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);">All 60 items fell inside the acceptable 20–90% difficulty band (56 Moderate, 2 Easy, 2 Difficult: #21 at 34.4%, #32 at 37.5%). However, <strong>7 items recorded negative DX</strong> (Flawed: #1, #2, #15, #29, #43, #47, #49) and <strong>8 had zero DX</strong> (Poor).</p>
+            <div class="chart-box short">
+              <canvas id="chart-t1-quality" aria-label="Bar chart of Term 1 item discrimination quality counts"></canvas>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <article class="figure-card" style="margin-top: var(--space-lg);">
+        <div class="card-header-row">
+          <div>
+            <span class="mono-label">Term 1 · Complete Records</span>
+            <h2 class="card-title">Student Performance &amp; 60-Item Diagnostics</h2>
+          </div>
+          <div class="chip-bar">
+            <button type="button" class="filter-chip" id="t1-subtab-students" aria-pressed="true" onclick="switchT1Table('students')">31 Students Ledger</button>
+            <button type="button" class="filter-chip" id="t1-subtab-items" aria-pressed="false" onclick="switchT1Table('items')">60-Item Analysis</button>
+          </div>
+        </div>
+        <div id="t1-item-filters" class="controls-row hidden-panel" style="margin-bottom: var(--space-md);">
+          <div class="field-group">
+            <label for="t1-filter-bloom">Bloom’s Level</label>
+            <select id="t1-filter-bloom" class="field-control" onchange="renderT1ItemsTable()">
+              <option value="all">All Levels (60)</option>
+              <option value="Remembering">Remembering</option>
+              <option value="Understanding">Understanding</option>
+              <option value="Applying">Applying</option>
+              <option value="Analyzing">Analyzing</option>
+              <option value="Evaluating">Evaluating</option>
+              <option value="Creating">Creating</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="t1-filter-quality">Discrimination Quality</label>
+            <select id="t1-filter-quality" class="field-control" onchange="renderT1ItemsTable()">
+              <option value="all">All Qualities</option>
+              <option value="Excellent">Excellent (DX ≥ 0.30)</option>
+              <option value="Good">Good (DX 0.20–0.29)</option>
+              <option value="Fair">Fair (DX 0.10–0.19)</option>
+              <option value="Poor">Poor (DX 0.00)</option>
+              <option value="Flawed">Flawed (DX &lt; 0.00)</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap" id="t1-table-container"></div>
+      </article>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 3: TERM 2 DEEP DIVE                                     -->
+    <!-- ============================================================ -->
+    <section id="view-term2" class="hidden-panel" aria-labelledby="tab-term2">
+      <div class="kpi-grid" id="term2-kpis"></div>
+
+      <div class="split-grid" style="margin-top: var(--space-lg);">
+        <article class="figure-card">
+          <div class="card-header-row">
+            <div>
+              <span class="mono-label">Term 2 · Score Distribution (n = 31)</span>
+              <h2 class="card-title">Student Exam Scores Ranked (Out of 60 Items)</h2>
+            </div>
+            <span class="status-tag tag-connecting">18 Passed (58.1%)</span>
+          </div>
+          <div class="chart-box tall">
+            <canvas id="chart-t2-students" aria-label="Horizontal bar chart of Term 2 exam scores for 31 active students"></canvas>
+          </div>
+        </article>
+
+        <div style="display:grid; gap: var(--space-lg);">
+          <article class="figure-card">
+            <div class="card-header-row">
+              <div>
+                <span class="mono-label">Term 2 · Whole-Class Bloom’s Mastery</span>
+                <h2 class="card-title">Accuracy (%) vs. Item Share by Domain</h2>
+              </div>
+            </div>
+            <div class="chart-box short">
+              <canvas id="chart-t2-bloom" aria-label="Bar chart of Term 2 Bloom's accuracy percentages"></canvas>
+            </div>
+          </article>
+
+          <article class="figure-card">
+            <div class="card-header-row">
+              <div>
+                <span class="mono-label">Term 2 · Item Validity Alert</span>
+                <h2 class="card-title">19 Flagged Items (8 Near-Zero, 11 Too Easy)</h2>
+              </div>
+              <span class="status-tag tag-developing">19 / 60 Needs Review</span>
+            </div>
+            <p style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);">Five items scored <strong>0/32 correct (0.0%)</strong> (#25, #27, #46, #50, #52) and three scored <strong>1–2/32</strong> (#28, #43, #60), heavily depressing student totals. Meanwhile, 11 items exceeded 90% DF and Item 18 showed <strong>−0.33 DX (Flawed)</strong>.</p>
+            <div class="chart-box short">
+              <canvas id="chart-t2-difficulty" aria-label="Bar chart of Term 2 item difficulty distribution"></canvas>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <article class="figure-card" style="margin-top: var(--space-lg);">
+        <div class="card-header-row">
+          <div>
+            <span class="mono-label">Term 2 · Complete Records</span>
+            <h2 class="card-title">Student Performance &amp; 60-Item Diagnostics</h2>
+          </div>
+          <div class="chip-bar">
+            <button type="button" class="filter-chip" id="t2-subtab-students" aria-pressed="true" onclick="switchT2Table('students')">31 Students Ledger</button>
+            <button type="button" class="filter-chip" id="t2-subtab-items" aria-pressed="false" onclick="switchT2Table('items')">60-Item Analysis</button>
+          </div>
+        </div>
+        <div id="t2-item-filters" class="controls-row hidden-panel" style="margin-bottom: var(--space-md);">
+          <div class="field-group">
+            <label for="t2-filter-bloom">Bloom’s Level</label>
+            <select id="t2-filter-bloom" class="field-control" onchange="renderT2ItemsTable()">
+              <option value="all">All Levels (60)</option>
+              <option value="Remembering">Remembering (12)</option>
+              <option value="Understanding">Understanding (9)</option>
+              <option value="Applying">Applying (29)</option>
+              <option value="Analyzing">Analyzing (6)</option>
+              <option value="Evaluating">Evaluating (4)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="t2-filter-diff">Difficulty Interpretation</label>
+            <select id="t2-filter-diff" class="field-control" onchange="renderT2ItemsTable()">
+              <option value="all">All Interpretations</option>
+              <option value="Too Difficult">Too Difficult (0–19%)</option>
+              <option value="Moderate">Moderate (20–69%)</option>
+              <option value="Easy">Easy (70–90%)</option>
+              <option value="Too Easy">Too Easy (&gt;90%)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="t2-filter-quality">Discrimination Quality</label>
+            <select id="t2-filter-quality" class="field-control" onchange="renderT2ItemsTable()">
+              <option value="all">All Qualities</option>
+              <option value="Excellent">Excellent</option>
+              <option value="Good">Good</option>
+              <option value="Fair">Fair</option>
+              <option value="Poor">Poor</option>
+              <option value="Flawed">Flawed</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap" id="t2-table-container"></div>
+      </article>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- INDIVIDUAL PROGRESS & TERM 3 ADVICE CARDS (31 STUDENTS)      -->
+    <!-- ============================================================ -->
+    <section id="advisory-section" aria-labelledby="advisory-heading" style="margin-top: var(--space-md);">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">TERM 3 ADVISORY</span>
+          <span class="dossier-meta">Individual Progress &amp; Intervention Plans · 31 Active Learners</span>
+        </div>
+        <span class="dossier-meta" id="advisory-count-label">Showing 31 of 31 students</span>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:var(--space-sm); margin-bottom:var(--space-md);">
+        <div>
+          <h2 class="section-heading" id="advisory-heading">Individual Progress &amp; Term 3 Advice Cards</h2>
+          <p style="margin:var(--space-xs) 0 0 0; color:var(--on-surface-variant); max-width:74ch;">Each card synthesizes Term 1 → Term 2 exam trajectory, SF9 General Mathematics trimester grade alignment, and targeted Term 3 priorities calibrated to the Term 2 Applying bottleneck (63.5% class accuracy).</p>
+        </div>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="controls-row" style="margin-bottom: var(--space-md);">
+        <div class="field-group" style="flex: 2 1 240px;">
+          <label for="student-search">Search Student Name</label>
+          <input id="student-search" class="field-control" type="search" placeholder="Type surname or first name…" oninput="renderAdvisoryCards()">
+        </div>
+        <div class="field-group">
+          <label for="filter-trajectory">T1 → T2 Exam Trajectory</label>
+          <select id="filter-trajectory" class="field-control" onchange="renderAdvisoryCards()">
+            <option value="all">All Trajectories (31)</option>
+            <option value="surge">Major Surge (+15 pts or more)</option>
+            <option value="steady">Steady Gain (+1 to +14 pts)</option>
+            <option value="regressed">Regressed (Negative Delta)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="sort-students">Sort Cards By</label>
+          <select id="sort-students" class="field-control" onchange="renderAdvisoryCards()">
+            <option value="priority">Term 3 Priority (Urgent First)</option>
+            <option value="t2-desc">Term 2 Exam % (High → Low)</option>
+            <option value="t2-asc">Term 2 Exam % (Low → High)</option>
+            <option value="delta-desc">T1→T2 Gain (Largest First)</option>
+            <option value="gap-desc">SF9 vs. Exam Gap (Largest First)</option>
+            <option value="name">Alphabetical (A → Z)</option>
+          </select>
+        </div>
+        <div class="field-group" style="flex: 0 1 auto;">
+          <label for="view-mode-select">Display Layout</label>
+          <select id="view-mode-select" class="field-control" onchange="renderAdvisoryCards()">
+            <option value="cards">Advisory Cards (Grid)</option>
+            <option value="matrix">Compact Matrix Table</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Priority Tier Filter Chips -->
+      <div class="chip-bar" id="tier-chips" style="margin-bottom: var(--space-lg);" role="group" aria-label="Filter by Term 3 Priority Tier"></div>
+
+      <!-- Cards or Matrix Container -->
+      <div id="advisory-output"></div>
+    </section>
+
+    <!-- FOOTER / SIGNATORIES & SOURCES -->
+    <footer class="dossier-footer">
+      <div>
+        <span class="mono-label">Prepared &amp; Submitted By</span>
+        <strong>Neljohn C. Parojinog</strong>
+        <span>Teacher VI / Grade 11 – ASSH4 Adviser</span>
+      </div>
+      <div>
+        <span class="mono-label">Reviewed &amp; Checked By</span>
+        <strong>Jessa Lynn O. Mortola / Grace M. Forniz</strong>
+        <span>Mathematics Dept. Head Designate / SHS Dept. Head</span>
+      </div>
+      <div>
+        <span class="mono-label">Approved By</span>
+        <strong>Luther D. Castelo, EdD</strong>
+        <span>School Principal IV · Molave Vocational Technical School</span>
+      </div>
+      <div>
+        <span class="mono-label">Source Records (DO 015, s. 2026 Compliant)</span>
+        <strong>ClassRecordCIES v3.0 / v3.0.4 &amp; SF9 Trimester Mastersheet</strong>
+        <span>T1 &amp; T2 MPS Reports, 60-Item Analyses, T2 Cross-Section Comparison, SY 2026–2027 SF9</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. VERIFIED SOURCE DATA (31 ACTIVE STUDENTS; #28 REMONDE EXCLUDED)
+    // =========================================================================
+    const STUDENTS = [
+      { id: 1,  origNo: 1,  name: `ADLAON, VINCE KENNETH`, middle: `QUIDLAT`, t1Score: 31, t2Score: 48, sf9T1: 85, sf9T2: 90, sf9AllT1: 87.6, sf9AllT2: 87.7, mabKomT2: 76, genSciT2: 90, note: `Strong +17 pt exam breakthrough from Emerging (51.7%) into Benchmarking (80.0%). Maintain momentum while checking Mabisang Komunikasyon (86→76) workload balance.` },
+      { id: 2,  origNo: 2,  name: `BERMEJO, JAN KARL`, middle: ``, t1Score: 20, t2Score: 43, sf9T1: 84, sf9T2: 91, sf9AllT1: 86.3, sf9AllT2: 86.9, mabKomT2: 76, genSciT2: 89, note: `Massive +23 pt recovery (+38.3%p), rising from 33.3% to 71.7%. Finished just 2 items short of the 75% passing line while earning 91 in SF9 GenMath.` },
+      { id: 3,  origNo: 3,  name: `LLOPEZ, DAVID GABRIEL`, middle: `ESTILLORE`, t1Score: 20, t2Score: 44, sf9T1: 88, sf9T2: 89, sf9AllT1: 89.1, sf9AllT2: 87.0, mabKomT2: 76, genSciT2: 94, note: `Largest raw gain in the class (+24 pts, +40.0%p), surging from 33.3% to 73.3%—only 1 item shy of passing.` },
+      { id: 4,  origNo: 4,  name: `MACMOD, AHSAN`, middle: `ADAP`, t1Score: 29, t2Score: 46, sf9T1: 86, sf9T2: 88, sf9AllT1: 87.6, sf9AllT2: 86.4, mabKomT2: 75, genSciT2: 91, note: `Climbed +17 pts from Emerging (48.3%) to Connecting/Passed (76.7%). SF9 GenMath improved steadily (86→88).` },
+      { id: 5,  origNo: 5,  name: `MAGBANUA, JOHN VERGEL`, middle: `LABAJO`, t1Score: 31, t2Score: 51, sf9T1: 86, sf9T2: 93, sf9AllT1: 90.7, sf9AllT2: 90.7, mabKomT2: 82, genSciT2: 93, note: `Top Term 2 exam scorer in ASSH4 (51/60, 85.0%), gaining +20 pts over Term 1 and lifting SF9 GenMath to 93.` },
+      { id: 6,  origNo: 6,  name: `ORTE, SAMUEL III`, middle: `REMEDIOS`, t1Score: 22, t2Score: 40, sf9T1: 85, sf9T2: 93, sf9AllT1: 87.6, sf9AllT2: 87.7, mabKomT2: 78, genSciT2: 91, note: `Strong +18 pt exam gain (36.7%→66.7%), yet a 26.3-point gap remains between his 93 SF9 GenMath grade and his 66.7% exam score.` },
+      { id: 7,  origNo: 7,  name: `SEVILLE, JAZEN`, middle: `DOROMAL`, t1Score: 36, t2Score: 46, sf9T1: 85, sf9T2: 90, sf9AllT1: 87.7, sf9AllT2: 86.9, mabKomT2: 77, genSciT2: 92, note: `Converted a 60.0% T1 base into a solid 76.7% pass (+10 pts) and moved into Advancing on SF9 (85→90).` },
+      { id: 8,  origNo: 8,  name: `YABO, VINCENT KYLE`, middle: `LUNA`, t1Score: 34, t2Score: 47, sf9T1: 87, sf9T2: 92, sf9AllT1: 90.3, sf9AllT2: 90.6, mabKomT2: 85, genSciT2: 92, note: `Consistent cross-subject performer (SF9 90.6 avg) who added +13 exam points to reach 78.3% (Connecting).` },
+      { id: 9,  origNo: 9,  name: `ACOSTA, AMBER TEFFAMAE`, middle: `ORTEZ`, t1Score: 32, t2Score: 50, sf9T1: 89, sf9T2: 93, sf9AllT1: 88.6, sf9AllT2: 87.3, mabKomT2: 77, genSciT2: 92, note: `Jumped +18 pts (53.3%→83.3%) into the top tier of Benchmarking scorers, matching her 93 SF9 mastery.` },
+      { id: 10, origNo: 10, name: `ALISER, STACY MARIAE`, middle: `PANCHO`, t1Score: 32, t2Score: 39, sf9T1: 87, sf9T2: 90, sf9AllT1: 90.9, sf9AllT2: 90.7, mabKomT2: 81, genSciT2: 95, note: `Smallest gain among Developing learners (+7 pts to 65.0%), leaving a 25-point gap below her 90 SF9 GenMath and 95 GenSci.` },
+      { id: 11, origNo: 11, name: `BACACAO, ALEIA`, middle: `ETOG`, t1Score: 40, t2Score: 50, sf9T1: 90, sf9T2: 93, sf9AllT1: 88.6, sf9AllT2: 86.7, mabKomT2: 75, genSciT2: 92, note: `Consistently high achiever across both terms (66.7%→83.3% exam; 90→93 SF9), ready for Term 3 extension tasks.` },
+      { id: 12, origNo: 13, name: `BALUCOS, AVRIEL ROSE`, middle: `NACALABAN`, t1Score: 27, t2Score: 33, sf9T1: 84, sf9T2: 89, sf9AllT1: 85.7, sf9AllT2: 86.0, mabKomT2: 80, genSciT2: 82, note: `Improved +6 pts (45.0%→55.0%) but remains in the Emerging band (12 items below passing), contrasting with an 89 SF9 grade.` },
+      { id: 13, origNo: 12, name: `BAÑAS, RHEA LOURINE`, middle: `MAGHANOY`, t1Score: 32, t2Score: 45, sf9T1: 84, sf9T2: 92, sf9AllT1: 88.9, sf9AllT2: 90.0, mabKomT2: 80, genSciT2: 92, note: `Cleared the exact 75.0% passing threshold (+13 pts) and boosted SF9 GenMath by +8 points (84→92).` },
+      { id: 14, origNo: 14, name: `CALIAO, KRISTY LEE`, middle: `COMALING`, t1Score: 33, t2Score: 50, sf9T1: 84, sf9T2: 92, sf9AllT1: 88.9, sf9AllT2: 88.9, mabKomT2: 81, genSciT2: 91, note: `Strong +17 pt leap (55.0%→83.3%) alongside a +8 SF9 gain (84→92), demonstrating effective Term 2 remediation.` },
+      { id: 15, origNo: 15, name: `CAMIGUING, ALTHEA KITH`, middle: `MALUGAO`, t1Score: 28, t2Score: 49, sf9T1: 85, sf9T2: 91, sf9AllT1: 88.6, sf9AllT2: 86.7, mabKomT2: 76, genSciT2: 90, note: `Surged +21 pts (+35.0%p) from 46.7% Emerging to 81.7% Benchmarking, one of the sharpest turnarounds in ASSH4.` },
+      { id: 16, origNo: 16, name: `CASAS, PRECIOUS LARA`, middle: `BOLOTAOLO`, t1Score: 37, t2Score: 44, sf9T1: 89, sf9T2: 90, sf9AllT1: 88.9, sf9AllT2: 88.9, mabKomT2: 80, genSciT2: 92, note: `Consistent upper-middle learner (61.7%→73.3%) who missed the 75% exam cut-off by just 1 item despite 90 SF9.` },
+      { id: 17, origNo: 17, name: `DELA CERNA, ARVENA MARIE`, middle: ``, t1Score: 38, t2Score: 46, sf9T1: 88, sf9T2: 93, sf9AllT1: 89.4, sf9AllT2: 90.4, mabKomT2: 86, genSciT2: 95, note: `Steady +8 pt gain to 76.7% (Passed) paired with 93 SF9 GenMath and strong cross-subject consistency (90.4 avg).` },
+      { id: 18, origNo: 18, name: `DIAN, SHAIRA`, middle: `JORGE`, t1Score: 32, t2Score: 44, sf9T1: 89, sf9T2: 91, sf9AllT1: 91.9, sf9AllT2: 92.3, mabKomT2: 88, genSciT2: 96, note: `Added +12 pts to reach 73.3% (1 item short of passing) despite elite all-subject SF9 performance (92.3 avg, 96 GenSci).` },
+      { id: 19, origNo: 19, name: `DIZON, ATHENA MARIE`, middle: `CARBAJOSA`, t1Score: 16, t2Score: 20, sf9T1: 81, sf9T2: 83, sf9AllT1: 84.6, sf9AllT2: 83.0, mabKomT2: 75, genSciT2: 82, note: `Lowest exam scores in both terms (26.7%→33.3%) and lowest SF9 GenMath (81→83). Needs foundational re-teaching and weekly guided practice.` },
+      { id: 20, origNo: 20, name: `EMBUSCADO, AUDREY NICOLE`, middle: `VARGAS`, t1Score: 31, t2Score: 45, sf9T1: 84, sf9T2: 93, sf9AllT1: 89.9, sf9AllT2: 89.7, mabKomT2: 80, genSciT2: 91, note: `Gained +14 exam points to hit 75.0% (Passed) while recording the highest SF9 GenMath jump (+9, 84→93).` },
+      { id: 21, origNo: 21, name: `JOROLAN, ZYRIELANNE`, middle: `NOYNAY`, t1Score: 34, t2Score: 44, sf9T1: 87, sf9T2: 91, sf9AllT1: 89.4, sf9AllT2: 89.0, mabKomT2: 81, genSciT2: 91, note: `Gained +10 pts to reach 73.3% (1 item shy of 75%) alongside solid 91 SF9 GenMath mastery.` },
+      { id: 22, origNo: 22, name: `MAGHANOY, LAIKA`, middle: `MONTEFALCON`, t1Score: 34, t2Score: 49, sf9T1: 88, sf9T2: 94, sf9AllT1: 90.4, sf9AllT2: 90.4, mabKomT2: 83, genSciT2: 93, note: `Earned the highest SF9 GenMath grade in the section (94) and jumped +15 exam points to 81.7% (Benchmarking).` },
+      { id: 23, origNo: 23, name: `MANAYAN, GREMAILA`, middle: `SUPERABLE`, t1Score: 31, t2Score: 49, sf9T1: 85, sf9T2: 92, sf9AllT1: 87.4, sf9AllT2: 88.3, mabKomT2: 80, genSciT2: 88, note: `Climbed +18 pts (+30.0%p) from 51.7% to 81.7% (Benchmarking) and lifted SF9 GenMath from 85 to 92.` },
+      { id: 24, origNo: 24, name: `MOLEJON, ELLEN MAE`, middle: `ALAGENIO`, t1Score: 40, t2Score: 47, sf9T1: 89, sf9T2: 91, sf9AllT1: 87.9, sf9AllT2: 87.0, mabKomT2: 77, genSciT2: 92, note: `Built steadily on a 66.7% T1 score to pass T2 at 78.3% (+7 pts), maintaining Advancing SF9 performance (91).` },
+      { id: 25, origNo: 25, name: `PACULBA, JHONAH JANE`, middle: `BESANDRE`, t1Score: 38, t2Score: 23, sf9T1: 89, sf9T2: 87, sf9AllT1: 91.6, sf9AllT2: 90.4, mabKomT2: 84, genSciT2: 92, note: `Sharpest negative reversal in ASSH4: exam fell −15 pts (63.3%→38.3%) and she is the sole active student whose SF9 GenMath dropped (89→87).` },
+      { id: 26, origNo: 26, name: `PRIETO, ALLYSSA JESHELLE`, middle: `DEL SOCCORO`, t1Score: 31, t2Score: 45, sf9T1: 88, sf9T2: 92, sf9AllT1: 90.9, sf9AllT2: 92.0, mabKomT2: 88, genSciT2: 94, note: `Gained +14 pts to hit 75.0% (Passed) with high cross-subject strength (92.0 SF9 average).` },
+      { id: 27, origNo: 27, name: `QUEZON, RHEA MAE`, middle: `NENEIL`, t1Score: 39, t2Score: 49, sf9T1: 89, sf9T2: 93, sf9AllT1: 89.3, sf9AllT2: 88.7, mabKomT2: 80, genSciT2: 93, note: `Advanced +10 pts from 65.0% Developing to 81.7% Benchmarking, supported by a 93 SF9 GenMath grade.` },
+      { id: 28, origNo: 29, name: `ROBLE, JHAMAIKAH ZNEIL`, middle: `TAPINIT`, t1Score: 45, t2Score: 44, sf9T1: 90, sf9T2: 91, sf9AllT1: 92.1, sf9AllT2: 92.9, mabKomT2: 90, genSciT2: 96, note: `Sole Term 1 exam passer (75.0%), slipped by 1 item in Term 2 to 73.3% despite ranking #1 overall in SF9 (92.9 avg).` },
+      { id: 29, origNo: 30, name: `URSABIA, ANGEL FAITH`, middle: `UNTAG`, t1Score: 34, t2Score: 50, sf9T1: 86, sf9T2: 91, sf9AllT1: 89.3, sf9AllT2: 87.7, mabKomT2: 78, genSciT2: 91, note: `Added +16 pts to jump from 56.7% to 83.3% (Benchmarking), aligning her exam mastery with her 91 SF9 grade.` },
+      { id: 30, origNo: 31, name: `VARGAS, ELLYSA MAE`, middle: `BASIT`, t1Score: 34, t2Score: 23, sf9T1: 87, sf9T2: 88, sf9AllT1: 88.4, sf9AllT2: 87.0, mabKomT2: 80, genSciT2: 86, note: `Regressed −11 pts on the exam (56.7%→38.3%) even as SF9 nudged 87→88, signaling severe test-execution or Applying-domain fragility.` },
+      { id: 31, origNo: 32, name: `WAMINAL, DAPHNIE SOPHIA MAEVE`, middle: ``, t1Score: 36, t2Score: 44, sf9T1: 85, sf9T2: 90, sf9AllT1: 89.4, sf9AllT2: 88.6, mabKomT2: 81, genSciT2: 90, note: `Gained +8 pts to reach 73.3% (1 item shy of 75%) and climbed +5 in SF9 to reach Advancing (90).` }
+    ];
+
+    // Term 1 60-item diagnostics (from Item Analysis Term 1 Gen Math Exam G11ASSH4 neljohn.pdf)
+    const T1_ITEMS = [
+      { item: 1, bloom: `Understanding`, correct: 21, df: 65.6, interp: `Moderate`, dx: -0.22, quality: `Flawed` },
+      { item: 2, bloom: `Remembering`, correct: 17, df: 53.1, interp: `Moderate`, dx: -0.22, quality: `Flawed` },
+      { item: 3, bloom: `Applying`, correct: 20, df: 62.5, interp: `Moderate`, dx: 0.44, quality: `Excellent` },
+      { item: 4, bloom: `Analyzing`, correct: 16, df: 50.0, interp: `Moderate`, dx: 0.33, quality: `Excellent` },
+      { item: 5, bloom: `Evaluating`, correct: 14, df: 43.8, interp: `Moderate`, dx: 0.33, quality: `Excellent` },
+      { item: 6, bloom: `Creating`, correct: 15, df: 46.9, interp: `Moderate`, dx: 0.11, quality: `Fair` },
+      { item: 7, bloom: `Understanding`, correct: 18, df: 56.3, interp: `Moderate`, dx: 0.11, quality: `Fair` },
+      { item: 8, bloom: `Remembering`, correct: 16, df: 50.0, interp: `Moderate`, dx: 0.67, quality: `Excellent` },
+      { item: 9, bloom: `Applying`, correct: 19, df: 59.4, interp: `Moderate`, dx: 0.22, quality: `Good` },
+      { item: 10, bloom: `Analyzing`, correct: 16, df: 50.0, interp: `Moderate`, dx: 0.44, quality: `Excellent` },
+      { item: 11, bloom: `Evaluating`, correct: 16, df: 50.0, interp: `Moderate`, dx: 0.00, quality: `Poor` },
+      { item: 12, bloom: `Creating`, correct: 17, df: 53.1, interp: `Moderate`, dx: 0.44, quality: `Excellent` },
+      { item: 13, bloom: `Understanding`, correct: 22, df: 68.8, interp: `Moderate`, dx: 0.44, quality: `Excellent` },
+      { item: 14, bloom: `Remembering`, correct: 16, df: 50.0, interp: `Moderate`, dx: 0.00, quality: `Poor` },
+      { item: 15, bloom: `Applying`, correct: 19, df: 59.4, interp: `Moderate`, dx: -0.22, quality: `Flawed` },
+      { item: 16, bloom: `Analyzing`, correct: 13, df: 40.6, interp: `Moderate`, dx: 0.00, quality: `Poor` },
+      { item: 17, bloom: `Evaluating`, correct: 22, df: 68.8, interp: `Moderate`, dx: 0.44, quality: `Excellent` },
+      { item: 18, bloom: `Creating`, correct: 16, df: 50.0, interp: `Moderate`, dx: 0.56, quality: `Excellent` },
+      { item: 19, bloom: `Understanding`, correct: 16, df: 50.0, interp: `Moderate`, dx: 0.22, quality: `Good` },
+      { item: 20, bloom: `Remembering`, correct: 21, df: 65.6, interp: `Moderate`, dx: 0.22, quality: `Good` },
+      { item: 21, bloom: `Applying`, correct: 11, df: 34.4, interp: `Difficult`, dx: 0.00, quality: `Poor` },
+      { item: 22, bloom: `Analyzing`, correct: 16, df: 50.0, interp: `Moderate`, dx: 0.67, quality: `Excellent` },
+      { item: 23, bloom: `Evaluating`, correct: 17, df: 53.1, interp: `Moderate`, dx: 0.22, quality: `Good` },
+      { item: 24, bloom: `Creating`, correct: 19, df: 59.4, interp: `Moderate`, dx: 0.00, quality: `Poor` },
+      { item: 25, bloom: `Understanding`, correct: 14, df: 43.8, interp: `Moderate`, dx: 0.44, quality: `Excellent` },
+      { item: 26, bloom: `Remembering`, correct: 19, df: 59.4, interp: `Moderate`, dx: 0.22, quality: `Good` },
+      { item: 27, bloom: `Applying`, correct: 16, df: 50.0, interp: `Moderate`, dx: 0.44, quality: `Excellent` },
+      { item: 28, bloom: `Analyzing`, correct: 17, df: 53.1, interp: `Moderate`, dx: 0.33, quality: `Excellent` },
+      { item: 29, bloom: `Evaluating`, correct: 19, df: 59.4, interp: `Moderate`, dx: -0.11, quality: `Flawed` },
+      { item: 30, bloom: `Creating`, correct: 18, df: 56.3, interp: `Moderate`, dx: 0.33, quality: `Excellent` },
+      { item: 31, bloom: `Understanding`, correct: 13, df: 40.6, interp: `Moderate`, dx: 0.22, quality: `Good` },
+      { item: 32, bloom: `Remembering`, correct: 12, df: 37.5, interp: `Difficult`, dx: 0.00, quality: `Poor` },
+      { item: 33, bloom: `Applying`, correct: 20, df: 62.5, interp: `Moderate`, dx: 0.00, quality: `Poor` },
+      { item: 34, bloom: `Analyzing`, correct: 14, df: 43.8, interp: `Moderate`, dx: 0.33, quality: `Excellent` },
+      { item: 35, bloom: `Evaluating`, correct: 21, df: 65.6, interp: `Moderate`, dx: 0.22, quality: `Good` },
+      { item: 36, bloom: `Creating`, correct: 20, df: 62.5, interp: `Moderate`, dx: 0.67, quality: `Excellent` },
+      { item: 37, bloom: `Understanding`, correct: 16, df: 50.0, interp: `Moderate`, dx: 0.11, quality: `Fair` },
+      { item: 38, bloom: `Remembering`, correct: 19, df: 59.4, interp: `Moderate`, dx: 0.44, quality: `Excellent` },
+      { item: 39, bloom: `Applying`, correct: 14, df: 43.8, interp: `Moderate`, dx: 0.22, quality: `Good` },
+      { item: 40, bloom: `Analyzing`, correct: 16, df: 50.0, interp: `Moderate`, dx: 0.33, quality: `Excellent` },
+      { item: 41, bloom: `Evaluating`, correct: 20, df: 62.5, interp: `Moderate`, dx: 0.11, quality: `Fair` },
+      { item: 42, bloom: `Creating`, correct: 14, df: 43.8, interp: `Moderate`, dx: 0.44, quality: `Excellent` },
+      { item: 43, bloom: `Understanding`, correct: 24, df: 75.0, interp: `Easy`, dx: -0.11, quality: `Flawed` },
+      { item: 44, bloom: `Remembering`, correct: 18, df: 56.3, interp: `Moderate`, dx: 0.22, quality: `Good` },
+      { item: 45, bloom: `Applying`, correct: 15, df: 46.9, interp: `Moderate`, dx: 0.56, quality: `Excellent` },
+      { item: 46, bloom: `Analyzing`, correct: 17, df: 53.1, interp: `Moderate`, dx: 0.56, quality: `Excellent` },
+      { item: 47, bloom: `Evaluating`, correct: 16, df: 50.0, interp: `Moderate`, dx: -0.22, quality: `Flawed` },
+      { item: 48, bloom: `Creating`, correct: 20, df: 62.5, interp: `Moderate`, dx: 0.11, quality: `Fair` },
+      { item: 49, bloom: `Understanding`, correct: 19, df: 59.4, interp: `Moderate`, dx: -0.22, quality: `Flawed` },
+      { item: 50, bloom: `Remembering`, correct: 15, df: 46.9, interp: `Moderate`, dx: 0.22, quality: `Good` },
+      { item: 51, bloom: `Evaluating`, correct: 19, df: 59.4, interp: `Moderate`, dx: 0.33, quality: `Excellent` },
+      { item: 52, bloom: `Creating`, correct: 16, df: 50.0, interp: `Moderate`, dx: 0.33, quality: `Excellent` },
+      { item: 53, bloom: `Understanding`, correct: 21, df: 65.6, interp: `Moderate`, dx: 0.11, quality: `Fair` },
+      { item: 54, bloom: `Remembering`, correct: 20, df: 62.5, interp: `Moderate`, dx: 0.44, quality: `Excellent` },
+      { item: 55, bloom: `Applying`, correct: 14, df: 43.8, interp: `Moderate`, dx: 0.33, quality: `Excellent` },
+      { item: 56, bloom: `Analyzing`, correct: 24, df: 75.0, interp: `Easy`, dx: 0.00, quality: `Poor` },
+      { item: 57, bloom: `Evaluating`, correct: 15, df: 46.9, interp: `Moderate`, dx: 0.22, quality: `Good` },
+      { item: 58, bloom: `Creating`, correct: 15, df: 46.9, interp: `Moderate`, dx: 0.67, quality: `Excellent` },
+      { item: 59, bloom: `Understanding`, correct: 16, df: 50.0, interp: `Moderate`, dx: 0.33, quality: `Excellent` },
+      { item: 60, bloom: `Remembering`, correct: 18, df: 56.3, interp: `Moderate`, dx: 0.44, quality: `Excellent` }
+    ];
+
+    // Term 2 60-item diagnostics (from AnalyticsReport_2026-12-08 assh4 term2.pdf)
+    const T2_ITEMS = [
+      { item: 1, bloom: `Understanding`, correct: 30, df: 93.8, interp: `Too Easy`, dx: 0.22, quality: `Good` },
+      { item: 2, bloom: `Applying`, correct: 19, df: 59.4, interp: `Moderate`, dx: 0.78, quality: `Excellent` },
+      { item: 3, bloom: `Applying`, correct: 22, df: 68.8, interp: `Moderate`, dx: 0.67, quality: `Excellent` },
+      { item: 4, bloom: `Applying`, correct: 27, df: 84.4, interp: `Easy`, dx: 0.56, quality: `Excellent` },
+      { item: 5, bloom: `Analyzing`, correct: 18, df: 56.3, interp: `Moderate`, dx: 0.33, quality: `Excellent` },
+      { item: 6, bloom: `Evaluating`, correct: 26, df: 81.3, interp: `Easy`, dx: 0.33, quality: `Excellent` },
+      { item: 7, bloom: `Understanding`, correct: 23, df: 71.9, interp: `Easy`, dx: 0.44, quality: `Excellent` },
+      { item: 8, bloom: `Analyzing`, correct: 25, df: 78.1, interp: `Easy`, dx: 0.33, quality: `Excellent` },
+      { item: 9, bloom: `Evaluating`, correct: 25, df: 78.1, interp: `Easy`, dx: 0.33, quality: `Excellent` },
+      { item: 10, bloom: `Remembering`, correct: 26, df: 81.3, interp: `Easy`, dx: 0.22, quality: `Good` },
+      { item: 11, bloom: `Applying`, correct: 24, df: 75.0, interp: `Easy`, dx: 0.22, quality: `Good` },
+      { item: 12, bloom: `Applying`, correct: 26, df: 81.3, interp: `Easy`, dx: 0.67, quality: `Excellent` },
+      { item: 13, bloom: `Applying`, correct: 26, df: 81.3, interp: `Easy`, dx: 0.56, quality: `Excellent` },
+      { item: 14, bloom: `Understanding`, correct: 28, df: 87.5, interp: `Easy`, dx: 0.33, quality: `Excellent` },
+      { item: 15, bloom: `Applying`, correct: 29, df: 90.6, interp: `Too Easy`, dx: 0.33, quality: `Excellent` },
+      { item: 16, bloom: `Understanding`, correct: 31, df: 96.9, interp: `Too Easy`, dx: 0.11, quality: `Fair` },
+      { item: 17, bloom: `Understanding`, correct: 29, df: 90.6, interp: `Too Easy`, dx: 0.33, quality: `Excellent` },
+      { item: 18, bloom: `Applying`, correct: 13, df: 40.6, interp: `Moderate`, dx: -0.33, quality: `Flawed` },
+      { item: 19, bloom: `Applying`, correct: 28, df: 87.5, interp: `Easy`, dx: 0.33, quality: `Excellent` },
+      { item: 20, bloom: `Analyzing`, correct: 30, df: 93.8, interp: `Too Easy`, dx: 0.22, quality: `Good` },
+      { item: 21, bloom: `Remembering`, correct: 23, df: 71.9, interp: `Easy`, dx: 0.44, quality: `Excellent` },
+      { item: 22, bloom: `Remembering`, correct: 24, df: 75.0, interp: `Easy`, dx: 0.44, quality: `Excellent` },
+      { item: 23, bloom: `Remembering`, correct: 20, df: 62.5, interp: `Moderate`, dx: 0.56, quality: `Excellent` },
+      { item: 24, bloom: `Remembering`, correct: 28, df: 87.5, interp: `Easy`, dx: 0.33, quality: `Excellent` },
+      { item: 25, bloom: `Applying`, correct: 0, df: 0.0, interp: `Too Difficult`, dx: 0.00, quality: `Poor` },
+      { item: 26, bloom: `Applying`, correct: 26, df: 81.3, interp: `Easy`, dx: 0.44, quality: `Excellent` },
+      { item: 27, bloom: `Understanding`, correct: 0, df: 0.0, interp: `Too Difficult`, dx: 0.00, quality: `Poor` },
+      { item: 28, bloom: `Applying`, correct: 1, df: 3.1, interp: `Too Difficult`, dx: 0.00, quality: `Poor` },
+      { item: 29, bloom: `Remembering`, correct: 27, df: 84.4, interp: `Easy`, dx: 0.56, quality: `Excellent` },
+      { item: 30, bloom: `Applying`, correct: 24, df: 75.0, interp: `Easy`, dx: 0.33, quality: `Excellent` },
+      { item: 31, bloom: `Evaluating`, correct: 22, df: 68.8, interp: `Moderate`, dx: 0.67, quality: `Excellent` },
+      { item: 32, bloom: `Analyzing`, correct: 22, df: 68.8, interp: `Moderate`, dx: 0.78, quality: `Excellent` },
+      { item: 33, bloom: `Analyzing`, correct: 20, df: 62.5, interp: `Moderate`, dx: 0.67, quality: `Excellent` },
+      { item: 34, bloom: `Understanding`, correct: 31, df: 96.9, interp: `Too Easy`, dx: 0.11, quality: `Fair` },
+      { item: 35, bloom: `Applying`, correct: 26, df: 81.3, interp: `Easy`, dx: 0.00, quality: `Poor` },
+      { item: 36, bloom: `Applying`, correct: 26, df: 81.3, interp: `Easy`, dx: 0.67, quality: `Excellent` },
+      { item: 37, bloom: `Applying`, correct: 27, df: 84.4, interp: `Easy`, dx: 0.56, quality: `Excellent` },
+      { item: 38, bloom: `Applying`, correct: 27, df: 84.4, interp: `Easy`, dx: 0.44, quality: `Excellent` },
+      { item: 39, bloom: `Applying`, correct: 29, df: 90.6, interp: `Too Easy`, dx: 0.33, quality: `Excellent` },
+      { item: 40, bloom: `Applying`, correct: 28, df: 87.5, interp: `Easy`, dx: 0.22, quality: `Good` },
+      { item: 41, bloom: `Understanding`, correct: 27, df: 84.4, interp: `Easy`, dx: 0.56, quality: `Excellent` },
+      { item: 42, bloom: `Applying`, correct: 27, df: 84.4, interp: `Easy`, dx: 0.44, quality: `Excellent` },
+      { item: 43, bloom: `Applying`, correct: 1, df: 3.1, interp: `Too Difficult`, dx: -0.11, quality: `Flawed` },
+      { item: 44, bloom: `Applying`, correct: 28, df: 87.5, interp: `Easy`, dx: 0.44, quality: `Excellent` },
+      { item: 45, bloom: `Applying`, correct: 24, df: 75.0, interp: `Easy`, dx: 0.56, quality: `Excellent` },
+      { item: 46, bloom: `Applying`, correct: 0, df: 0.0, interp: `Too Difficult`, dx: 0.00, quality: `Poor` },
+      { item: 47, bloom: `Remembering`, correct: 28, df: 87.5, interp: `Easy`, dx: 0.44, quality: `Excellent` },
+      { item: 48, bloom: `Remembering`, correct: 31, df: 96.9, interp: `Too Easy`, dx: 0.11, quality: `Fair` },
+      { item: 49, bloom: `Remembering`, correct: 29, df: 90.6, interp: `Too Easy`, dx: 0.33, quality: `Excellent` },
+      { item: 50, bloom: `Remembering`, correct: 0, df: 0.0, interp: `Too Difficult`, dx: 0.00, quality: `Poor` },
+      { item: 51, bloom: `Applying`, correct: 28, df: 87.5, interp: `Easy`, dx: 0.44, quality: `Excellent` },
+      { item: 52, bloom: `Applying`, correct: 0, df: 0.0, interp: `Too Difficult`, dx: 0.00, quality: `Poor` },
+      { item: 53, bloom: `Understanding`, correct: 26, df: 81.3, interp: `Easy`, dx: 0.11, quality: `Fair` },
+      { item: 54, bloom: `Remembering`, correct: 26, df: 81.3, interp: `Easy`, dx: 0.33, quality: `Excellent` },
+      { item: 55, bloom: `Remembering`, correct: 28, df: 87.5, interp: `Easy`, dx: 0.33, quality: `Excellent` },
+      { item: 56, bloom: `Analyzing`, correct: 30, df: 93.8, interp: `Too Easy`, dx: 0.22, quality: `Good` },
+      { item: 57, bloom: `Applying`, correct: 29, df: 90.6, interp: `Too Easy`, dx: 0.33, quality: `Excellent` },
+      { item: 58, bloom: `Applying`, correct: 22, df: 68.8, interp: `Moderate`, dx: 0.67, quality: `Excellent` },
+      { item: 59, bloom: `Evaluating`, correct: 25, df: 78.1, interp: `Easy`, dx: 0.33, quality: `Excellent` },
+      { item: 60, bloom: `Applying`, correct: 2, df: 6.3, interp: `Too Difficult`, dx: 0.11, quality: `Fair` }
+    ];
+
+    // =========================================================================
+    // 2. ENRICHED STUDENT MODEL & TERM 3 PRIORITY CLASSIFICATION
+    // =========================================================================
+    function getDescriptor(pct) {
+      if (pct >= 90) return `Advancing`;
+      if (pct >= 80) return `Benchmarking`;
+      if (pct >= 75) return `Connecting`;
+      if (pct >= 65) return `Developing`;
+      return `Emerging`;
+    }
+
+    function getDescriptorClass(desc) {
+      if (desc === `Advancing`) return `tag-advancing`;
+      if (desc === `Benchmarking`) return `tag-benchmarking`;
+      if (desc === `Connecting`) return `tag-connecting`;
+      if (desc === `Developing`) return `tag-developing`;
+      return `tag-emerging`;
+    }
+
+    function buildAdvice(s) {
+      const t1Pct = s.t1Pct;
+      const t2Pct = s.t2Pct;
+      const deltaPts = s.deltaPts;
+      const gap = s.gap;
+
+      if (s.tier === `urgent`) {
+        if (deltaPts < 0) {
+          return {
+            title: `Urgent Recovery · Reverse T2 Regression`,
+            text: `${s.note} For Term 3: conduct an immediate 1-on-1 diagnostic error review of Term 2 Applying items, assign weekly 15-item timed application drills before graded quizzes, and require step-by-step solution checks so exam execution matches ${s.sf9T2} SF9 standing.`,
+            tags: [`Error Audit`, `Timed Applying Drills`, `Bi-weekly Checkpoint`]
+          };
+        }
+        return {
+          title: `Urgent Recovery · Foundational Scaffolding`,
+          text: `${s.note} For Term 3: prioritize small-group prerequisite clinics (3x/week), pair worked-example templates with scaffolded Applying problems, and verify mastery via short oral/written check-ins before full 60-item exams.`,
+          tags: [`Prerequisite Clinic`, `Worked-Example Guides`, `Scaffolded Quizzes`]
+        };
+      }
+
+      if (s.tier === `bridge`) {
+        if (s.name === `ROBLE, JHAMAIKAH ZNEIL`) {
+          return {
+            title: `Bridge to 75%+ · Reclaim Exam Precision`,
+            text: `${s.note} For Term 3: audit the 1-point slip on Term 2 Applying items, practice time-pacing under exam conditions to eliminate careless errors, and transition her top-ranked 92.9 SF9 rigor into 85%+ exam performance.`,
+            tags: [`Pacing & Accuracy`, `Applying Review`, `Peer Mentor Lead`]
+          };
+        }
+        if (gap >= 20) {
+          return {
+            title: `Bridge to 75%+ · Close ${gap.toFixed(1)}%p Grade–Exam Gap`,
+            text: `${s.note} For Term 3: shift focus from coursework compliance (${s.sf9T2} SF9) to unassisted, timed Applying problem sets without notes; closing just 1–6 items bridges ${t2Pct.toFixed(1)}% squarely into Connecting (≥75%).`,
+            tags: [`Unassisted Practice`, `Timed Problem Sets`, `Close SF9–TE Gap`]
+          };
+        }
+        return {
+          title: `Bridge to 75%+ · Convert Near-Miss to Pass`,
+          text: `${s.note} For Term 3: capitalize on strong upward momentum (+${deltaPts} pts) by targeting multi-step Applying items and double-checking final calculations to convert a 1–2 item shortfall into a confident 78–82% pass.`,
+          tags: [`Multi-Step Applying`, `Calculation Verification`, `Target ≥78%`]
+        };
+      }
+
+      if (s.tier === `consolidate`) {
+        return {
+          title: `Consolidate Connecting · Push Toward 80%`,
+          text: `${s.note} For Term 3: stabilize gains above the 75% floor through mixed-topic Applying and Analyzing problem sets, and curb reliance on Performance Tasks alone so exam scores climb toward 80%+ Benchmarking.`,
+          tags: [`Mixed-Topic Sets`, `Analyzing Synthesis`, `Target 80%+`]
+        };
+      }
+
+      return {
+        title: `Advance & Challenge · Target 90% Advancing`,
+        text: `${s.note} For Term 3: assign non-routine Evaluating and Creating synthesis tasks (real-world modeling & error-analysis challenges) and leverage as peer-tutor anchor for Developing/Emerging classmates.`,
+        tags: [`Higher-Order Synthesis`, `Peer-Tutor Anchor`, `Target ≥90%`]
+      };
+    }
+
+    const ENRICHED_STUDENTS = STUDENTS.map(s => {
+      const t1Pct = +(s.t1Score / 60 * 100).toFixed(1);
+      const t2Pct = +(s.t2Score / 60 * 100).toFixed(1);
+      const deltaPts = s.t2Score - s.t1Score;
+      const deltaPct = +(t2Pct - t1Pct).toFixed(1);
+      const sf9Delta = s.sf9T2 - s.sf9T1;
+      const gap = +(s.sf9T2 - t2Pct).toFixed(1);
+      const t1Desc = getDescriptor(t1Pct);
+      const t2Desc = getDescriptor(t2Pct);
+      const sf9T2Desc = getDescriptor(s.sf9T2);
+
+      let tier = `consolidate`;
+      let tierLabel = `Priority 3 · Consolidate`;
+      let tierRank = 3;
+      if (t2Pct < 65) {
+        tier = `urgent`;
+        tierLabel = `Priority 1 · Urgent Recovery`;
+        tierRank = 1;
+      } else if (t2Pct < 75) {
+        tier = `bridge`;
+        tierLabel = `Priority 2 · Bridge to 75%`;
+        tierRank = 2;
+      } else if (t2Pct >= 80) {
+        tier = `advance`;
+        tierLabel = `Priority 4 · Advance`;
+        tierRank = 4;
+      }
+
+      const base = {
+        ...s,
+        t1Pct, t2Pct, deltaPts, deltaPct, sf9Delta, gap,
+        t1Desc, t2Desc, sf9T2Desc,
+        tier, tierLabel, tierRank
+      };
+      base.advice = buildAdvice(base);
+      return base;
+    });
+
+    // =========================================================================
+    // 3. STATISTICAL HELPERS
+    // =========================================================================
+    function calcStats(arr) {
+      const n = arr.length;
+      const mean = arr.reduce((a, b) => a + b, 0) / n;
+      const variance = arr.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / (n - 1);
+      const sd = Math.sqrt(variance);
+      const sorted = [...arr].sort((a, b) => a - b);
+      const mid = Math.floor(n / 2);
+      const median = n % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+      return { n, mean, sd, median, min: sorted[0], max: sorted[n - 1] };
+    }
+
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    const PALETTE = {
+      d1: cssVar(`--data-1`),
+      d2: cssVar(`--data-2`),
+      d3: cssVar(`--data-3`),
+      d4: cssVar(`--data-4`),
+      ctx: cssVar(`--data-context`),
+      ink: cssVar(`--on-surface`),
+      muted: cssVar(`--on-surface-variant`),
+      grid: cssVar(`--outline-variant`),
+      gold: cssVar(`--primary-container`),
+      error: cssVar(`--error`),
+      positive: cssVar(`--positive`),
+      warning: cssVar(`--warning`)
+    };
+
+    const STATS = {
+      t1Score: calcStats(ENRICHED_STUDENTS.map(s => s.t1Score)),
+      t2Score: calcStats(ENRICHED_STUDENTS.map(s => s.t2Score)),
+      t1Pct: calcStats(ENRICHED_STUDENTS.map(s => s.t1Pct)),
+      t2Pct: calcStats(ENRICHED_STUDENTS.map(s => s.t2Pct)),
+      sf9T1: calcStats(ENRICHED_STUDENTS.map(s => s.sf9T1)),
+      sf9T2: calcStats(ENRICHED_STUDENTS.map(s => s.sf9T2)),
+      t1Passed: ENRICHED_STUDENTS.filter(s => s.t1Score >= 45).length,
+      t2Passed: ENRICHED_STUDENTS.filter(s => s.t2Score >= 45).length,
+      improved: ENRICHED_STUDENTS.filter(s => s.deltaPts > 0).length,
+      regressed: ENRICHED_STUDENTS.filter(s => s.deltaPts < 0).length
+    };
+
+    // =========================================================================
+    // 4. STATE & CHART REGISTRY
+    // =========================================================================
+    const charts = {};
+    let activeView = `compare`;
+    let activeTierFilter = `all`;
+    let highlightedStudentId = null;
+    let t1SubView = `students`;
+    let t2SubView = `students`;
+    let t1Sort = { key: `t1Score`, dir: `desc` };
+    let t2Sort = { key: `t2Score`, dir: `desc` };
+
+    function destroyChart(id) {
+      if (charts[id]) {
+        charts[id].destroy();
+        delete charts[id];
+      }
+    }
+
+    function setCommonChartDefaults() {
+      Chart.defaults.font.family = cssVar(`--font-body`);
+      Chart.defaults.color = PALETTE.muted;
+    }
+
+    // =========================================================================
+    // 5. KPI RENDERERS
+    // =========================================================================
+    function renderKPIs() {
+      const mpsDelta = (STATS.t2Pct.mean - STATS.t1Pct.mean).toFixed(2);
+      const sf9Delta = (STATS.sf9T2.mean - STATS.sf9T1.mean).toFixed(2);
+      const passDelta = ((STATS.t2Passed - STATS.t1Passed) / 31 * 100).toFixed(1);
+
+      const compareEl = document.getElementById(`compare-kpis`);
+      if (compareEl) {
+        compareEl.innerHTML = `
+          <div class="figure-card kpi-card accent-positive">
+            <span class="mono-label">Exam MPS (n = 31)</span>
+            <div class="kpi-value">${STATS.t2Pct.mean.toFixed(2)}%</div>
+            <div class="kpi-sub">
+              <span>T1: ${STATS.t1Pct.mean.toFixed(2)}%</span>
+              <span class="delta-pill delta-up">+${mpsDelta}%p</span>
+            </div>
+          </div>
+          <div class="figure-card kpi-card accent-gold">
+            <span class="mono-label">Exam Pass Rate (≥75%)</span>
+            <div class="kpi-value">${(STATS.t2Passed / 31 * 100).toFixed(1)}%</div>
+            <div class="kpi-sub">
+              <span>${STATS.t2Passed}/31 passed (T1: ${STATS.t1Passed}/31)</span>
+              <span class="delta-pill delta-up">+${passDelta}%p</span>
+            </div>
+          </div>
+          <div class="figure-card kpi-card">
+            <span class="mono-label">SF9 GenMath Mean</span>
+            <div class="kpi-value">${STATS.sf9T2.mean.toFixed(2)}</div>
+            <div class="kpi-sub">
+              <span>T1: ${STATS.sf9T1.mean.toFixed(2)} · 100% pass</span>
+              <span class="delta-pill delta-up">+${sf9Delta} pts</span>
+            </div>
+          </div>
+          <div class="figure-card kpi-card accent-warning">
+            <span class="mono-label">Cohort Trajectory</span>
+            <div class="kpi-value">${STATS.improved} / 31</div>
+            <div class="kpi-sub">
+              <span>improved</span>
+              <span class="delta-pill delta-down">${STATS.regressed} regressed</span>
+            </div>
+          </div>
+        `;
+      }
+
+      const t1El = document.getElementById(`term1-kpis`);
+      if (t1El) {
+        t1El.innerHTML = `
+          <div class="figure-card kpi-card accent-warning">
+            <span class="mono-label">Term 1 Exam MPS (n = 31)</span>
+            <div class="kpi-value">${STATS.t1Pct.mean.toFixed(2)}%</div>
+            <div class="kpi-sub">Mean ${STATS.t1Score.mean.toFixed(2)}/60 · SD ${STATS.t1Score.sd.toFixed(2)}</div>
+          </div>
+          <div class="figure-card kpi-card">
+            <span class="mono-label">Term 1 Exam Passing</span>
+            <div class="kpi-value">${STATS.t1Passed} / 31</div>
+            <div class="kpi-sub">3.2% pass rate · Max ${STATS.t1Score.max}/60 (Roble)</div>
+          </div>
+          <div class="figure-card kpi-card">
+            <span class="mono-label">Term 1 SF9 GenMath</span>
+            <div class="kpi-value">${STATS.sf9T1.mean.toFixed(2)}</div>
+            <div class="kpi-sub">Range ${STATS.sf9T1.min}–${STATS.sf9T1.max} · 2 Advancing, 29 Benchmarking</div>
+          </div>
+          <div class="figure-card kpi-card accent-gold">
+            <span class="mono-label">T1 Item Validity</span>
+            <div class="kpi-value">60 / 60</div>
+            <div class="kpi-sub">In 20–90% DF band · 7 Flawed DX items</div>
+          </div>
+        `;
+      }
+
+      const t2El = document.getElementById(`term2-kpis`);
+      if (t2El) {
+        t2El.innerHTML = `
+          <div class="figure-card kpi-card accent-positive">
+            <span class="mono-label">Term 2 Exam MPS (n = 31)</span>
+            <div class="kpi-value">${STATS.t2Pct.mean.toFixed(2)}%</div>
+            <div class="kpi-sub">Mean ${STATS.t2Score.mean.toFixed(2)}/60 · SD ${STATS.t2Score.sd.toFixed(2)} (excl. #28)</div>
+          </div>
+          <div class="figure-card kpi-card accent-gold">
+            <span class="mono-label">Term 2 Exam Passing</span>
+            <div class="kpi-value">${STATS.t2Passed} / 31</div>
+            <div class="kpi-sub">58.1% pass rate · 6 learners at 44/60 (73.3%)</div>
+          </div>
+          <div class="figure-card kpi-card">
+            <span class="mono-label">Term 2 SF9 GenMath</span>
+            <div class="kpi-value">${STATS.sf9T2.mean.toFixed(2)}</div>
+            <div class="kpi-sub">Range ${STATS.sf9T2.min}–${STATS.sf9T2.max} · 25 Advancing, 6 Benchmarking</div>
+          </div>
+          <div class="figure-card kpi-card accent-warning">
+            <span class="mono-label">T2 Item Review Flags</span>
+            <div class="kpi-value">19 / 60</div>
+            <div class="kpi-sub">8 Too Difficult (0–6.3%) · 11 Too Easy (&gt;90%)</div>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 6. CHARTS (COMPARE, TERM 1, TERM 2)
+    // =========================================================================
+    function renderCompareCharts() {
+      // Insights list
+      const insightsEl = document.getElementById(`compare-insights`);
+      if (insightsEl) {
+        insightsEl.innerHTML = `
+          <li class="insight-item">
+            <span class="index-num">01</span>
+            <p><strong>Six learners sit 1 item shy of passing:</strong> Llopez, Casas, Dian, Jorolan, Roble, and Waminal all scored <strong>44/60 (73.3%)</strong> in Term 2—on an exam containing 5 items with 0% class accuracy.</p>
+          </li>
+          <li class="insight-item">
+            <span class="index-num">02</span>
+            <p><strong>Applying bottleneck drove T2 difficulty:</strong> Applying expanded to <strong>29/60 items (48.3%)</strong> in Term 2, but yielded only <strong>63.5%</strong> class accuracy (vs. 75.5–78.1% across all other Bloom’s levels).</p>
+          </li>
+          <li class="insight-item">
+            <span class="index-num">03</span>
+            <p><strong>Three learners diverged from the class surge:</strong> While 28 learners gained +4 to +24 points, <strong>Paculba (−15 pts)</strong>, <strong>Vargas (−11 pts)</strong>, and <strong>Roble (−1 pt)</strong> regressed and require immediate Term 3 follow-up.</p>
+          </li>
+        `;
+      }
+
+      // Chart 1: 31 Students Paired Comparison
+      destroyChart(`compareStudents`);
+      const c1 = document.getElementById(`chart-compare-students`);
+      if (c1) {
+        const sorted = [...ENRICHED_STUDENTS].sort((a, b) => b.t2Pct - a.t2Pct || b.deltaPts - a.deltaPts);
+        charts.compareStudents = new Chart(c1, {
+          type: `bar`,
+          data: {
+            labels: sorted.map(s => s.name.split(`,`)[0]),
+            datasets: [
+              {
+                label: `Term 1 Exam (%)`,
+                data: sorted.map(s => s.t1Pct),
+                backgroundColor: PALETTE.ctx,
+                borderRadius: 2
+              },
+              {
+                label: `Term 2 Exam (%)`,
+                data: sorted.map(s => s.t2Pct),
+                backgroundColor: sorted.map(s => s.deltaPts < 0 ? PALETTE.d4 : (s.t2Pct >= 75 ? PALETTE.d1 : PALETTE.d2)),
+                borderRadius: 2
+              }
+            ]
+          },
+          options: {
+            indexAxis: `y`,
+            responsive: true,
+            maintainAspectRatio: false,
+            onClick: function(evt, elements) {
+              if (elements && elements.length > 0) {
+                const idx = elements[0].index;
+                const student = sorted[idx];
+                if (student) jumpToStudentCard(student.id);
+              }
+            },
+            plugins: {
+              legend: { position: `top`, align: `start` },
+              tooltip: {
+                callbacks: {
+                  title: items => {
+                    const s = sorted[items[0].dataIndex];
+                    return `${s.name} (Orig #${s.origNo})`;
+                  },
+                  afterBody: items => {
+                    const s = sorted[items[0].dataIndex];
+                    const sign = s.deltaPts >= 0 ? `+` : ``;
+                    return [
+                      `Delta: ${sign}${s.deltaPts} pts (${sign}${s.deltaPct}%p)`,
+                      `SF9 GenMath: ${s.sf9T1} → ${s.sf9T2}`,
+                      `Click bar to inspect Term 3 card`
+                    ];
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                min: 0, max: 100,
+                grid: { color: PALETTE.grid },
+                ticks: {
+                  font: { family: cssVar(`--font-label`) },
+                  callback: v => `${v}%`
+                }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { font: { family: cssVar(`--font-label`), size: 11 } }
+              }
+            }
+          }
+        });
+      }
+
+      // Chart 2: Proficiency Bands Comparison
+      destroyChart(`compareBands`);
+      const c2 = document.getElementById(`chart-compare-bands`);
+      if (c2) {
+        const bands = [`Emerging`, `Developing`, `Connecting`, `Benchmarking`, `Advancing`];
+        const countBand = (fn) => bands.map(b => ENRICHED_STUDENTS.filter(s => fn(s) === b).length);
+        charts.compareBands = new Chart(c2, {
+          type: `bar`,
+          data: {
+            labels: [`Emerging (<65)`, `Developing (65–74)`, `Connecting (75–79)`, `Benchmarking (80–89)`, `Advancing (90+)`],
+            datasets: [
+              { label: `T1 Exam`, data: countBand(s => s.t1Desc), backgroundColor: PALETTE.ctx },
+              { label: `T2 Exam`, data: countBand(s => s.t2Desc), backgroundColor: PALETTE.d1 },
+              { label: `T1 SF9`, data: countBand(s => getDescriptor(s.sf9T1)), backgroundColor: PALETTE.d2 },
+              { label: `T2 SF9`, data: countBand(s => s.sf9T2Desc), backgroundColor: PALETTE.d3 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: `top`, align: `start` } },
+            scales: {
+              y: {
+                beginAtZero: true, max: 31,
+                grid: { color: PALETTE.grid },
+                ticks: { font: { family: cssVar(`--font-label`) } }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { font: { family: cssVar(`--font-label`), size: 10 } }
+              }
+            }
+          }
+        });
+      }
+
+      // Chart 3: Bloom's Taxonomy T1 vs T2
+      destroyChart(`compareBloom`);
+      const c3 = document.getElementById(`chart-compare-bloom`);
+      if (c3) {
+        const levels = [`Remembering`, `Understanding`, `Applying`, `Analyzing`, `Evaluating`, `Creating`];
+        const avgDf = (items, lvl) => {
+          const sub = items.filter(i => i.bloom === lvl);
+          if (!sub.length) return 0;
+          return +(sub.reduce((acc, i) => acc + i.correct, 0) / (sub.length * 32) * 100).toFixed(1);
+        };
+        const countLvl = (items, lvl) => items.filter(i => i.bloom === lvl).length;
+
+        charts.compareBloom = new Chart(c3, {
+          type: `bar`,
+          data: {
+            labels: levels,
+            datasets: [
+              {
+                label: `Term 1 Accuracy %`,
+                data: levels.map(l => avgDf(T1_ITEMS, l)),
+                backgroundColor: PALETTE.ctx
+              },
+              {
+                label: `Term 2 Accuracy %`,
+                data: levels.map(l => avgDf(T2_ITEMS, l)),
+                backgroundColor: levels.map(l => l === `Applying` ? PALETTE.d4 : PALETTE.d1)
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: `top`, align: `start` },
+              tooltip: {
+                callbacks: {
+                  afterBody: items => {
+                    const lvl = levels[items[0].dataIndex];
+                    return [
+                      `T1 items: ${countLvl(T1_ITEMS, lvl)} / 60`,
+                      `T2 items: ${countLvl(T2_ITEMS, lvl)} / 60`
+                    ];
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true, max: 100,
+                grid: { color: PALETTE.grid },
+                ticks: {
+                  font: { family: cssVar(`--font-label`) },
+                  callback: v => `${v}%`
+                }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { font: { family: cssVar(`--font-label`), size: 11 } }
+              }
+            }
+          }
+        });
+      }
+
+      // Chart 4: Cross-Section Comparison
+      destroyChart(`crossSection`);
+      const c4 = document.getElementById(`chart-cross-section`);
+      if (c4) {
+        charts.crossSection = new Chart(c4, {
+          type: `bar`,
+          data: {
+            labels: [`ASSH4 (n=31 Adj.)`, `ASSH4 (n=32 Raw)`, `ASSH5 (n=32)`, `TECHPRO2 (n=29)`],
+            datasets: [{
+              label: `Term 2 SF9 Mean`,
+              data: [90.84, 90.31, 85.50, 83.66],
+              backgroundColor: [PALETTE.d1, PALETTE.d2, PALETTE.ctx, PALETTE.ctx],
+              borderRadius: 2
+            }]
+          },
+          options: {
+            indexAxis: `y`,
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: {
+                min: 70, max: 100,
+                grid: { color: PALETTE.grid },
+                ticks: { font: { family: cssVar(`--font-label`) } }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { font: { family: cssVar(`--font-label`), size: 11 } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function renderTerm1Charts() {
+      const sorted = [...ENRICHED_STUDENTS].sort((a, b) => b.t1Score - a.t1Score);
+      destroyChart(`t1Students`);
+      const c1 = document.getElementById(`chart-t1-students`);
+      if (c1) {
+        charts.t1Students = new Chart(c1, {
+          type: `bar`,
+          data: {
+            labels: sorted.map(s => s.name.split(`,`)[0]),
+            datasets: [{
+              label: `Term 1 Score (/60)`,
+              data: sorted.map(s => s.t1Score),
+              backgroundColor: sorted.map(s => s.t1Score >= 45 ? PALETTE.d3 : (s.t1Score >= 39 ? PALETTE.d2 : PALETTE.d1)),
+              borderRadius: 2
+            }]
+          },
+          options: {
+            indexAxis: `y`,
+            responsive: true,
+            maintainAspectRatio: false,
+            onClick: function(evt, elements) {
+              if (elements && elements.length > 0) {
+                const st = sorted[elements[0].index];
+                if (st) jumpToStudentCard(st.id);
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: item => {
+                    const s = sorted[item.dataIndex];
+                    return `Score: ${s.t1Score}/60 (${s.t1Pct}%) · ${s.t1Desc} · SF9: ${s.sf9T1}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: { min: 0, max: 60, grid: { color: PALETTE.grid }, ticks: { font: { family: cssVar(`--font-label`) } } },
+              y: { grid: { display: false }, ticks: { font: { family: cssVar(`--font-label`), size: 11 } } }
+            }
+          }
+        });
+      }
+
+      destroyChart(`t1Bloom`);
+      const c2 = document.getElementById(`chart-t1-bloom`);
+      if (c2) {
+        const levels = [`Remembering`, `Understanding`, `Applying`, `Analyzing`, `Evaluating`, `Creating`];
+        const vals = levels.map(l => {
+          const sub = T1_ITEMS.filter(i => i.bloom === l);
+          return +(sub.reduce((a, b) => a + b.df, 0) / sub.length).toFixed(1);
+        });
+        charts.t1Bloom = new Chart(c2, {
+          type: `bar`,
+          data: {
+            labels: levels,
+            datasets: [{ label: `Mean DF (%)`, data: vals, backgroundColor: PALETTE.d1 }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, max: 100, grid: { color: PALETTE.grid }, ticks: { callback: v => `${v}%` } },
+              x: { grid: { display: false }, ticks: { font: { family: cssVar(`--font-label`), size: 11 } } }
+            }
+          }
+        });
+      }
+
+      destroyChart(`t1Quality`);
+      const c3 = document.getElementById(`chart-t1-quality`);
+      if (c3) {
+        const quals = [`Excellent`, `Good`, `Fair`, `Poor`, `Flawed`];
+        charts.t1Quality = new Chart(c3, {
+          type: `bar`,
+          data: {
+            labels: quals,
+            datasets: [{
+              label: `Items`,
+              data: quals.map(q => T1_ITEMS.filter(i => i.quality === q).length),
+              backgroundColor: [PALETTE.d3, PALETTE.d1, PALETTE.ctx, PALETTE.d2, PALETTE.d4]
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, grid: { color: PALETTE.grid } },
+              x: { grid: { display: false }, ticks: { font: { family: cssVar(`--font-label`), size: 11 } } }
+            }
+          }
+        });
+      }
+    }
+
+    function renderTerm2Charts() {
+      const sorted = [...ENRICHED_STUDENTS].sort((a, b) => b.t2Score - a.t2Score);
+      destroyChart(`t2Students`);
+      const c1 = document.getElementById(`chart-t2-students`);
+      if (c1) {
+        charts.t2Students = new Chart(c1, {
+          type: `bar`,
+          data: {
+            labels: sorted.map(s => s.name.split(`,`)[0]),
+            datasets: [{
+              label: `Term 2 Score (/60)`,
+              data: sorted.map(s => s.t2Score),
+              backgroundColor: sorted.map(s => s.t2Score >= 48 ? PALETTE.d1 : (s.t2Score >= 45 ? PALETTE.d3 : (s.t2Score >= 39 ? PALETTE.d2 : PALETTE.d4))),
+              borderRadius: 2
+            }]
+          },
+          options: {
+            indexAxis: `y`,
+            responsive: true,
+            maintainAspectRatio: false,
+            onClick: function(evt, elements) {
+              if (elements && elements.length > 0) {
+                const st = sorted[elements[0].index];
+                if (st) jumpToStudentCard(st.id);
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: item => {
+                    const s = sorted[item.dataIndex];
+                    return `Score: ${s.t2Score}/60 (${s.t2Pct}%) · ${s.t2Desc} · SF9: ${s.sf9T2}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: { min: 0, max: 60, grid: { color: PALETTE.grid }, ticks: { font: { family: cssVar(`--font-label`) } } },
+              y: { grid: { display: false }, ticks: { font: { family: cssVar(`--font-label`), size: 11 } } }
+            }
+          }
+        });
+      }
+
+      destroyChart(`t2Bloom`);
+      const c2 = document.getElementById(`chart-t2-bloom`);
+      if (c2) {
+        const levels = [`Remembering`, `Understanding`, `Applying`, `Analyzing`, `Evaluating`];
+        const acc = [75.5, 78.1, 63.5, 75.5, 76.6];
+        const share = [20.0, 15.0, 48.3, 10.0, 6.7];
+        charts.t2Bloom = new Chart(c2, {
+          type: `bar`,
+          data: {
+            labels: levels,
+            datasets: [
+              { label: `% Correct`, data: acc, backgroundColor: levels.map(l => l === `Applying` ? PALETTE.d4 : PALETTE.d1) },
+              { label: `% of Exam Items`, data: share, backgroundColor: PALETTE.d2 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: `top`, align: `start` } },
+            scales: {
+              y: { beginAtZero: true, max: 100, grid: { color: PALETTE.grid }, ticks: { callback: v => `${v}%` } },
+              x: { grid: { display: false }, ticks: { font: { family: cssVar(`--font-label`), size: 11 } } }
+            }
+          }
+        });
+      }
+
+      destroyChart(`t2Diff`);
+      const c3 = document.getElementById(`chart-t2-difficulty`);
+      if (c3) {
+        const bands = [`Too Difficult`, `Moderate`, `Easy`, `Too Easy`];
+        charts.t2Diff = new Chart(c3, {
+          type: `bar`,
+          data: {
+            labels: bands,
+            datasets: [{
+              label: `Items`,
+              data: bands.map(b => T2_ITEMS.filter(i => i.interp === b).length),
+              backgroundColor: [PALETTE.d4, PALETTE.d2, PALETTE.d3, PALETTE.ctx]
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, grid: { color: PALETTE.grid } },
+              x: { grid: { display: false }, ticks: { font: { family: cssVar(`--font-label`), size: 11 } } }
+            }
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // 7. LEDGER & ITEM ANALYSIS TABLES (TERM 1 & TERM 2)
+    // =========================================================================
+    function sortStudentsList(list, sortObj) {
+      return [...list].sort((a, b) => {
+        const va = a[sortObj.key];
+        const vb = b[sortObj.key];
+        if (typeof va === `string`) {
+          return sortObj.dir === `asc` ? va.localeCompare(vb) : vb.localeCompare(va);
+        }
+        return sortObj.dir === `asc` ? va - vb : vb - va;
+      });
+    }
+
+    function toggleT1Sort(key) {
+      t1Sort.dir = (t1Sort.key === key && t1Sort.dir === `desc`) ? `asc` : `desc`;
+      t1Sort.key = key;
+      renderT1StudentsTable();
+    }
+
+    function toggleT2Sort(key) {
+      t2Sort.dir = (t2Sort.key === key && t2Sort.dir === `desc`) ? `asc` : `desc`;
+      t2Sort.key = key;
+      renderT2StudentsTable();
+    }
+
+    function renderT1StudentsTable() {
+      const container = document.getElementById(`t1-table-container`);
+      if (!container) return;
+      const rows = sortStudentsList(ENRICHED_STUDENTS, t1Sort);
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th class="sortable" onclick="toggleT1Sort('name')">Student Name ↕</th>
+              <th class="num sortable" onclick="toggleT1Sort('t1Score')">T1 Score ↕</th>
+              <th class="num sortable" onclick="toggleT1Sort('t1Pct')">T1 % ↕</th>
+              <th>Status</th>
+              <th>Descriptor</th>
+              <th class="num sortable" onclick="toggleT1Sort('sf9T1')">SF9 T1 ↕</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((s, idx) => `
+              <tr class="clickable-row" onclick="jumpToStudentCard(${s.id})">
+                <td class="mono-label">${String(idx + 1).padStart(2, `0`)}</td>
+                <td><strong>${s.name}</strong></td>
+                <td class="num">${s.t1Score}/60</td>
+                <td class="num">${s.t1Pct.toFixed(1)}%</td>
+                <td><span class="status-tag ${s.t1Score >= 45 ? `tag-connecting` : `tag-emerging`}">${s.t1Score >= 45 ? `Passed` : `Failed`}</span></td>
+                <td><span class="status-tag ${getDescriptorClass(s.t1Desc)}">${s.t1Desc}</span></td>
+                <td class="num">${s.sf9T1}</td>
+              </tr>
+            `).join(``)}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderT1ItemsTable() {
+      const container = document.getElementById(`t1-table-container`);
+      const bloomEl = document.getElementById(`t1-filter-bloom`);
+      const qualEl = document.getElementById(`t1-filter-quality`);
+      if (!container || !bloomEl || !qualEl) return;
+
+      const bf = bloomEl.value;
+      const qf = qualEl.value;
+      const filtered = T1_ITEMS.filter(i => (bf === `all` || i.bloom === bf) && (qf === `all` || i.quality === qf));
+
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Bloom’s Level</th>
+              <th class="num">Correct (/32)</th>
+              <th class="num">DF (%)</th>
+              <th>Difficulty</th>
+              <th class="num">DX</th>
+              <th>Quality</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.map(i => `
+              <tr class="${i.quality === `Flawed` || i.interp === `Difficult` ? `row-highlight` : ``}">
+                <td class="mono-label">#${String(i.item).padStart(2, `0`)}</td>
+                <td>${i.bloom}</td>
+                <td class="num">${i.correct}</td>
+                <td class="num">${i.df.toFixed(1)}%</td>
+                <td><span class="status-tag ${i.interp === `Easy` ? `tag-connecting` : (i.interp === `Difficult` ? `tag-emerging` : `tag-developing`)}">${i.interp}</span></td>
+                <td class="num">${i.dx.toFixed(2)}</td>
+                <td><span class="status-tag ${i.quality === `Excellent` || i.quality === `Good` ? `tag-connecting` : (i.quality === `Flawed` ? `tag-emerging` : `tag-developing`)}">${i.quality}</span></td>
+              </tr>
+            `).join(``)}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderT2StudentsTable() {
+      const container = document.getElementById(`t2-table-container`);
+      if (!container) return;
+      const rows = sortStudentsList(ENRICHED_STUDENTS, t2Sort);
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th class="sortable" onclick="toggleT2Sort('name')">Student Name ↕</th>
+              <th class="num sortable" onclick="toggleT2Sort('t2Score')">T2 Score ↕</th>
+              <th class="num sortable" onclick="toggleT2Sort('t2Pct')">T2 % ↕</th>
+              <th class="num sortable" onclick="toggleT2Sort('deltaPts')">T1→T2 Δ ↕</th>
+              <th>Status</th>
+              <th>Descriptor</th>
+              <th class="num sortable" onclick="toggleT2Sort('sf9T2')">SF9 T2 ↕</th>
+              <th class="num sortable" onclick="toggleT2Sort('gap')">SF9–TE Gap ↕</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((s, idx) => `
+              <tr class="clickable-row" onclick="jumpToStudentCard(${s.id})">
+                <td class="mono-label">${String(idx + 1).padStart(2, `0`)}</td>
+                <td><strong>${s.name}</strong></td>
+                <td class="num">${s.t2Score}/60</td>
+                <td class="num">${s.t2Pct.toFixed(1)}%</td>
+                <td class="num"><span class="delta-pill ${s.deltaPts >= 0 ? `delta-up` : `delta-down`}">${s.deltaPts >= 0 ? `+` : ``}${s.deltaPts} pts</span></td>
+                <td><span class="status-tag ${s.t2Score >= 45 ? `tag-connecting` : `tag-emerging`}">${s.t2Score >= 45 ? `Passed` : `Failed`}</span></td>
+                <td><span class="status-tag ${getDescriptorClass(s.t2Desc)}">${s.t2Desc}</span></td>
+                <td class="num">${s.sf9T2}</td>
+                <td class="num">${s.gap.toFixed(1)}%p</td>
+              </tr>
+            `).join(``)}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderT2ItemsTable() {
+      const container = document.getElementById(`t2-table-container`);
+      const bloomEl = document.getElementById(`t2-filter-bloom`);
+      const diffEl = document.getElementById(`t2-filter-diff`);
+      const qualEl = document.getElementById(`t2-filter-quality`);
+      if (!container || !bloomEl || !diffEl || !qualEl) return;
+
+      const bf = bloomEl.value;
+      const df = diffEl.value;
+      const qf = qualEl.value;
+      const filtered = T2_ITEMS.filter(i =>
+        (bf === `all` || i.bloom === bf) &&
+        (df === `all` || i.interp === df) &&
+        (qf === `all` || i.quality === qf)
+      );
+
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Bloom’s Level</th>
+              <th class="num">Correct (/32)</th>
+              <th class="num">DF (%)</th>
+              <th>Difficulty</th>
+              <th class="num">DX</th>
+              <th>Quality</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.map(i => `
+              <tr class="${i.interp === `Too Difficult` || i.quality === `Flawed` ? `row-highlight` : ``}">
+                <td class="mono-label">#${String(i.item).padStart(2, `0`)}</td>
+                <td>${i.bloom}</td>
+                <td class="num">${i.correct}</td>
+                <td class="num">${i.df.toFixed(1)}%</td>
+                <td><span class="status-tag ${i.interp === `Easy` ? `tag-connecting` : (i.interp === `Too Difficult` ? `tag-emerging` : (i.interp === `Too Easy` ? `tag-neutral` : `tag-developing`))}">${i.interp}</span></td>
+                <td class="num">${i.dx.toFixed(2)}</td>
+                <td><span class="status-tag ${i.quality === `Excellent` || i.quality === `Good` ? `tag-connecting` : (i.quality === `Flawed` ? `tag-emerging` : `tag-developing`)}">${i.quality}</span></td>
+              </tr>
+            `).join(``)}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // =========================================================================
+    // 8. INDIVIDUAL PROGRESS & TERM 3 ADVICE CARDS
+    // =========================================================================
+    function renderTierChips() {
+      const el = document.getElementById(`tier-chips`);
+      if (!el) return;
+      const counts = {
+        all: ENRICHED_STUDENTS.length,
+        urgent: ENRICHED_STUDENTS.filter(s => s.tier === `urgent`).length,
+        bridge: ENRICHED_STUDENTS.filter(s => s.tier === `bridge`).length,
+        consolidate: ENRICHED_STUDENTS.filter(s => s.tier === `consolidate`).length,
+        advance: ENRICHED_STUDENTS.filter(s => s.tier === `advance`).length
+      };
+      const defs = [
+        { id: `all`, label: `All Active Students`, count: counts.all },
+        { id: `urgent`, label: `Priority 1 · Urgent Recovery`, count: counts.urgent },
+        { id: `bridge`, label: `Priority 2 · Bridge to 75%`, count: counts.bridge },
+        { id: `consolidate`, label: `Priority 3 · Consolidate`, count: counts.consolidate },
+        { id: `advance`, label: `Priority 4 · Advance`, count: counts.advance }
+      ];
+      el.innerHTML = defs.map(d => `
+        <button type="button" class="filter-chip" aria-pressed="${activeTierFilter === d.id}" onclick="setTierFilter('${d.id}')">
+          <span>${d.label}</span>
+          <span class="chip-count">${d.count}</span>
+        </button>
+      `).join(``);
+    }
+
+    function setTierFilter(tier) {
+      activeTierFilter = tier;
+      renderTierChips();
+      renderAdvisoryCards();
+    }
+
+    function renderAdvisoryCards() {
+      const output = document.getElementById(`advisory-output`);
+      const countLabel = document.getElementById(`advisory-count-label`);
+      const searchEl = document.getElementById(`student-search`);
+      const trajEl = document.getElementById(`filter-trajectory`);
+      const sortEl = document.getElementById(`sort-students`);
+      const modeEl = document.getElementById(`view-mode-select`);
+      if (!output || !searchEl || !trajEl || !sortEl || !modeEl) return;
+
+      const query = searchEl.value.trim().toLowerCase();
+      const traj = trajEl.value;
+      const sortBy = sortEl.value;
+      const mode = modeEl.value;
+
+      let list = ENRICHED_STUDENTS.filter(s => {
+        if (activeTierFilter !== `all` && s.tier !== activeTierFilter) return false;
+        if (query && !s.name.toLowerCase().includes(query) && !s.middle.toLowerCase().includes(query)) return false;
+        if (traj === `surge` && s.deltaPts < 15) return false;
+        if (traj === `steady` && (s.deltaPts < 1 || s.deltaPts >= 15)) return false;
+        if (traj === `regressed` && s.deltaPts >= 0) return false;
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (sortBy === `priority`) return a.tierRank - b.tierRank || a.t2Pct - b.t2Pct;
+        if (sortBy === `t2-desc`) return b.t2Pct - a.t2Pct || b.deltaPts - a.deltaPts;
+        if (sortBy === `t2-asc`) return a.t2Pct - b.t2Pct;
+        if (sortBy === `delta-desc`) return b.deltaPts - a.deltaPts;
+        if (sortBy === `gap-desc`) return b.gap - a.gap;
+        return a.name.localeCompare(b.name);
+      });
+
+      if (countLabel) {
+        countLabel.textContent = `Showing ${list.length} of 31 students`;
+      }
+
+      if (list.length === 0) {
+        output.innerHTML = `
+          <div class="figure-card" style="text-align:center; padding:var(--space-xl);">
+            <h3 class="card-title">No students match the active filter combination</h3>
+            <p style="color:var(--on-surface-variant); margin:0 0 var(--space-md) 0;">Reset the priority tier or search text to inspect all 31 active Grade 11 – ASSH4 learners.</p>
+            <button type="button" class="tab-btn" aria-selected="true" onclick="resetAdvisoryFilters()">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (mode === `matrix`) {
+        output.innerHTML = `
+          <div class="table-wrap" style="max-height:620px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Learner</th>
+                  <th>Term 3 Priority</th>
+                  <th class="num">T1 Exam</th>
+                  <th class="num">T2 Exam</th>
+                  <th class="num">Δ</th>
+                  <th class="num">SF9 T1→T2</th>
+                  <th>Term 3 Action Focus</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map((s, idx) => `
+                  <tr id="student-card-${s.id}" class="${highlightedStudentId === s.id ? `row-highlight` : ``}">
+                    <td class="mono-label">${String(idx + 1).padStart(2, `0`)}</td>
+                    <td><strong>${s.name}</strong></td>
+                    <td><span class="status-tag ${s.tier === `urgent` ? `tag-emerging` : (s.tier === `bridge` ? `tag-developing` : (s.tier === `consolidate` ? `tag-connecting` : `tag-advancing`))}">${s.tierLabel}</span></td>
+                    <td class="num">${s.t1Score}/60 (${s.t1Pct.toFixed(1)}%)</td>
+                    <td class="num">${s.t2Score}/60 (${s.t2Pct.toFixed(1)}%)</td>
+                    <td class="num"><span class="delta-pill ${s.deltaPts >= 0 ? `delta-up` : `delta-down`}">${s.deltaPts >= 0 ? `+` : ``}${s.deltaPts}</span></td>
+                    <td class="num">${s.sf9T1} → ${s.sf9T2}</td>
+                    <td style="max-width:340px; font-size:0.8125rem;">${s.advice.text}</td>
+                  </tr>
+                `).join(``)}
+              </tbody>
+            </table>
+          </div>
+        `;
+        return;
+      }
+
+      output.innerHTML = `
+        <div class="cards-grid">
+          ${list.map((s, idx) => {
+            const tierBadgeClass = s.tier === `urgent` ? `tag-emerging` : (s.tier === `bridge` ? `tag-developing` : (s.tier === `consolidate` ? `tag-connecting` : `tag-advancing`));
+            const adviceClass = s.tier === `urgent` ? `urgent` : (s.tier === `bridge` ? `bridge` : (s.tier === `consolidate` ? `consolidate` : ``));
+            const deltaClass = s.deltaPts >= 0 ? `delta-up` : `delta-down`;
+            const sf9Sign = s.sf9Delta >= 0 ? `+` : ``;
+            return `
+              <div class="card-wrapper">
+                <article class="student-card tier-${s.tier} ${highlightedStudentId === s.id ? `is-highlighted` : ``}" id="student-card-${s.id}">
+                  <div class="student-card-top">
+                    <div>
+                      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <span class="index-num">${String(idx + 1).padStart(2, `0`)}</span>
+                        <span class="student-submeta">Class Roll #${s.origNo} · ${s.t2Desc}</span>
+                      </div>
+                      <h3 class="student-name">${s.name}</h3>
+                    </div>
+                    <span class="status-tag ${tierBadgeClass}">${s.tierLabel}</span>
+                  </div>
+
+                  <div class="metrics-pair">
+                    <div class="metric-mini">
+                      <span class="mono-label">Exam Trajectory (TE)</span>
+                      <span class="metric-mini-val">${s.t1Score} → ${s.t2Score}/60</span>
+                      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <span class="student-submeta">${s.t1Pct.toFixed(1)}% → ${s.t2Pct.toFixed(1)}%</span>
+                        <span class="delta-pill ${deltaClass}">${s.deltaPts >= 0 ? `+` : ``}${s.deltaPts} pts</span>
+                      </div>
+                    </div>
+                    <div class="metric-mini">
+                      <span class="mono-label">SF9 GenMath Grade</span>
+                      <span class="metric-mini-val">${s.sf9T1} → ${s.sf9T2} <span class="student-submeta">(${sf9Sign}${s.sf9Delta})</span></span>
+                      <span class="student-submeta">SF9–TE Gap: ${s.gap.toFixed(1)}%p · All-Subj ${s.sf9AllT2}</span>
+                    </div>
+                  </div>
+
+                  <div class="progress-track-block">
+                    <div style="display:flex; justify-content:space-between; font-size:0.75rem;">
+                      <span class="mono-label">T1 vs T2 Mastery Bar</span>
+                      <span class="mono-label">75% Pass Line</span>
+                    </div>
+                    <div class="track-bar" aria-label="Term 1 ${s.t1Pct}% versus Term 2 ${s.t2Pct}% against 75% passing line">
+                      <div class="track-fill-t1" style="width:${s.t1Pct}%;"></div>
+                      <div class="track-fill-t2 ${s.deltaPts < 0 ? `is-drop` : ``}" style="width:${s.t2Pct}%;"></div>
+                      <div class="track-pass-line" title="75% DepEd Passing Threshold"></div>
+                    </div>
+                  </div>
+
+                  <div class="advice-block ${adviceClass}">
+                    <h4>${s.advice.title}</h4>
+                    <p>${s.advice.text}</p>
+                  </div>
+
+                  <div class="action-tags">
+                    ${s.advice.tags.map(t => `<span class="action-chip">${t}</span>`).join(``)}
+                  </div>
+                </article>
+              </div>
+            `;
+          }).join(``)}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. INTERACTION HANDLERS (HOISTED)
+    // =========================================================================
+    function switchView(view) {
+      activeView = view;
+      const views = [`compare`, `term1`, `term2`];
+      views.forEach(v => {
+        const panel = document.getElementById(`view-${v}`);
+        const tab = document.getElementById(`tab-${v}`);
+        if (panel) panel.classList.toggle(`hidden-panel`, v !== view);
+        if (tab) tab.setAttribute(`aria-selected`, v === view ? `true` : `false`);
+      });
+
+      if (view === `compare`) renderCompareCharts();
+      if (view === `term1`) {
+        renderTerm1Charts();
+        if (t1SubView === `students`) renderT1StudentsTable();
+        else renderT1ItemsTable();
+      }
+      if (view === `term2`) {
+        renderTerm2Charts();
+        if (t2SubView === `students`) renderT2StudentsTable();
+        else renderT2ItemsTable();
+      }
+    }
+
+    function switchT1Table(mode) {
+      t1SubView = mode;
+      const b1 = document.getElementById(`t1-subtab-students`);
+      const b2 = document.getElementById(`t1-subtab-items`);
+      const flt = document.getElementById(`t1-item-filters`);
+      if (b1) b1.setAttribute(`aria-pressed`, mode === `students` ? `true` : `false`);
+      if (b2) b2.setAttribute(`aria-pressed`, mode === `items` ? `true` : `false`);
+      if (flt) flt.classList.toggle(`hidden-panel`, mode !== `items`);
+      if (mode === `students`) renderT1StudentsTable();
+      else renderT1ItemsTable();
+    }
+
+    function switchT2Table(mode) {
+      t2SubView = mode;
+      const b1 = document.getElementById(`t2-subtab-students`);
+      const b2 = document.getElementById(`t2-subtab-items`);
+      const flt = document.getElementById(`t2-item-filters`);
+      if (b1) b1.setAttribute(`aria-pressed`, mode === `students` ? `true` : `false`);
+      if (b2) b2.setAttribute(`aria-pressed`, mode === `items` ? `true` : `false`);
+      if (flt) flt.classList.toggle(`hidden-panel`, mode !== `items`);
+      if (mode === `students`) renderT2StudentsTable();
+      else renderT2ItemsTable();
+    }
+
+    function scrollToAdvisory() {
+      const el = document.getElementById(`advisory-section`);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function resetAdvisoryFilters() {
+      activeTierFilter = `all`;
+      const s = document.getElementById(`student-search`);
+      const t = document.getElementById(`filter-trajectory`);
+      const o = document.getElementById(`sort-students`);
+      if (s) s.value = ``;
+      if (t) t.value = `all`;
+      if (o) o.value = `priority`;
+      renderTierChips();
+      renderAdvisoryCards();
+    }
+
+    function jumpToStudentCard(studentId) {
+      highlightedStudentId = studentId;
+      activeTierFilter = `all`;
+      const s = document.getElementById(`student-search`);
+      const t = document.getElementById(`filter-trajectory`);
+      if (s) s.value = ``;
+      if (t) t.value = `all`;
+      renderTierChips();
+      renderAdvisoryCards();
+      const card = document.getElementById(`student-card-${studentId}`);
+      if (card) {
+        card.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+    document.addEventListener(`DOMContentLoaded`, function() {
+      setCommonChartDefaults();
+      renderKPIs();
+      renderCompareCharts();
+      renderTierChips();
+      renderAdvisoryCards();
+      if (typeof lucide !== `undefined`) {
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>

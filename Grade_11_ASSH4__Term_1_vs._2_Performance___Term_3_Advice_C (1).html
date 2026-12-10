@@ -1,0 +1,2312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="briefing">
+<title>Grade 11 – ASSH4 General Mathematics Performance Dossier (SY 2026–2027)</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing style tokens */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  --on-surface: #17181a;
+  --on-surface-variant: #56585c;
+
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+  --border-input: #c8c4b8;
+
+  --primary: #17181a;
+  --on-primary: #faf9f5;
+  --primary-container: #f2b705;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --tertiary: #785008;
+  --error: #b42318;
+  --on-error: #ffffff;
+
+  --data-1: #1f4e5f;
+  --data-2: #d99000;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+
+  --font-headline: 'Source Serif 4', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Geist Mono', monospace;
+
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 0.25rem;
+
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --badge-radius: 2px;
+  --heading-tracking: -0.02em;
+  --label-tracking: 0.08em;
+
+  /* 2. Semantic & status surfaces */
+  --positive: #2b6e52;
+  --warning: #d99000;
+  --focus: #1f4e5f;
+
+  --badge-gold-bg: #f5e6c4;
+  --badge-pos-bg: #e5f0ea;
+  --badge-neg-bg: #fae6e4;
+  --badge-info-bg: #e4eef1;
+  --row-hover: #f7f5ee;
+
+  /* 3. Type scale (Dashboard) */
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  /* 4. Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  /* 5. Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+.page-grid {
+  display: grid;
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1240px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Focus rings */
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Dossier Header & Section Bars */
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.dossier-bar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.dossier-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.6875rem;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--badge-radius);
+  display: inline-block;
+  line-height: 1.3;
+}
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.masthead-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--display-size);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.08;
+  margin: 0;
+  color: var(--on-surface);
+}
+.standfirst {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  color: var(--secondary);
+  margin: var(--space-sm) 0 0 0;
+  max-width: 74ch;
+  line-height: 1.45;
+}
+
+/* Masthead Controls Row */
+.masthead-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  border-radius: 0 0 var(--rounded) var(--rounded);
+}
+.term-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: center;
+}
+.term-btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.875rem;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--border-input);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.term-btn:hover {
+  background: var(--surface-container-high);
+}
+.term-btn[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.jump-link {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--secondary);
+  text-decoration: none;
+  padding: var(--space-xs) var(--space-sm);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--rounded);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.jump-link:hover {
+  background: var(--surface-container-high);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Section Headings */
+.section-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--headline-size);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.15;
+  margin: 0;
+}
+.section-subtitle {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+/* KPI Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.figure-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.kpi-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.index-num {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--secondary);
+}
+.kpi-value {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.95rem);
+  line-height: 1.1;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--on-surface);
+  margin: var(--space-xs) 0;
+}
+.kpi-delta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.delta-pos { color: var(--positive); }
+.delta-neg { color: var(--error); }
+.delta-warn { color: var(--tertiary); }
+.delta-info { color: var(--secondary); }
+.kpi-note {
+  font-size: 0.84rem;
+  color: var(--on-surface-variant);
+  margin-top: auto;
+  padding-top: var(--space-xs);
+  border-top: 1px solid var(--outline-variant);
+}
+
+/* Main Analytics Panels Grid */
+.panels-asymmetric {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+.panels-even {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.panel-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  margin: 0;
+  line-height: 1.25;
+}
+.panel-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin: var(--space-xs) 0 0 0;
+}
+.chart-box {
+  position: relative;
+  min-height: 320px;
+  width: 100%;
+}
+.chart-box-tall {
+  position: relative;
+  min-height: 400px;
+  width: 100%;
+}
+.source-line {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  color: var(--on-surface-variant);
+  margin-top: var(--space-sm);
+  padding-top: var(--space-xs);
+  border-top: 1px solid var(--outline-variant);
+}
+
+/* Custom SVG Trajectory Dumbbell Chart */
+.trajectory-scroll {
+  overflow-y: auto;
+  max-height: 540px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+}
+.trajectory-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-sm);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.dot-t1 { background: var(--data-context); border: 1.5px solid var(--on-surface-variant); }
+.dot-t2-pass { background: var(--data-3); }
+.dot-t2-dev { background: var(--data-2); }
+.dot-t2-drop { background: var(--data-4); }
+
+.traj-row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) 92px;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0.32rem var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+  text-align: left;
+  width: 100%;
+  background: transparent;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  font-family: inherit;
+}
+.traj-row:hover, .traj-row:focus-visible {
+  background: var(--row-hover);
+}
+.traj-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.traj-scores {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.traj-track {
+  position: relative;
+  height: 18px;
+  background: var(--surface-container);
+  border-radius: 2px;
+}
+.traj-pass-line {
+  position: absolute;
+  left: 75%;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: var(--outline);
+  opacity: 0.45;
+}
+.traj-connector {
+  position: absolute;
+  top: 50%;
+  height: 3px;
+  transform: translateY(-50%);
+  border-radius: 2px;
+}
+.traj-pt {
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Aside / Methodology Callouts */
+.aside-box {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  padding: var(--space-md);
+  border-radius: 0 0 var(--rounded) var(--rounded);
+  margin-top: var(--space-md);
+}
+.aside-title {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--secondary);
+  margin: 0 0 var(--space-xs) 0;
+}
+.aside-copy {
+  font-size: 0.875rem;
+  margin: 0;
+  color: var(--on-surface);
+}
+
+/* Cross-section bars */
+.section-comp-list {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+.section-comp-item {
+  padding: var(--space-sm) var(--space-md);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  background: var(--background);
+}
+.section-comp-item.is-focal {
+  border-color: var(--secondary);
+  background: var(--badge-info-bg);
+}
+.section-comp-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+.section-comp-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.section-comp-stats {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+.bar-track {
+  height: 8px;
+  background: var(--surface-container-high);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  background: var(--data-1);
+}
+.bar-fill-context {
+  height: 100%;
+  background: var(--data-context);
+}
+
+/* Item Diagnostics Badges & Lists */
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+.tag {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--rounded);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.tag-gold { background: var(--badge-gold-bg); color: var(--tertiary); }
+.tag-pos { background: var(--badge-pos-bg); color: var(--positive); }
+.tag-neg { background: var(--badge-neg-bg); color: var(--error); }
+.tag-info { background: var(--badge-info-bg); color: var(--secondary); }
+.tag-neutral { background: var(--surface-container); color: var(--on-surface-variant); }
+
+/* Tables */
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: center;
+}
+.table-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.control-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface-variant);
+}
+.field-input, .field-select {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-input);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+}
+.field-select {
+  padding-right: 2rem;
+}
+.table-wrap {
+  overflow-x: auto;
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  background: var(--surface-container-low);
+  max-height: 480px;
+  overflow-y: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-container-low);
+  z-index: 2;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface-variant);
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-bottom: var(--section-rule);
+  white-space: nowrap;
+}
+thead th.num, tbody td.num {
+  text-align: right;
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+tbody td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: middle;
+}
+tbody tr:hover {
+  background: var(--row-hover);
+}
+.table-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--secondary);
+  cursor: pointer;
+  text-align: left;
+}
+.table-link-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Section 03: Student Progress & Term 3 Advice Cards */
+.cards-filter-bar {
+  display: grid;
+  grid-template-columns: minmax(200px, 1.4fr) minmax(160px, 1fr) minmax(160px, 1fr) auto;
+  gap: var(--space-md);
+  align-items: end;
+  padding: var(--space-md);
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  border-radius: 0 0 var(--rounded) var(--rounded);
+  margin-bottom: var(--space-lg);
+}
+.tier-summary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.tier-chip-btn {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border: 1px solid var(--border-input);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.tier-chip-btn:hover { background: var(--surface-container-high); }
+.tier-chip-btn[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.student-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.student-card-wrap {
+  container-type: inline-size;
+}
+.student-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  height: 100%;
+  transition: box-shadow var(--dur-short) var(--ease-out);
+}
+.student-card.is-highlighted {
+  box-shadow: 0 0 0 2.5px var(--primary-container);
+}
+.student-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+}
+.student-roll {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+  font-weight: 600;
+}
+.student-name {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.2;
+  margin: 0.15rem 0 0 0;
+}
+.student-full-sub {
+  font-size: 0.78rem;
+  color: var(--on-surface-variant);
+  margin-top: 0.15rem;
+}
+.student-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-xs);
+  background: var(--background);
+  padding: var(--space-sm);
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+}
+@container (max-width: 340px) {
+  .student-metrics-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.metric-cell-label {
+  font-family: var(--font-label);
+  font-size: 0.675rem;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  letter-spacing: 0.04em;
+}
+.metric-cell-val {
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+  margin-top: 0.1rem;
+}
+.sf9-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.sf9-mini {
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 2px;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-variant-numeric: tabular-nums;
+}
+.sf9-mini.is-alert {
+  background: var(--badge-neg-bg);
+  color: var(--error);
+  font-weight: 600;
+}
+.sf9-mini.is-watch {
+  background: var(--badge-gold-bg);
+  color: var(--tertiary);
+}
+.advice-block {
+  background: var(--surface-container);
+  border-left: 3px solid var(--secondary);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 0 var(--rounded) var(--rounded) 0;
+  margin-top: auto;
+}
+.advice-block.tier-urgent { border-left-color: var(--error); }
+.advice-block.tier-bridge { border-left-color: var(--warning); }
+.advice-block.tier-pass { border-left-color: var(--secondary); }
+.advice-block.tier-advance { border-left-color: var(--positive); }
+.advice-kicker {
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+  margin-bottom: 0.25rem;
+}
+.advice-text {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin: 0;
+  color: var(--on-surface);
+}
+.advice-target {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  color: var(--secondary);
+  margin-top: var(--space-xs);
+  font-weight: 500;
+}
+
+.empty-state {
+  padding: var(--space-xl);
+  text-align: center;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  grid-column: 1 / -1;
+}
+.btn-secondary {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.875rem;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--border-input);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  cursor: pointer;
+}
+.btn-secondary:hover {
+  background: var(--surface-container-high);
+}
+
+/* Footer */
+.dossier-footer {
+  border-top: var(--section-rule);
+  padding-top: var(--space-md);
+  margin-top: var(--space-md);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .panels-asymmetric { grid-template-columns: 1fr; }
+  .panels-even { grid-template-columns: 1fr; }
+  .cards-filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+  .kpi-grid { grid-template-columns: 1fr; }
+  .cards-filter-bar { grid-template-columns: 1fr; }
+  .traj-row { grid-template-columns: 130px minmax(0, 1fr) 76px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<main class="page-grid">
+
+  <!-- MASTHEAD -->
+  <header>
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">Academic Dossier · SY 2026–2027</span>
+        <span class="dossier-meta">DepEd Region IX · Molave Vocational Technical School · Grade 11 – ASSH4</span>
+      </div>
+      <span class="dossier-meta">General Mathematics · Teacher: Neljohn C. Parojinog · N = 32</span>
+    </div>
+    <h1 class="masthead-title">Grade 11 – ASSH4 General Mathematics Performance &amp; Term 3 Readiness</h1>
+    <p class="standfirst">Trimester comparison of 60-item exam Mean Percentage Scores, Bloom’s taxonomy mastery, item discrimination diagnostics, SF9 trimester grades, and individualized Term 3 action cards for all 32 learners.</p>
+
+    <div class="masthead-toolbar">
+      <div class="term-switcher" role="group" aria-label="Dashboard term view">
+        <button type="button" class="term-btn" id="btn-mode-compare" aria-pressed="true" onclick="setDashboardMode('compare')">Term 1 vs. Term 2</button>
+        <button type="button" class="term-btn" id="btn-mode-t1" aria-pressed="false" onclick="setDashboardMode('t1')">Term 1 Report</button>
+        <button type="button" class="term-btn" id="btn-mode-t2" aria-pressed="false" onclick="setDashboardMode('t2')">Term 2 Report</button>
+      </div>
+      <nav class="jump-links" aria-label="Section navigation">
+        <a class="jump-link" href="#sec-class">01 Analytics</a>
+        <a class="jump-link" href="#sec-diagnostics">02 Item &amp; Ledger</a>
+        <a class="jump-link" href="#sec-students">03 32 Student Cards</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- SECTION 01: CLASS PERFORMANCE DASHBOARD -->
+  <section id="sec-class" aria-labelledby="heading-class">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">Section 01</span>
+        <span class="dossier-meta" id="mode-meta-badge">COMPARATIVE VIEW · TERM 1 (SEP 2026) VS. TERM 2 (DEC 2026)</span>
+      </div>
+      <span class="dossier-meta">60-Item Terminal Exams (TE) &amp; SF9 Trimester Grades</span>
+    </div>
+
+    <div class="section-heading-row">
+      <h2 class="section-title" id="heading-class">Class Performance Overview</h2>
+      <p class="section-subtitle" id="class-subtitle">Class MPS surged +16.15 percentage points from Term 1 to Term 2 while score dispersion widened.</p>
+    </div>
+
+    <!-- 4 Hero KPI Cards -->
+    <div class="kpi-grid" id="kpi-grid">
+      <article class="figure-card">
+        <div class="kpi-label"><span class="index-num">01</span> <span id="kpi1-title">Exam MPS (Mean Score)</span></div>
+        <div class="kpi-value" id="kpi1-val">54.01% → 70.16%</div>
+        <div class="kpi-delta delta-pos" id="kpi1-delta">+16.15 pp · Mean 32.41 → 42.09 / 60</div>
+        <div class="kpi-note" id="kpi1-note">Still 4.84 pp below DepEd 75% mastery benchmark.</div>
+      </article>
+      <article class="figure-card">
+        <div class="kpi-label"><span class="index-num">02</span> <span id="kpi2-title">Exam Pass Rate (≥45/60)</span></div>
+        <div class="kpi-value" id="kpi2-val">3.1% → 56.3%</div>
+        <div class="kpi-delta delta-pos" id="kpi2-delta">1/32 → 18/32 learners passed (+17)</div>
+        <div class="kpi-note" id="kpi2-note">14 learners remain below 75% on TE2 (4 in Emerging).</div>
+      </article>
+      <article class="figure-card">
+        <div class="kpi-label"><span class="index-num">03</span> <span id="kpi3-title">SF9 Gen Math Trimester Mean</span></div>
+        <div class="kpi-value" id="kpi3-val">86.25 → 90.31</div>
+        <div class="kpi-delta delta-pos" id="kpi3-delta">+4.06 grade pts · 96.9% T2 pass rate</div>
+        <div class="kpi-note" id="kpi3-note">25 Advancing (90–100), 6 Benchmarking, 1 Developing.</div>
+      </article>
+      <article class="figure-card">
+        <div class="kpi-label"><span class="index-num">04</span> <span id="kpi4-title">Dispersion &amp; Item Quality</span></div>
+        <div class="kpi-value" id="kpi4-val">SD 6.26 → 10.87</div>
+        <div class="kpi-delta delta-warn" id="kpi4-delta">19/60 TE2 items flagged for review</div>
+        <div class="kpi-note" id="kpi4-note">TE2 contains 5 zero-correct items (0/32) &amp; 11 too-easy items.</div>
+      </article>
+    </div>
+
+    <!-- Primary Chart Row -->
+    <div class="panels-asymmetric">
+      <!-- Left: Trajectory / Score Chart -->
+      <article class="figure-card">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title" id="traj-panel-title">All 32 Learners: Term 1 to Term 2 Exam Trajectory (Sorted by TE2)</h3>
+            <p class="panel-meta" id="traj-panel-meta">Points out of 60 · Dashed line marks 45/60 (75% passing threshold) · Click any learner to jump to their Term 3 card</p>
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="traj-sort">Order</label>
+            <select id="traj-sort" class="field-select" onchange="renderTrajectoryPanel()">
+              <option value="t2desc">TE2 Score (High–Low)</option>
+              <option value="deltaDesc">Biggest Gains First</option>
+              <option value="deltaAsc">Declines First</option>
+              <option value="roll">Alphabetical (Roll 1–32)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="traj-compare-wrap">
+          <div class="trajectory-legend">
+            <span class="legend-item"><span class="legend-dot dot-t1"></span> Term 1 Score</span>
+            <span class="legend-item"><span class="legend-dot dot-t2-pass"></span> Term 2 Passed (≥45)</span>
+            <span class="legend-item"><span class="legend-dot dot-t2-dev"></span> Term 2 Developing (39–44)</span>
+            <span class="legend-item"><span class="legend-dot dot-t2-drop"></span> Term 2 Emerging / Declined</span>
+          </div>
+          <div class="trajectory-scroll" id="trajectory-list" role="region" aria-label="32-student trajectory chart"></div>
+        </div>
+
+        <div id="traj-single-wrap" style="display: none;">
+          <div class="chart-box-tall">
+            <canvas id="single-term-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="source-line">Source: AnalyticsReport_2026-09-08 ASSH4 GENMATH (TE1) &amp; Test Result Analysis MPS – TE2 ASSH4 (TE2).</div>
+      </article>
+
+      <!-- Right: Cross-Section Comparison & Exam-vs-SF9 Insight -->
+      <article class="figure-card">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">Cross-Section &amp; Exam-to-SF9 Alignment</h3>
+            <p class="panel-meta">ASSH4 vs. peer Grade 11 sections (Term 2 SF9) &amp; formative grade cushion</p>
+          </div>
+        </div>
+
+        <div class="section-comp-list">
+          <div class="section-comp-item is-focal">
+            <div class="section-comp-top">
+              <span class="section-comp-name">Grade 11 – ASSH4 (Focal)</span>
+              <span class="section-comp-stats">Mean 90.31 · 31/32 (96.9%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 90.31%;"></div></div>
+            <div class="pill-row">
+              <span class="tag tag-pos">25 Advancing (90–100)</span>
+              <span class="tag tag-info">6 Benchmarking (80–89)</span>
+              <span class="tag tag-gold">1 Developing (74)</span>
+            </div>
+          </div>
+          <div class="section-comp-item">
+            <div class="section-comp-top">
+              <span class="section-comp-name">Grade 11 – ASSH5</span>
+              <span class="section-comp-stats">Mean 85.50 · 32/32 (100.0%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill-context" style="width: 85.5%;"></div></div>
+            <div class="pill-row">
+              <span class="tag tag-neutral">4 Advancing</span>
+              <span class="tag tag-neutral">28 Benchmarking</span>
+            </div>
+          </div>
+          <div class="section-comp-item">
+            <div class="section-comp-top">
+              <span class="section-comp-name">Grade 11 – TECHPRO2</span>
+              <span class="section-comp-stats">Mean 83.66 · 28/29 (96.6%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill-context" style="width: 83.66%;"></div></div>
+            <div class="pill-row">
+              <span class="tag tag-neutral">3 Advancing</span>
+              <span class="tag tag-neutral">25 Benchmarking</span>
+              <span class="tag tag-neg">1 Emerging (60)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-box" style="min-height: 220px; margin-top: var(--space-md);">
+          <canvas id="scatter-chart"></canvas>
+        </div>
+
+        <div class="aside-box">
+          <h4 class="aside-title">Diagnostic Insight: The 20-Point Exam–SF9 Gap</h4>
+          <p class="aside-copy" id="gap-insight-text">ASSH4 leads all sections in SF9 Mean (90.31), yet TE2 MPS sits at 70.16%. Five zero-correct TE2 items (Items 25, 27, 46, 50, 52) and three 1–2/32 items suppressed the raw exam ceiling by ~13%—meaning active learners actually averaged ~81% on validatable items.</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- Secondary Row: Bloom's Taxonomy & Item Diagnostics -->
+    <div class="panels-even">
+      <article class="figure-card">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title" id="bloom-panel-title">Bloom’s Taxonomy Performance (% Correct)</h3>
+            <p class="panel-meta" id="bloom-panel-meta">Comparing Term 1 (10/10/10/10/10/10-like split) vs. Term 2 (48.3% Applying weight)</p>
+          </div>
+        </div>
+        <div class="chart-box" style="min-height: 280px;">
+          <canvas id="bloom-chart"></canvas>
+        </div>
+        <div class="aside-box">
+          <h4 class="aside-title">Cognitive Level Takeaway</h4>
+          <p class="aside-copy" id="bloom-takeaway">In Term 2, Understanding (78.1%), Evaluating (76.6%), Analyzing (75.5%), and Remembering (75.5%) all cleared the 75% target—but Applying (29 items, 48.3% of the test) lagged at 63.5%, dragging down overall MPS. Creating items (10 in T1) were absent in T2.</p>
+        </div>
+      </article>
+
+      <article class="figure-card">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title" id="quality-panel-title">Item Difficulty &amp; Discrimination (DX) Profile</h3>
+            <p class="panel-meta" id="quality-panel-meta">Distribution of item quality &amp; specific test items needing revision before Term 3</p>
+          </div>
+        </div>
+        <div class="chart-box" style="min-height: 280px;">
+          <canvas id="quality-chart"></canvas>
+        </div>
+        <div class="aside-box">
+          <h4 class="aside-title" id="quality-callout-title">Test Construction Audit (TE1 vs. TE2)</h4>
+          <p class="aside-copy" id="quality-callout-copy">TE1 had 60/60 items in 20–90% DF, but 7 items were Flawed (negative DX: 1, 2, 15, 29, 43, 47, 49) and 8 were Poor (DX = 0.00). TE2 improved discrimination (35 Excellent, 6 Good), yet 8 items were Too Difficult (0%–6.3% DF: Items 25, 27, 28, 43, 46, 50, 52, 60) and 11 were Too Easy (&gt;90% DF).</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 02: EXPLORABLE LEDGER & 60-ITEM MATRIX -->
+  <section id="sec-diagnostics" aria-labelledby="heading-diagnostics">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">Section 02</span>
+        <span class="dossier-meta">COMPLETE DATA LEDGER · 32 LEARNERS &amp; 60 EXAM ITEMS</span>
+      </div>
+      <div class="tab-bar" role="group" aria-label="Ledger table view">
+        <button type="button" class="term-btn" id="btn-tab-students" aria-pressed="true" onclick="setLedgerTab('students')">Student Ledger (32)</button>
+        <button type="button" class="term-btn" id="btn-tab-items" aria-pressed="false" onclick="setLedgerTab('items')">60-Item Matrix</button>
+      </div>
+    </div>
+
+    <div class="section-heading-row">
+      <h2 class="section-title" id="heading-diagnostics">Complete Assessment &amp; SF9 Ledger</h2>
+      <p class="section-subtitle" id="ledger-subtitle">Cross-reference raw exam scores, trimester Gen Math grades, and Mabisang Komunikasyon T2 flags.</p>
+    </div>
+
+    <!-- Student Ledger Panel -->
+    <div id="ledger-students-panel" class="figure-card">
+      <div class="table-controls">
+        <div class="control-group">
+          <label class="control-label" for="ledger-search">Filter Student Name</label>
+          <input type="search" id="ledger-search" class="field-input" placeholder="e.g., Roble, Magbanua…" oninput="renderStudentTable()">
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="ledger-sort">Sort Ledger By</label>
+          <select id="ledger-sort" class="field-select" onchange="renderStudentTable()">
+            <option value="roll">Roll No. (1–32)</option>
+            <option value="t2desc">TE2 Score (High–Low)</option>
+            <option value="t1desc">TE1 Score (High–Low)</option>
+            <option value="deltaDesc">Exam Gain (T2 − T1)</option>
+            <option value="sf9desc">SF9 Gen Math T2 (High–Low)</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Student Name</th>
+              <th class="num">TE1 (/60)</th>
+              <th class="num">TE2 (/60)</th>
+              <th class="num">Exam Δ</th>
+              <th class="num">SF9 Math T1→T2</th>
+              <th class="num">MabKom T1→T2</th>
+              <th>TE2 Descriptor</th>
+              <th>Term 3 Tier</th>
+            </tr>
+          </thead>
+          <tbody id="student-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 60-Item Matrix Panel -->
+    <div id="ledger-items-panel" class="figure-card" style="display: none;">
+      <div class="table-controls">
+        <div class="control-group">
+          <label class="control-label" for="item-filter">Filter Items</label>
+          <select id="item-filter" class="field-select" onchange="renderItemTable()">
+            <option value="all">All 60 Items</option>
+            <option value="t2review">TE2 Flagged for Review (19 items)</option>
+            <option value="t2zero">TE2 Too Difficult (0%–6.3% DF)</option>
+            <option value="t2easy">TE2 Too Easy (&gt;90% DF)</option>
+            <option value="flawed">Flawed / Negative DX (T1 or T2)</option>
+            <option value="applying">TE2 Applying Domain (29 items)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="item-bloom-filter">TE2 Bloom’s Level</label>
+          <select id="item-bloom-filter" class="field-select" onchange="renderItemTable()">
+            <option value="all">All Cognitive Levels</option>
+            <option value="Remembering">Remembering</option>
+            <option value="Understanding">Understanding</option>
+            <option value="Applying">Applying</option>
+            <option value="Analyzing">Analyzing</option>
+            <option value="Evaluating">Evaluating</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>TE1 Bloom’s</th>
+              <th class="num">TE1 DF (%)</th>
+              <th class="num">TE1 DX</th>
+              <th>TE1 Quality</th>
+              <th>TE2 Bloom’s</th>
+              <th class="num">TE2 DF (%)</th>
+              <th class="num">TE2 DX</th>
+              <th>TE2 Quality &amp; Action</th>
+            </tr>
+          </thead>
+          <tbody id="item-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: ALL 32 STUDENT PROGRESS & TERM 3 ADVICE CARDS -->
+  <section id="sec-students" aria-labelledby="heading-students">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">Section 03</span>
+        <span class="dossier-meta">INDIVIDUAL LEARNER PROFILES · ALL 32 GRADE 11 – ASSH4 STUDENTS</span>
+      </div>
+      <span class="dossier-meta" id="cards-count-badge">Showing 32 of 32 Learners</span>
+    </div>
+
+    <div class="section-heading-row">
+      <h2 class="section-title" id="heading-students">Individual Progress &amp; Term 3 Action Cards</h2>
+      <p class="section-subtitle">Grounded in each learner’s TE1/TE2 trajectory, SF9 General Mathematics standing, and cross-subject SF9 warning signals (including the school-wide Mabisang Komunikasyon T2 dip).</p>
+    </div>
+
+    <!-- Quick Tier Filter Chips -->
+    <div class="tier-summary-strip" role="group" aria-label="Quick tier filters">
+      <button type="button" class="tier-chip-btn" id="chip-all" aria-pressed="true" onclick="setTierChip('all')">All Learners (32)</button>
+      <button type="button" class="tier-chip-btn" id="chip-urgent" aria-pressed="false" onclick="setTierChip('urgent')">Urgent Remediation (4)</button>
+      <button type="button" class="tier-chip-btn" id="chip-bridge" aria-pressed="false" onclick="setTierChip('bridge')">Targeted Bridge (10)</button>
+      <button type="button" class="tier-chip-btn" id="chip-pass" aria-pressed="false" onclick="setTierChip('pass')">Consolidating Pass (8)</button>
+      <button type="button" class="tier-chip-btn" id="chip-advance" aria-pressed="false" onclick="setTierChip('advance')">Advancing Mastery (10)</button>
+    </div>
+
+    <!-- Search / Trajectory / Sort Controls -->
+    <div class="cards-filter-bar">
+      <div class="control-group">
+        <label class="control-label" for="card-search">Search Learner</label>
+        <input type="search" id="card-search" class="field-input" placeholder="Name or roll number…" oninput="renderStudentCards()">
+      </div>
+      <div class="control-group">
+        <label class="control-label" for="card-traj-filter">Trajectory Filter</label>
+        <select id="card-traj-filter" class="field-select" onchange="renderStudentCards()">
+          <option value="all">All Trajectories</option>
+          <option value="gained">Improved Exam Score (Δ &gt; 0)</option>
+          <option value="declined">Declined Exam Score (Δ &lt; 0)</option>
+          <option value="mabkom">MabKom T2 Dip (≤ 80 or Δ ≤ −8)</option>
+          <option value="sf9top">SF9 Gen Math Advancing (≥ 90)</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label class="control-label" for="card-sort">Sort Cards</label>
+        <select id="card-sort" class="field-select" onchange="renderStudentCards()">
+          <option value="priority">Term 3 Priority (Urgent First)</option>
+          <option value="roll">Roll No. (1–32)</option>
+          <option value="t2desc">TE2 Score (High–Low)</option>
+          <option value="deltaDesc">Biggest Exam Gain First</option>
+          <option value="sf9desc">SF9 Gen Math T2 (High–Low)</option>
+        </select>
+      </div>
+      <button type="button" class="btn-secondary" onclick="resetCardFilters()">Reset Filters</button>
+    </div>
+
+    <!-- 32 Student Cards Grid -->
+    <div class="student-cards-grid" id="student-cards-grid"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="dossier-footer">
+    <div>
+      Sources: Molave Vocational Technical School — AnalyticsReport_2026-09-08 ASSH4 GENMATH (TE1 MPS), Item Analysis Term 1 Gen Math Exam G11ASSH4, AnalyticsReport_2026-12-08 assh4 term2 (TE2 Item Analysis), Test Result Analysis MPS – TE2 ASSH4, Grade Distribution ASSH4/ASSH5/TECHPRO2 Term 2, and G11-ASSH4 SF9 Trimester Mastersheet (ClassRecordCIES v3.0 / v3.0.4, DO 015, s. 2026).
+    </div>
+    <div>
+      Prepared for Grade 11 – ASSH4 · SY 2026–2027 · Subject Teacher: Neljohn C. Parojinog · Department Heads: Grace M. Forniz / Jessa Lynn O. Mortola · Principal: Luther D. Castelo, EdD
+    </div>
+  </footer>
+
+</main>
+
+<script>
+// ─── GROUNDED DATA: ALL 32 GRADE 11-ASSH4 LEARNERS ─────────────────────────────
+// Note: TE1 order had Bañas at #12 and Balucos at #13; TE2 & SF9 had Balucos at #12 and Bañas at #13.
+// All scores below are matched strictly by student name across TE1, TE2, and SF9.
+const STUDENTS = [
+  { roll: 1, last: `ADLAON`, first: `VINCE KENNETH`, mid: `QUIDLAT`, t1: 31, t2: 48, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Benchmarking (Napamamalas)`, sf9: { phil: [87, 83], ec: [88, 90], mk: [86, 76], gm: [85, 90], gs: [89, 90], pg: [88, 91], lcs: [90, 94], kasT1: 89 } },
+  { roll: 2, last: `BERMEJO`, first: `JAN KARL`, mid: ``, t1: 20, t2: 43, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Developing (Napaunlad)`, sf9: { phil: [86, 82], ec: [86, 87], mk: [86, 76], gm: [84, 91], gs: [85, 89], pg: [87, 89], lcs: [90, 94], kasT1: 90 } },
+  { roll: 3, last: `LLOPEZ`, first: `DAVID GABRIEL`, mid: `ESTILLORE`, t1: 20, t2: 44, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Developing (Napaunlad)`, sf9: { phil: [87, 81], ec: [88, 86], mk: [86, 76], gm: [88, 89], gs: [95, 94], pg: [91, 91], lcs: [89, 92], kasT1: 90 } },
+  { roll: 4, last: `MACMOD`, first: `AHSAN`, mid: `ADAP`, t1: 29, t2: 46, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Connecting (Natutungo)`, sf9: { phil: [87, 82], ec: [87, 88], mk: [86, 75], gm: [86, 88], gs: [90, 91], pg: [87, 88], lcs: [90, 93], kasT1: 87 } },
+  { roll: 5, last: `MAGBANUA`, first: `JOHN VERGEL`, mid: `LABAJO`, t1: 31, t2: 51, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Benchmarking (Napamamalas)`, sf9: { phil: [91, 88], ec: [92, 93], mk: [90, 82], gm: [86, 93], gs: [95, 93], pg: [90, 92], lcs: [91, 94], kasT1: 97 } },
+  { roll: 6, last: `ORTE`, first: `SAMUEL III`, mid: `REMEDIOS`, t1: 22, t2: 40, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Developing (Napaunlad)`, sf9: { phil: [87, 84], ec: [87, 89], mk: [87, 78], gm: [85, 93], gs: [90, 91], pg: [87, 86], lcs: [90, 93], kasT1: 92 } },
+  { roll: 7, last: `SEVILLE`, first: `JAZEN`, mid: `DOROMAL`, t1: 36, t2: 46, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Connecting (Natutungo)`, sf9: { phil: [88, 82], ec: [88, 86], mk: [87, 77], gm: [85, 90], gs: [90, 92], pg: [85, 87], lcs: [91, 94], kasT1: 88 } },
+  { roll: 8, last: `YABO`, first: `VINCENT KYLE`, mid: `LUNA`, t1: 34, t2: 47, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Connecting (Natutungo)`, sf9: { phil: [91, 89], ec: [91, 93], mk: [90, 85], gm: [87, 92], gs: [90, 92], pg: [92, 92], lcs: [91, 91], kasT1: 91 } },
+  { roll: 9, last: `ACOSTA`, first: `AMBER TEFFAMAE`, mid: `ORTEZ`, t1: 32, t2: 50, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Benchmarking (Napamamalas)`, sf9: { phil: [88, 83], ec: [88, 88], mk: [88, 77], gm: [89, 93], gs: [88, 92], pg: [87, 88], lcs: [92, 90], kasT1: 89 } },
+  { roll: 10, last: `ALISER`, first: `STACY MARIAE`, mid: `PANCHO`, t1: 32, t2: 39, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Developing (Napaunlad)`, sf9: { phil: [91, 88], ec: [91, 94], mk: [90, 81], gm: [87, 90], gs: [93, 95], pg: [92, 94], lcs: [92, 93], kasT1: 94 } },
+  { roll: 11, last: `BACACAO`, first: `ALEIA`, mid: `ETOG`, t1: 40, t2: 50, t1Desc: `Developing (Napaunlad)`, t2Desc: `Benchmarking (Napamamalas)`, sf9: { phil: [88, 81], ec: [89, 87], mk: [87, 75], gm: [90, 93], gs: [90, 92], pg: [87, 88], lcs: [89, 91], kasT1: 90 } },
+  { roll: 12, last: `BALUCOS`, first: `AVRIEL ROSE`, mid: `NACALABAN`, t1: 27, t2: 33, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Emerging (Nagsisimula)`, sf9: { phil: [87, 84], ec: [86, 87], mk: [88, 80], gm: [84, 89], gs: [78, 82], pg: [87, 87], lcs: [90, 93], kasT1: 89 } },
+  { roll: 13, last: `BAÑAS`, first: `RHEA LOURINE`, mid: `MAGHANOY`, t1: 32, t2: 45, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Connecting (Natutungo)`, sf9: { phil: [90, 87], ec: [90, 93], mk: [89, 80], gm: [84, 92], gs: [91, 92], pg: [88, 92], lcs: [90, 94], kasT1: 92 } },
+  { roll: 14, last: `CALIAO`, first: `KRISTY LEE`, mid: `COMALING`, t1: 33, t2: 50, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Benchmarking (Napamamalas)`, sf9: { phil: [89, 85], ec: [89, 88], mk: [88, 81], gm: [84, 92], gs: [93, 91], pg: [89, 92], lcs: [90, 93], kasT1: 91 } },
+  { roll: 15, last: `CAMIGUING`, first: `ALTHEA KITH`, mid: `MALUGAO`, t1: 28, t2: 49, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Benchmarking (Napamamalas)`, sf9: { phil: [88, 81], ec: [88, 86], mk: [87, 76], gm: [85, 91], gs: [91, 90], pg: [88, 89], lcs: [93, 94], kasT1: 89 } },
+  { roll: 16, last: `CASAS`, first: `PRECIOUS LARA`, mid: `BOLOTAOLO`, t1: 37, t2: 44, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Developing (Napaunlad)`, sf9: { phil: [87, 85], ec: [87, 90], mk: [87, 80], gm: [89, 90], gs: [90, 92], pg: [91, 92], lcs: [91, 93], kasT1: 92 } },
+  { roll: 17, last: `DELA CERNA`, first: `ARVENA MARIE`, mid: ``, t1: 38, t2: 46, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Connecting (Natutungo)`, sf9: { phil: [88, 88], ec: [89, 90], mk: [87, 86], gm: [88, 93], gs: [94, 95], pg: [89, 90], lcs: [91, 91], kasT1: 91 } },
+  { roll: 18, last: `DIAN`, first: `SHAIRA`, mid: `JORGE`, t1: 32, t2: 44, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Developing (Napaunlad)`, sf9: { phil: [92, 91], ec: [92, 94], mk: [91, 88], gm: [89, 91], gs: [96, 96], pg: [91, 92], lcs: [92, 94], kasT1: 93 } },
+  { roll: 19, last: `DIZON`, first: `ATHENA MARIE`, mid: `CARBAJOSA`, t1: 16, t2: 20, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Emerging (Nagsisimula)`, sf9: { phil: [87, 80], ec: [86, 84], mk: [87, 75], gm: [81, 83], gs: [78, 82], pg: [86, 87], lcs: [87, 90], kasT1: 80 } },
+  { roll: 20, last: `EMBUSCADO`, first: `AUDREY NICOLE`, mid: `VARGAS`, t1: 31, t2: 45, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Connecting (Natutungo)`, sf9: { phil: [91, 86], ec: [90, 91], mk: [91, 80], gm: [84, 93], gs: [90, 91], pg: [90, 93], lcs: [93, 94], kasT1: 92 } },
+  { roll: 21, last: `JOROLAN`, first: `ZYRIELANNE`, mid: `NOYNAY`, t1: 34, t2: 44, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Developing (Napaunlad)`, sf9: { phil: [89, 86], ec: [89, 90], mk: [89, 81], gm: [87, 91], gs: [91, 91], pg: [92, 92], lcs: [89, 92], kasT1: 92 } },
+  { roll: 22, last: `MAGHANOY`, first: `LAIKA`, mid: `MONTEFALCON`, t1: 34, t2: 49, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Benchmarking (Napamamalas)`, sf9: { phil: [90, 87], ec: [89, 90], mk: [90, 83], gm: [88, 94], gs: [95, 93], pg: [89, 93], lcs: [92, 93], kasT1: 92 } },
+  { roll: 23, last: `MANAYAN`, first: `GREMAILA`, mid: `SUPERABLE`, t1: 31, t2: 49, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Benchmarking (Napamamalas)`, sf9: { phil: [88, 85], ec: [88, 89], mk: [88, 80], gm: [85, 92], gs: [87, 88], pg: [87, 90], lcs: [89, 94], kasT1: 88 } },
+  { roll: 24, last: `MOLEJON`, first: `ELLEN MAE`, mid: `ALAGENIO`, t1: 40, t2: 47, t1Desc: `Developing (Napaunlad)`, t2Desc: `Connecting (Natutungo)`, sf9: { phil: [87, 82], ec: [87, 86], mk: [87, 77], gm: [89, 91], gs: [91, 92], pg: [87, 91], lcs: [87, 90], kasT1: 88 } },
+  { roll: 25, last: `PACULBA`, first: `JHONAH JANE`, mid: `BESANDRE`, t1: 38, t2: 23, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Emerging (Nagsisimula)`, sf9: { phil: [91, 89], ec: [91, 94], mk: [90, 84], gm: [89, 87], gs: [92, 92], pg: [94, 94], lcs: [94, 93], kasT1: 93 } },
+  { roll: 26, last: `PRIETO`, first: `ALLYSSA JESHELLE`, mid: `DEL SOCCORO`, t1: 31, t2: 45, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Connecting (Natutungo)`, sf9: { phil: [92, 91], ec: [92, 93], mk: [91, 88], gm: [88, 92], gs: [94, 94], pg: [89, 92], lcs: [90, 94], kasT1: 93 } },
+  { roll: 27, last: `QUEZON`, first: `RHEA MAE`, mid: `NENEIL`, t1: 39, t2: 49, t1Desc: `Developing (Napaunlad)`, t2Desc: `Benchmarking (Napamamalas)`, sf9: { phil: [89, 84], ec: [88, 88], mk: [89, 80], gm: [89, 93], gs: [90, 93], pg: [88, 90], lcs: [92, 93], kasT1: 89 } },
+  { roll: 28, last: `REMONDE`, first: `CHRISTINE JHOY`, mid: `CABASAG`, t1: 40, t2: 0, t1Desc: `Developing (Napaunlad)`, t2Desc: `Emerging (Nagsisimula)`, sf9: { phil: [77, 35], ec: [77, 0], mk: [76, 70], gm: [77, 74], gs: [77, 0], pg: [77, 75], lcs: [82, 0], kasT1: 77 } },
+  { roll: 29, last: `ROBLE`, first: `JHAMAIKAH ZNEIL`, mid: `TAPINIT`, t1: 45, t2: 44, t1Desc: `Connecting (Natutungo)`, t2Desc: `Developing (Napaunlad)`, sf9: { phil: [92, 92], ec: [92, 94], mk: [91, 90], gm: [90, 91], gs: [95, 96], pg: [92, 93], lcs: [93, 94], kasT1: 97 } },
+  { roll: 30, last: `URSABIA`, first: `ANGEL FAITH`, mid: `UNTAG`, t1: 34, t2: 50, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Benchmarking (Napamamalas)`, sf9: { phil: [89, 83], ec: [89, 88], mk: [89, 78], gm: [86, 91], gs: [89, 91], pg: [90, 90], lcs: [93, 93], kasT1: 90 } },
+  { roll: 31, last: `VARGAS`, first: `ELLYSA MAE`, mid: `BASIT`, t1: 34, t2: 23, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Emerging (Nagsisimula)`, sf9: { phil: [89, 84], ec: [88, 87], mk: [89, 80], gm: [87, 88], gs: [84, 86], pg: [91, 91], lcs: [91, 93], kasT1: 90 } },
+  { roll: 32, last: `WAMINAL`, first: `DAPHNIE SOPHIA MAEVE`, mid: ``, t1: 36, t2: 44, t1Desc: `Emerging (Nagsisimula)`, t2Desc: `Developing (Napaunlad)`, sf9: { phil: [91, 85], ec: [90, 89], mk: [91, 81], gm: [85, 90], gs: [89, 90], pg: [89, 92], lcs: [91, 93], kasT1: 90 } }
+];
+
+// ─── GROUNDED DATA: 60 EXAM ITEMS (TERM 1 & TERM 2) ────────────────────────────
+const ITEMS_T1 = [
+  { n: 1, b: `Un`, c: 21, df: 65.6, interp: `Moderate`, dx: -0.22, q: `Flawed` },
+  { n: 2, b: `Re`, c: 17, df: 53.1, interp: `Moderate`, dx: -0.22, q: `Flawed` },
+  { n: 3, b: `Ap`, c: 20, df: 62.5, interp: `Moderate`, dx: 0.44, q: `Excellent` },
+  { n: 4, b: `An`, c: 16, df: 50.0, interp: `Moderate`, dx: 0.33, q: `Excellent` },
+  { n: 5, b: `Ev`, c: 14, df: 43.8, interp: `Moderate`, dx: 0.33, q: `Excellent` },
+  { n: 6, b: `Cr`, c: 15, df: 46.9, interp: `Moderate`, dx: 0.11, q: `Fair` },
+  { n: 7, b: `Un`, c: 18, df: 56.3, interp: `Moderate`, dx: 0.11, q: `Fair` },
+  { n: 8, b: `Re`, c: 16, df: 50.0, interp: `Moderate`, dx: 0.67, q: `Excellent` },
+  { n: 9, b: `Ap`, c: 19, df: 59.4, interp: `Moderate`, dx: 0.22, q: `Good` },
+  { n: 10, b: `An`, c: 16, df: 50.0, interp: `Moderate`, dx: 0.44, q: `Excellent` },
+  { n: 11, b: `Ev`, c: 16, df: 50.0, interp: `Moderate`, dx: 0.00, q: `Poor` },
+  { n: 12, b: `Cr`, c: 17, df: 53.1, interp: `Moderate`, dx: 0.44, q: `Excellent` },
+  { n: 13, b: `Un`, c: 22, df: 68.8, interp: `Moderate`, dx: 0.44, q: `Excellent` },
+  { n: 14, b: `Re`, c: 16, df: 50.0, interp: `Moderate`, dx: 0.00, q: `Poor` },
+  { n: 15, b: `Ap`, c: 19, df: 59.4, interp: `Moderate`, dx: -0.22, q: `Flawed` },
+  { n: 16, b: `An`, c: 13, df: 40.6, interp: `Moderate`, dx: 0.00, q: `Poor` },
+  { n: 17, b: `Ev`, c: 22, df: 68.8, interp: `Moderate`, dx: 0.44, q: `Excellent` },
+  { n: 18, b: `Cr`, c: 16, df: 50.0, interp: `Moderate`, dx: 0.56, q: `Excellent` },
+  { n: 19, b: `Un`, c: 16, df: 50.0, interp: `Moderate`, dx: 0.22, q: `Good` },
+  { n: 20, b: `Re`, c: 21, df: 65.6, interp: `Moderate`, dx: 0.22, q: `Good` },
+  { n: 21, b: `Ap`, c: 11, df: 34.4, interp: `Difficult`, dx: 0.00, q: `Poor` },
+  { n: 22, b: `An`, c: 16, df: 50.0, interp: `Moderate`, dx: 0.67, q: `Excellent` },
+  { n: 23, b: `Ev`, c: 17, df: 53.1, interp: `Moderate`, dx: 0.22, q: `Good` },
+  { n: 24, b: `Cr`, c: 19, df: 59.4, interp: `Moderate`, dx: 0.00, q: `Poor` },
+  { n: 25, b: `Un`, c: 14, df: 43.8, interp: `Moderate`, dx: 0.44, q: `Excellent` },
+  { n: 26, b: `Re`, c: 19, df: 59.4, interp: `Moderate`, dx: 0.22, q: `Good` },
+  { n: 27, b: `Ap`, c: 16, df: 50.0, interp: `Moderate`, dx: 0.44, q: `Excellent` },
+  { n: 28, b: `An`, c: 17, df: 53.1, interp: `Moderate`, dx: 0.33, q: `Excellent` },
+  { n: 29, b: `Ev`, c: 19, df: 59.4, interp: `Moderate`, dx: -0.11, q: `Flawed` },
+  { n: 30, b: `Cr`, c: 18, df: 56.3, interp: `Moderate`, dx: 0.33, q: `Excellent` },
+  { n: 31, b: `Un`, c: 13, df: 40.6, interp: `Moderate`, dx: 0.22, q: `Good` },
+  { n: 32, b: `Re`, c: 12, df: 37.5, interp: `Difficult`, dx: 0.00, q: `Poor` },
+  { n: 33, b: `Ap`, c: 20, df: 62.5, interp: `Moderate`, dx: 0.00, q: `Poor` },
+  { n: 34, b: `An`, c: 14, df: 43.8, interp: `Moderate`, dx: 0.33, q: `Excellent` },
+  { n: 35, b: `Ev`, c: 21, df: 65.6, interp: `Moderate`, dx: 0.22, q: `Good` },
+  { n: 36, b: `Cr`, c: 20, df: 62.5, interp: `Moderate`, dx: 0.67, q: `Excellent` },
+  { n: 37, b: `Un`, c: 16, df: 50.0, interp: `Moderate`, dx: 0.11, q: `Fair` },
+  { n: 38, b: `Re`, c: 19, df: 59.4, interp: `Moderate`, dx: 0.44, q: `Excellent` },
+  { n: 39, b: `Ap`, c: 14, df: 43.8, interp: `Moderate`, dx: 0.22, q: `Good` },
+  { n: 40, b: `An`, c: 16, df: 50.0, interp: `Moderate`, dx: 0.33, q: `Excellent` },
+  { n: 41, b: `Ev`, c: 20, df: 62.5, interp: `Moderate`, dx: 0.11, q: `Fair` },
+  { n: 42, b: `Cr`, c: 14, df: 43.8, interp: `Moderate`, dx: 0.44, q: `Excellent` },
+  { n: 43, b: `Un`, c: 24, df: 75.0, interp: `Easy`, dx: -0.11, q: `Flawed` },
+  { n: 44, b: `Re`, c: 18, df: 56.3, interp: `Moderate`, dx: 0.22, q: `Good` },
+  { n: 45, b: `Ap`, c: 15, df: 46.9, interp: `Moderate`, dx: 0.56, q: `Excellent` },
+  { n: 46, b: `An`, c: 17, df: 53.1, interp: `Moderate`, dx: 0.56, q: `Excellent` },
+  { n: 47, b: `Ev`, c: 16, df: 50.0, interp: `Moderate`, dx: -0.22, q: `Flawed` },
+  { n: 48, b: `Cr`, c: 20, df: 62.5, interp: `Moderate`, dx: 0.11, q: `Fair` },
+  { n: 49, b: `Un`, c: 19, df: 59.4, interp: `Moderate`, dx: -0.22, q: `Flawed` },
+  { n: 50, b: `Re`, c: 15, df: 46.9, interp: `Moderate`, dx: 0.22, q: `Good` },
+  { n: 51, b: `Ev`, c: 19, df: 59.4, interp: `Moderate`, dx: 0.33, q: `Excellent` },
+  { n: 52, b: `Cr`, c: 16, df: 50.0, interp: `Moderate`, dx: 0.33, q: `Excellent` },
+  { n: 53, b: `Un`, c: 21, df: 65.6, interp: `Moderate`, dx: 0.11, q: `Fair` },
+  { n: 54, b: `Re`, c: 20, df: 62.5, interp: `Moderate`, dx: 0.44, q: `Excellent` },
+  { n: 55, b: `Ap`, c: 14, df: 43.8, interp: `Moderate`, dx: 0.33, q: `Excellent` },
+  { n: 56, b: `An`, c: 24, df: 75.0, interp: `Easy`, dx: 0.00, q: `Poor` },
+  { n: 57, b: `Ev`, c: 15, df: 46.9, interp: `Moderate`, dx: 0.22, q: `Good` },
+  { n: 58, b: `Cr`, c: 15, df: 46.9, interp: `Moderate`, dx: 0.67, q: `Excellent` },
+  { n: 59, b: `Un`, c: 16, df: 50.0, interp: `Moderate`, dx: 0.33, q: `Excellent` },
+  { n: 60, b: `Re`, c: 18, df: 56.3, interp: `Moderate`, dx: 0.44, q: `Excellent` }
+];
+
+const ITEMS_T2 = [
+  { n: 1, b: `Understanding`, c: 30, df: 93.8, interp: `Too Easy`, dx: 0.22, q: `Good` },
+  { n: 2, b: `Applying`, c: 19, df: 59.4, interp: `Moderate`, dx: 0.78, q: `Excellent` },
+  { n: 3, b: `Applying`, c: 22, df: 68.8, interp: `Moderate`, dx: 0.67, q: `Excellent` },
+  { n: 4, b: `Applying`, c: 27, df: 84.4, interp: `Easy`, dx: 0.56, q: `Excellent` },
+  { n: 5, b: `Analyzing`, c: 18, df: 56.3, interp: `Moderate`, dx: 0.33, q: `Excellent` },
+  { n: 6, b: `Evaluating`, c: 26, df: 81.3, interp: `Easy`, dx: 0.33, q: `Excellent` },
+  { n: 7, b: `Understanding`, c: 23, df: 71.9, interp: `Easy`, dx: 0.44, q: `Excellent` },
+  { n: 8, b: `Analyzing`, c: 25, df: 78.1, interp: `Easy`, dx: 0.33, q: `Excellent` },
+  { n: 9, b: `Evaluating`, c: 25, df: 78.1, interp: `Easy`, dx: 0.33, q: `Excellent` },
+  { n: 10, b: `Remembering`, c: 26, df: 81.3, interp: `Easy`, dx: 0.22, q: `Good` },
+  { n: 11, b: `Applying`, c: 24, df: 75.0, interp: `Easy`, dx: 0.22, q: `Good` },
+  { n: 12, b: `Applying`, c: 26, df: 81.3, interp: `Easy`, dx: 0.67, q: `Excellent` },
+  { n: 13, b: `Applying`, c: 26, df: 81.3, interp: `Easy`, dx: 0.56, q: `Excellent` },
+  { n: 14, b: `Understanding`, c: 28, df: 87.5, interp: `Easy`, dx: 0.33, q: `Excellent` },
+  { n: 15, b: `Applying`, c: 29, df: 90.6, interp: `Too Easy`, dx: 0.33, q: `Excellent` },
+  { n: 16, b: `Understanding`, c: 31, df: 96.9, interp: `Too Easy`, dx: 0.11, q: `Fair` },
+  { n: 17, b: `Understanding`, c: 29, df: 90.6, interp: `Too Easy`, dx: 0.33, q: `Excellent` },
+  { n: 18, b: `Applying`, c: 13, df: 40.6, interp: `Moderate`, dx: -0.33, q: `Flawed` },
+  { n: 19, b: `Applying`, c: 28, df: 87.5, interp: `Easy`, dx: 0.33, q: `Excellent` },
+  { n: 20, b: `Analyzing`, c: 30, df: 93.8, interp: `Too Easy`, dx: 0.22, q: `Good` },
+  { n: 21, b: `Remembering`, c: 23, df: 71.9, interp: `Easy`, dx: 0.44, q: `Excellent` },
+  { n: 22, b: `Remembering`, c: 24, df: 75.0, interp: `Easy`, dx: 0.44, q: `Excellent` },
+  { n: 23, b: `Remembering`, c: 20, df: 62.5, interp: `Moderate`, dx: 0.56, q: `Excellent` },
+  { n: 24, b: `Remembering`, c: 28, df: 87.5, interp: `Easy`, dx: 0.33, q: `Excellent` },
+  { n: 25, b: `Applying`, c: 0, df: 0.0, interp: `Too Difficult`, dx: 0.00, q: `Poor` },
+  { n: 26, b: `Applying`, c: 26, df: 81.3, interp: `Easy`, dx: 0.44, q: `Excellent` },
+  { n: 27, b: `Understanding`, c: 0, df: 0.0, interp: `Too Difficult`, dx: 0.00, q: `Poor` },
+  { n: 28, b: `Applying`, c: 1, df: 3.1, interp: `Too Difficult`, dx: 0.00, q: `Poor` },
+  { n: 29, b: `Remembering`, c: 27, df: 84.4, interp: `Easy`, dx: 0.56, q: `Excellent` },
+  { n: 30, b: `Applying`, c: 24, df: 75.0, interp: `Easy`, dx: 0.33, q: `Excellent` },
+  { n: 31, b: `Evaluating`, c: 22, df: 68.8, interp: `Moderate`, dx: 0.67, q: `Excellent` },
+  { n: 32, b: `Analyzing`, c: 22, df: 68.8, interp: `Moderate`, dx: 0.78, q: `Excellent` },
+  { n: 33, b: `Analyzing`, c: 20, df: 62.5, interp: `Moderate`, dx: 0.67, q: `Excellent` },
+  { n: 34, b: `Understanding`, c: 31, df: 96.9, interp: `Too Easy`, dx: 0.11, q: `Fair` },
+  { n: 35, b: `Applying`, c: 26, df: 81.3, interp: `Easy`, dx: 0.00, q: `Poor` },
+  { n: 36, b: `Applying`, c: 26, df: 81.3, interp: `Easy`, dx: 0.67, q: `Excellent` },
+  { n: 37, b: `Applying`, c: 27, df: 84.4, interp: `Easy`, dx: 0.56, q: `Excellent` },
+  { n: 38, b: `Applying`, c: 27, df: 84.4, interp: `Easy`, dx: 0.44, q: `Excellent` },
+  { n: 39, b: `Applying`, c: 29, df: 90.6, interp: `Too Easy`, dx: 0.33, q: `Excellent` },
+  { n: 40, b: `Applying`, c: 28, df: 87.5, interp: `Easy`, dx: 0.22, q: `Good` },
+  { n: 41, b: `Understanding`, c: 27, df: 84.4, interp: `Easy`, dx: 0.56, q: `Excellent` },
+  { n: 42, b: `Applying`, c: 27, df: 84.4, interp: `Easy`, dx: 0.44, q: `Excellent` },
+  { n: 43, b: `Applying`, c: 1, df: 3.1, interp: `Too Difficult`, dx: -0.11, q: `Flawed` },
+  { n: 44, b: `Applying`, c: 28, df: 87.5, interp: `Easy`, dx: 0.44, q: `Excellent` },
+  { n: 45, b: `Applying`, c: 24, df: 75.0, interp: `Easy`, dx: 0.56, q: `Excellent` },
+  { n: 46, b: `Applying`, c: 0, df: 0.0, interp: `Too Difficult`, dx: 0.00, q: `Poor` },
+  { n: 47, b: `Remembering`, c: 28, df: 87.5, interp: `Easy`, dx: 0.44, q: `Excellent` },
+  { n: 48, b: `Remembering`, c: 31, df: 96.9, interp: `Too Easy`, dx: 0.11, q: `Fair` },
+  { n: 49, b: `Remembering`, c: 29, df: 90.6, interp: `Too Easy`, dx: 0.33, q: `Excellent` },
+  { n: 50, b: `Remembering`, c: 0, df: 0.0, interp: `Too Difficult`, dx: 0.00, q: `Poor` },
+  { n: 51, b: `Applying`, c: 28, df: 87.5, interp: `Easy`, dx: 0.44, q: `Excellent` },
+  { n: 52, b: `Applying`, c: 0, df: 0.0, interp: `Too Difficult`, dx: 0.00, q: `Poor` },
+  { n: 53, b: `Understanding`, c: 26, df: 81.3, interp: `Easy`, dx: 0.11, q: `Fair` },
+  { n: 54, b: `Remembering`, c: 26, df: 81.3, interp: `Easy`, dx: 0.33, q: `Excellent` },
+  { n: 55, b: `Remembering`, c: 28, df: 87.5, interp: `Easy`, dx: 0.33, q: `Excellent` },
+  { n: 56, b: `Analyzing`, c: 30, df: 93.8, interp: `Too Easy`, dx: 0.22, q: `Good` },
+  { n: 57, b: `Applying`, c: 29, df: 90.6, interp: `Too Easy`, dx: 0.33, q: `Excellent` },
+  { n: 58, b: `Applying`, c: 22, df: 68.8, interp: `Moderate`, dx: 0.67, q: `Excellent` },
+  { n: 59, b: `Evaluating`, c: 25, df: 78.1, interp: `Easy`, dx: 0.33, q: `Excellent` },
+  { n: 60, b: `Applying`, c: 2, df: 6.3, interp: `Too Difficult`, dx: 0.11, q: `Fair` }
+];
+
+const BLOOM_FULL = {
+  Re: `Remembering`,
+  Un: `Understanding`,
+  Ap: `Applying`,
+  An: `Analyzing`,
+  Ev: `Evaluating`,
+  Cr: `Creating`
+};
+
+// ─── STATE & THEME TOKENS ──────────────────────────────────────────────────────
+let dashboardMode = `compare`; // 'compare' | 't1' | 't2'
+let ledgerTab = `students`;      // 'students' | 'items'
+let activeTierChip = `all`;
+let singleChartInst = null;
+let scatterChartInst = null;
+let bloomChartInst = null;
+let qualityChartInst = null;
+
+function cssToken(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+// ─── STUDENT ENRICHMENT & TERM 3 ADVICE ENGINE ─────────────────────────────────
+function classifyStudent(s) {
+  const delta = s.t2 - s.t1;
+  const t1Pct = (s.t1 / 60) * 100;
+  const t2Pct = (s.t2 / 60) * 100;
+  const gmDelta = s.sf9.gm[1] - s.sf9.gm[0];
+  const mkDelta = s.sf9.mk[1] - s.sf9.mk[0];
+
+  let tier = `bridge`;
+  let tierLabel = `Targeted Bridge`;
+  let tierPriority = 2;
+
+  if (s.t2 < 30) {
+    tier = `urgent`;
+    tierLabel = `Urgent Remediation`;
+    tierPriority = 1;
+  } else if (s.t2 < 45) {
+    tier = `bridge`;
+    tierLabel = `Targeted Bridge`;
+    tierPriority = 2;
+  } else if (s.t2 < 48) {
+    tier = `pass`;
+    tierLabel = `Consolidating Pass`;
+    tierPriority = 3;
+  } else {
+    tier = `advance`;
+    tierLabel = `Advancing Mastery`;
+    tierPriority = 4;
+  }
+
+  // Build bespoke, data-grounded Term 3 advice
+  let advice = ``;
+  let targetGoal = ``;
+
+  if (s.roll === 28) {
+    advice = `Zero score on TE2 (down from 40/60 in TE1) alongside T2 zeros in Effective Communication, General Science, and Life & Career Skills—plus a 77→35 drop in Philosophy—signals an acute Term 2 attendance or completion disruption rather than lack of ability. Prioritize an immediate adviser-parent conference to settle missed outputs before Term 3 begins.`;
+    targetGoal = `Term 3 Target: Re-entry plan + restore ≥45/60 (75%) baseline`;
+  } else if (s.roll === 25) {
+    advice = `Sharp 15-point exam regression (38/60 → 23/60) contrasts with strong coursework in Philippine Governance (94) and Effective Communication (94). Focus Term 3 preparation on independent, untimed-to-timed procedural drills in the Applying domain (29/60 TE2 items) without peer scaffolding.`;
+    targetGoal = `Term 3 Target: Recover to ≥42/60 (+19 pts) & hold SF9 ≥90`;
+  } else if (s.roll === 31) {
+    advice = `Exam score dropped 11 points (34/60 → 23/60) while SF9 Gen Math held at 87→88 and Mabisang Komunikasyon fell 89→80. Audit TE2 response errors to separate conceptual gaps from pacing fatigue, and schedule twice-weekly 20-minute worked-example practice before TE3.`;
+    targetGoal = `Term 3 Target: Stabilize test pacing to reach ≥40/60`;
+  } else if (s.roll === 19) {
+    advice = `Improved slightly (+4 pts, 16→20/60) yet remains at 33.3% with the lowest active SF9 Gen Math (81→83) and General Science (82). Requires foundational clinic support in Term 3: build step-by-step formula reference sheets and master Remembering/Understanding items before tackling multi-step applications.`;
+    targetGoal = `Term 3 Target: Build foundational fluency toward 35+/60`;
+  } else if (s.roll === 12) {
+    advice = `Improved +6 points (27→33/60) and lifted SF9 Gen Math from 84 to 89, yet remains 12 points shy of the 45/60 exam threshold (with General Science at 82). In Term 3, convert strong classroom participation into exam readiness via weekly 10-item timed Applying drills.`;
+    targetGoal = `Term 3 Target: Bridge +12 pts to reach 45/60 (75%)`;
+  } else if (s.roll === 29) {
+    advice = `The sole TE1 passer (45/60) slipped 1 point to 44/60 (73.3%) on TE2 despite exceptional SF9 marks (91 Gen Math, 96 Gen Sci, 97 Kasaysayan). Review careless slips on Applying items and treat TE2’s five 0%-correct items as diagnostic noise; one clean double-check pass restores 80%+ mastery.`;
+    targetGoal = `Term 3 Target: Reclaim exam pass & push to ≥50/60 (83%+)`;
+  } else if (s.t2 >= 40 && s.t2 <= 44 && delta >= 15) {
+    advice = `Standout Term 2 turnaround (+${delta} pts, ${s.t1}→${s.t2}/60) with SF9 Gen Math climbing to ${s.sf9.gm[1]}. Now only ${45 - s.t2} point${45 - s.t2 === 1 ? `` : `s`} short of the 75% exam pass mark; sustain this momentum in Term 3 by drilling multi-step Applying problems to lock in ≥48/60.`;
+    targetGoal = `Term 3 Target: Cross 45/60 pass line (+${45 - s.t2} pts minimum)`;
+  } else if (s.t2 >= 39 && s.t2 <= 44) {
+    const mkNote = s.sf9.mk[1] <= 80 ? ` Note Mabisang Komunikasyon T2 fell to ${s.sf9.mk[1]}.` : ``;
+    advice = `Solid +${delta}-point gain (${s.t1}→${s.t2}/60) and strong SF9 Gen Math (${s.sf9.gm[0]}→${s.sf9.gm[1]}), sitting just ${45 - s.t2} pts below the 75% exam threshold.${mkNote} In Term 3, prioritize error-analysis logs on Applying items (the class’s 63.5% bottleneck) to turn Developing into Connecting.`;
+    targetGoal = `Term 3 Target: Gain +${48 - s.t2} pts to enter Benchmarking (≥48/60)`;
+  } else if (s.t2 >= 45 && s.t2 <= 47) {
+    const mkNote = mkDelta <= -9 ? ` Watch the ${Math.abs(mkDelta)}-pt Mabisang Komunikasyon T2 dip (${s.sf9.mk[0]}→${s.sf9.mk[1]}).` : ``;
+    advice = `Crossed the 75% exam pass mark (+${delta} pts, ${s.t1}→${s.t2}/60) while maintaining ${s.sf9.gm[1]} in SF9 Gen Math.${mkNote} For Term 3, sharpen speed on Analyzing and Evaluating word problems to move comfortably from Connecting (75–78%) into Benchmarking (≥80%).`;
+    targetGoal = `Term 3 Target: Advance from ${s.t2}/60 to ≥50/60 (Benchmarking)`;
+  } else {
+    const mkNote = s.sf9.mk[1] <= 78 ? ` Address the sharp Mabisang Komunikasyon T2 drop (${s.sf9.mk[0]}→${s.sf9.mk[1]}) alongside math enrichment.` : ``;
+    advice = `Top-tier performance: surged +${delta} pts (${s.t1}→${s.t2}/60, ${t2Pct.toFixed(1)}%) with ${s.sf9.gm[1]} in SF9 Gen Math.${mkNote} In Term 3, channel mastery into non-routine synthesis/Creating problems and peer-coach Developing classmates on Applying workflows.`;
+    targetGoal = `Term 3 Target: Push toward ≥54/60 (90% Advancing tier)`;
+  }
+
+  return {
+    ...s,
+    fullName: `${s.last}, ${s.first}${s.mid ? ` ` + s.mid : ``}`,
+    shortName: `${s.last}, ${s.first.split(` `)[0]}`,
+    delta,
+    t1Pct,
+    t2Pct,
+    gmDelta,
+    mkDelta,
+    tier,
+    tierLabel,
+    tierPriority,
+    advice,
+    targetGoal
+  };
+}
+
+const ENRICHED = STUDENTS.map(classifyStudent);
+
+// ─── COMPUTE BLOOM'S & QUALITY AGGREGATES FROM 60 ITEMS ────────────────────────
+function computeBloomSummary() {
+  const levels = [`Remembering`, `Understanding`, `Applying`, `Analyzing`, `Evaluating`, `Creating`];
+  const t1Map = {};
+  const t2Map = {};
+  levels.forEach(l => {
+    t1Map[l] = { items: 0, correct: 0 };
+    t2Map[l] = { items: 0, correct: 0 };
+  });
+
+  ITEMS_T1.forEach(it => {
+    const full = BLOOM_FULL[it.b];
+    if (t1Map[full]) {
+      t1Map[full].items += 1;
+      t1Map[full].correct += it.c;
+    }
+  });
+  ITEMS_T2.forEach(it => {
+    if (t2Map[it.b]) {
+      t2Map[it.b].items += 1;
+      t2Map[it.b].correct += it.c;
+    }
+  });
+
+  return levels.map(l => ({
+    level: l,
+    t1Items: t1Map[l].items,
+    t1Pct: t1Map[l].items ? +((t1Map[l].correct / (t1Map[l].items * 32)) * 100).toFixed(1) : null,
+    t2Items: t2Map[l].items,
+    t2Pct: t2Map[l].items ? +((t2Map[l].correct / (t2Map[l].items * 32)) * 100).toFixed(1) : null
+  }));
+}
+
+function computeQualitySummary() {
+  const cats = [`Excellent`, `Good`, `Fair`, `Poor`, `Flawed`];
+  const t1Counts = { Excellent: 0, Good: 0, Fair: 0, Poor: 0, Flawed: 0 };
+  const t2Counts = { Excellent: 0, Good: 0, Fair: 0, Poor: 0, Flawed: 0 };
+  ITEMS_T1.forEach(it => { t1Counts[it.q] += 1; });
+  ITEMS_T2.forEach(it => { t2Counts[it.q] += 1; });
+  return { cats, t1Counts, t2Counts };
+}
+
+const BLOOM_SUMMARY = computeBloomSummary();
+const QUALITY_SUMMARY = computeQualitySummary();
+
+// ─── DASHBOARD MODE SWITCHER ───────────────────────────────────────────────────
+function setDashboardMode(mode) {
+  dashboardMode = mode;
+  const mapBtn = { compare: `btn-mode-compare`, t1: `btn-mode-t1`, t2: `btn-mode-t2` };
+  Object.keys(mapBtn).forEach(k => {
+    const btn = document.getElementById(mapBtn[k]);
+    if (btn) btn.setAttribute(`aria-pressed`, k === mode ? `true` : `false`);
+  });
+
+  updateKPIs();
+  renderTrajectoryPanel();
+  renderScatterChart();
+  renderBloomChart();
+  renderQualityChart();
+}
+
+function updateKPIs() {
+  const badge = document.getElementById(`mode-meta-badge`);
+  const sub = document.getElementById(`class-subtitle`);
+  const k1t = document.getElementById(`kpi1-title`), k1v = document.getElementById(`kpi1-val`), k1d = document.getElementById(`kpi1-delta`), k1n = document.getElementById(`kpi1-note`);
+  const k2t = document.getElementById(`kpi2-title`), k2v = document.getElementById(`kpi2-val`), k2d = document.getElementById(`kpi2-delta`), k2n = document.getElementById(`kpi2-note`);
+  const k3t = document.getElementById(`kpi3-title`), k3v = document.getElementById(`kpi3-val`), k3d = document.getElementById(`kpi3-delta`), k3n = document.getElementById(`kpi3-note`);
+  const k4t = document.getElementById(`kpi4-title`), k4v = document.getElementById(`kpi4-val`), k4d = document.getElementById(`kpi4-delta`), k4n = document.getElementById(`kpi4-note`);
+  const gapText = document.getElementById(`gap-insight-text`);
+  const bloomMeta = document.getElementById(`bloom-panel-meta`);
+  const bloomTake = document.getElementById(`bloom-takeaway`);
+  const qualMeta = document.getElementById(`quality-panel-meta`);
+  const qualCopy = document.getElementById(`quality-callout-copy`);
+
+  if (!k1v) return;
+
+  if (dashboardMode === `compare`) {
+    if (badge) badge.textContent = `COMPARATIVE VIEW · TERM 1 (SEP 2026) VS. TERM 2 (DEC 2026)`;
+    if (sub) sub.textContent = `Class MPS surged +16.15 percentage points from Term 1 to Term 2 while score dispersion widened.`;
+    k1t.textContent = `Exam MPS (Mean Score)`;
+    k1v.textContent = `54.01% → 70.16%`;
+    k1d.className = `kpi-delta delta-pos`;
+    k1d.textContent = `+16.15 pp · Mean 32.41 → 42.09 / 60`;
+    k1n.textContent = `Still 4.84 pp below DepEd 75% mastery benchmark.`;
+
+    k2t.textContent = `Exam Pass Rate (≥45/60)`;
+    k2v.textContent = `3.1% → 56.3%`;
+    k2d.className = `kpi-delta delta-pos`;
+    k2d.textContent = `1/32 → 18/32 learners passed (+17)`;
+    k2n.textContent = `14 learners remain below 75% on TE2 (4 in Emerging).`;
+
+    k3t.textContent = `SF9 Gen Math Trimester Mean`;
+    k3v.textContent = `86.25 → 90.31`;
+    k3d.className = `kpi-delta delta-pos`;
+    k3d.textContent = `+4.06 grade pts · 96.9% T2 pass rate`;
+    k3n.textContent = `25 Advancing (90–100), 6 Benchmarking, 1 Developing.`;
+
+    k4t.textContent = `Dispersion & Item Quality`;
+    k4v.textContent = `SD 6.26 → 10.87`;
+    k4d.className = `kpi-delta delta-warn`;
+    k4d.textContent = `19/60 TE2 items flagged for review`;
+    k4n.textContent = `TE2 contains 5 zero-correct items (0/32) & 11 too-easy items.`;
+
+    if (gapText) gapText.textContent = `ASSH4 leads all sections in SF9 Mean (90.31), yet TE2 MPS sits at 70.16%. Five zero-correct TE2 items (Items 25, 27, 46, 50, 52) and three 1–2/32 items suppressed the raw exam ceiling by ~13%—meaning active learners actually averaged ~81% on validatable items.`;
+    if (bloomMeta) bloomMeta.textContent = `Term 1 vs. Term 2 accuracy across all 6 Bloom’s taxonomy levels`;
+    if (bloomTake) bloomTake.textContent = `In Term 2, Understanding (78.1%), Evaluating (76.6%), Analyzing (75.5%), and Remembering (75.5%) all cleared the 75% target—but Applying (29 items, 48.3% of the test) lagged at 63.5%, dragging down overall MPS. Creating items (10 in T1) were absent in T2.`;
+    if (qualMeta) qualMeta.textContent = `Discrimination quality counts across 60 items (TE1 vs. TE2)`;
+    if (qualCopy) qualCopy.textContent = `TE1 had 60/60 items in 20–90% DF, but 7 items were Flawed (negative DX: 1, 2, 15, 29, 43, 47, 49) and 8 were Poor (DX = 0.00). TE2 improved discrimination (35 Excellent, 6 Good), yet 8 items were Too Difficult (0%–6.3% DF) and 11 were Too Easy (>90% DF).`;
+  } else if (dashboardMode === `t1`) {
+    if (badge) badge.textContent = `TERM 1 REPORT · GENERATED 9/8/2026 & 9/10/2026`;
+    if (sub) sub.textContent = `Term 1 baseline: uniform moderate difficulty across all 60 items, but only 1 learner cleared the 75% passing mark.`;
+    k1t.textContent = `Term 1 Exam MPS`;
+    k1v.textContent = `54.01%`;
+    k1d.className = `kpi-delta delta-neg`;
+    k1d.textContent = `Mean 32.41 / 60 · Range 16–45`;
+    k1n.textContent = `20.99 pp below the 75% DepEd passing standard.`;
+
+    k2t.textContent = `Term 1 Pass Rate (≥45/60)`;
+    k2v.textContent = `3.1% (1 / 32)`;
+    k2d.className = `kpi-delta delta-neg`;
+    k2d.textContent = `31 failed · 4 Developing · 27 Emerging`;
+    k2n.textContent = `Only Roble, Jhamaikah Zneil (45/60, Connecting) passed TE1.`;
+
+    k3t.textContent = `SF9 Gen Math Term 1 Mean`;
+    k3v.textContent = `86.25`;
+    k3d.className = `kpi-delta delta-info`;
+    k3d.textContent = `32 / 32 passed SF9 (Range 77–90)`;
+    k3n.textContent = `2 Advancing (Bacacao 90, Roble 90), 29 Benchmarking, 1 Connecting.`;
+
+    k4t.textContent = `Term 1 Std Dev & Validity`;
+    k4v.textContent = `SD 6.26`;
+    k4d.className = `kpi-delta delta-warn`;
+    k4d.textContent = `60/60 DF 20–90% · 7 Flawed DX`;
+    k4n.textContent = `Items 21 (34.4%) & 32 (37.5%) were Difficult; 7 items had negative DX.`;
+
+    if (gapText) gapText.textContent = `In Term 1, all 32 students passed SF9 Gen Math (77–90, mean 86.25) despite a 54.01% exam MPS, demonstrating heavy reliance on written works and performance tasks to offset weak summative mastery.`;
+    if (bloomMeta) bloomMeta.textContent = `Term 1 accuracy across all 6 Bloom’s levels (60 items total)`;
+    if (bloomTake) bloomTake.textContent = `Term 1 tested all 6 Bloom’s levels evenly (9–11 items each), with uniform struggle between 49.4% (Applying) and 58.3% (Understanding). No single cognitive level reached 60%.`;
+    if (qualMeta) qualMeta.textContent = `Term 1 item discrimination profile (60 items)`;
+    if (qualCopy) qualCopy.textContent = `Although all 60 TE1 items sat within 20–90% difficulty (56 Moderate, 2 Easy, 2 Difficult), 7 items discriminated negatively (Items 1, 2, 15, 29, 43, 47, 49) and 8 had zero discrimination (DX = 0.00).`;
+  } else {
+    if (badge) badge.textContent = `TERM 2 REPORT · GENERATED 12/8/2026`;
+    if (sub) sub.textContent = `Term 2 breakthrough: 18 learners passed TE2 and SF9 mean hit 90.31, though 4 Emerging learners and 8 near-zero items require focus.`;
+    k1t.textContent = `Term 2 Exam MPS`;
+    k1v.textContent = `70.16%`;
+    k1d.className = `kpi-delta delta-pos`;
+    k1d.textContent = `Mean 42.09 / 60 · +16.15 pp vs. T1`;
+    k1n.textContent = `Highest: Magbanua (51/60, 85.0%). Lowest active: Dizon (20/60).`;
+
+    k2t.textContent = `Term 2 Pass Rate (≥45/60)`;
+    k2v.textContent = `56.3% (18 / 32)`;
+    k2d.className = `kpi-delta delta-pos`;
+    k2d.textContent = `10 Benchmarking · 8 Connecting`;
+    k2n.textContent = `10 Developing (39–44) sit within 1–6 pts of passing; 4 Emerging.`;
+
+    k3t.textContent = `SF9 Gen Math Term 2 Mean`;
+    k3v.textContent = `90.31`;
+    k3d.className = `kpi-delta delta-pos`;
+    k3d.textContent = `31 / 32 passed (96.9%) · #1 of 3 sections`;
+    k3n.textContent = `Outperforms ASSH5 (85.50) and TECHPRO2 (83.66).`;
+
+    k4t.textContent = `Term 2 Std Dev & Review`;
+    k4v.textContent = `SD 10.87`;
+    k4d.className = `kpi-delta delta-warn`;
+    k4d.textContent = `41/60 Good DF · 19/60 Needs Review`;
+    k4n.textContent = `8 Too Difficult (0%–6.3% DF) & 11 Too Easy (>90% DF) split the score curve.`;
+
+    if (gapText) gapText.textContent = `ASSH4 tops the Grade 11 cohort with a 90.31 SF9 mean (25 Advancing). Excluding Remonde (0/60) and the 5 zero-correct items, the class’s underlying Term 2 mastery is significantly stronger than raw 70.16% MPS suggests.`;
+    if (bloomMeta) bloomMeta.textContent = `Term 2 Bloom’s distribution: 29 of 60 items (48.3%) tested Applying`;
+    if (bloomTake) bloomTake.textContent = `Understanding (78.1%), Evaluating (76.6%), Analyzing (75.5%), and Remembering (75.5%) all passed 75%. Applying (63.5%) bore 6 of the 8 Too-Difficult items (Items 25, 28, 43, 46, 52, 60).`;
+    if (qualMeta) qualMeta.textContent = `Term 2 item discrimination profile (60 items)`;
+    if (qualCopy) qualCopy.textContent = `35 items achieved Excellent DX and 6 Good DX—a major quality jump over TE1. However, 19 items require revision: 8 Too Difficult (25, 27, 28, 43, 46, 50, 52, 60) and 11 Too Easy (1, 15, 16, 17, 20, 34, 39, 48, 49, 56, 57).`;
+  }
+}
+
+// ─── TRAJECTORY / SINGLE-TERM CHART ────────────────────────────────────────────
+function renderTrajectoryPanel() {
+  const compareWrap = document.getElementById(`traj-compare-wrap`);
+  const singleWrap = document.getElementById(`traj-single-wrap`);
+  const titleEl = document.getElementById(`traj-panel-title`);
+  const metaEl = document.getElementById(`traj-panel-meta`);
+  const sortSel = document.getElementById(`traj-sort`);
+  const listEl = document.getElementById(`trajectory-list`);
+
+  if (!compareWrap || !singleWrap || !listEl) return;
+
+  const sortMode = sortSel ? sortSel.value : `t2desc`;
+  const sorted = [...ENRICHED].sort((a, b) => {
+    if (sortMode === `t2desc`) return b.t2 - a.t2 || b.t1 - a.t1;
+    if (sortMode === `deltaDesc`) return b.delta - a.delta || b.t2 - a.t2;
+    if (sortMode === `deltaAsc`) return a.delta - b.delta || a.t2 - b.t2;
+    return a.roll - b.roll;
+  });
+
+  if (dashboardMode === `compare`) {
+    compareWrap.style.display = `block`;
+    singleWrap.style.display = `none`;
+    if (titleEl) titleEl.textContent = `All 32 Learners: Term 1 to Term 2 Exam Trajectory`;
+    if (metaEl) metaEl.textContent = `Points out of 60 · Vertical rule at 45/60 (75% pass) · Click any learner to jump to their Term 3 card`;
+
+    const cContext = cssToken(`--data-context`);
+    const cPass = cssToken(`--data-3`);
+    const cDev = cssToken(`--data-2`);
+    const cDrop = cssToken(`--data-4`);
+    const cInkVar = cssToken(`--on-surface-variant`);
+
+    listEl.innerHTML = sorted.map(s => {
+      const p1 = (s.t1 / 60) * 100;
+      const p2 = (s.t2 / 60) * 100;
+      const left = Math.min(p1, p2);
+      const width = Math.max(Math.abs(p2 - p1), 0.6);
+      const isNeg = s.delta < 0;
+      const t2Color = isNeg ? cDrop : (s.t2 >= 45 ? cPass : (s.t2 >= 39 ? cDev : cDrop));
+      const sign = s.delta > 0 ? `+${s.delta}` : `${s.delta}`;
+      const deltaClass = s.delta > 0 ? `delta-pos` : (s.delta < 0 ? `delta-neg` : `delta-info`);
+
+      return `<button type="button" class="traj-row" onclick="jumpToStudent(${s.roll})" title="Jump to ${s.fullName}">
+        <span class="traj-name">${s.roll}. ${s.shortName}</span>
+        <span class="traj-track" aria-hidden="true">
+          <span class="traj-pass-line"></span>
+          <span class="traj-connector" style="left:${left}%;width:${width}%;background:${t2Color};opacity:0.65;"></span>
+          <span class="traj-pt" style="left:${p1}%;background:${cContext};border:1.5px solid ${cInkVar};"></span>
+          <span class="traj-pt" style="left:${p2}%;background:${t2Color};"></span>
+        </span>
+        <span class="traj-scores">${s.t1}→${s.t2} <span class="${deltaClass}">(${sign})</span></span>
+      </button>`;
+    }).join(``);
+  } else {
+    compareWrap.style.display = `none`;
+    singleWrap.style.display = `block`;
+    const isT1 = dashboardMode === `t1`;
+    if (titleEl) titleEl.textContent = isT1 ? `Term 1 Score Distribution (All 32 Learners)` : `Term 2 Score Distribution (All 32 Learners)`;
+    if (metaEl) metaEl.textContent = `Score out of 60 · 45/60 = 75% passing line · Click a bar to inspect learner’s Term 3 card`;
+
+    const ordered = [...ENRICHED].sort((a, b) => {
+      if (sortMode === `roll`) return a.roll - b.roll;
+      if (isT1) return b.t1 - a.t1 || a.roll - b.roll;
+      return b.t2 - a.t2 || a.roll - b.roll;
+    });
+
+    const canvas = document.getElementById(`single-term-chart`);
+    if (!canvas) return;
+    if (singleChartInst) singleChartInst.destroy();
+
+    const cPass = cssToken(`--data-3`);
+    const cDev = cssToken(`--data-2`);
+    const cDrop = cssToken(`--data-4`);
+    const cGrid = cssToken(`--outline-variant`);
+    const cText = cssToken(`--on-surface-variant`);
+
+    singleChartInst = new Chart(canvas, {
+      type: `bar`,
+      data: {
+        labels: ordered.map(s => `${s.roll}. ${s.shortName}`),
+        datasets: [{
+          label: isT1 ? `Term 1 Score (/60)` : `Term 2 Score (/60)`,
+          data: ordered.map(s => isT1 ? s.t1 : s.t2),
+          backgroundColor: ordered.map(s => {
+            const val = isT1 ? s.t1 : s.t2;
+            if (val >= 45) return cPass;
+            if (val >= 39) return cDev;
+            return cDrop;
+          }),
+          borderRadius: 2
+        }]
+      },
+      options: {
+        indexAxis: `y`,
+        responsive: true,
+        maintainAspectRatio: false,
+        onClick: (evt, elems) => {
+          if (elems && elems.length > 0) {
+            const idx = elems[0].index;
+            if (ordered[idx]) jumpToStudent(ordered[idx].roll);
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => {
+                const val = ctx.parsed.x;
+                return `${val}/60 (${((val / 60) * 100).toFixed(1)}%)`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            min: 0,
+            max: 60,
+            grid: { color: cGrid },
+            ticks: { color: cText, font: { family: `Geist Mono` } }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { color: cText, font: { family: `Geist Mono`, size: 10 }, autoSkip: false }
+          }
+        }
+      }
+    });
+  }
+}
+
+// ─── SCATTER CHART: EXAM % VS SF9 GEN MATH ─────────────────────────────────────
+function renderScatterChart() {
+  const canvas = document.getElementById(`scatter-chart`);
+  if (!canvas) return;
+  if (scatterChartInst) scatterChartInst.destroy();
+
+  const isT1 = dashboardMode === `t1`;
+  const cPrimary = cssToken(`--data-1`);
+  const cWarn = cssToken(`--data-4`);
+  const cPass = cssToken(`--data-3`);
+  const cGrid = cssToken(`--outline-variant`);
+  const cText = cssToken(`--on-surface-variant`);
+
+  const ptsPass = [];
+  const ptsBelow = [];
+  ENRICHED.forEach(s => {
+    const xVal = isT1 ? +(s.t1Pct).toFixed(1) : +(s.t2Pct).toFixed(1);
+    const yVal = isT1 ? s.sf9.gm[0] : s.sf9.gm[1];
+    const pt = { x: xVal, y: yVal, name: s.shortName, roll: s.roll };
+    if (xVal >= 75) ptsPass.push(pt);
+    else ptsBelow.push(pt);
+  });
+
+  scatterChartInst = new Chart(canvas, {
+    type: `scatter`,
+    data: {
+      datasets: [
+        { label: `Exam Passed (≥75%)`, data: ptsPass, backgroundColor: cPass, pointRadius: 5 },
+        { label: `Exam Below 75%`, data: ptsBelow, backgroundColor: isT1 ? cPrimary : cWarn, pointRadius: 5 }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      onClick: (evt, elems, chart) => {
+        if (elems && elems.length > 0) {
+          const ds = chart.data.datasets[elems[0].datasetIndex];
+          const pt = ds.data[elems[0].index];
+          if (pt && pt.roll) jumpToStudent(pt.roll);
+        }
+      },
+      plugins: {
+        legend: {
+          position: `top`,
+          labels: { color: cText, boxWidth: 10, font: { family: `Geist Mono`, size: 11 } }
+        },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => `${ctx.raw.name}: Exam ${ctx.raw.x}%, SF9 ${ctx.raw.y}`
+          }
+        }
+      },
+      scales: {
+        x: {
+          title: { display: true, text: isT1 ? `TE1 Exam %` : `TE2 Exam %`, color: cText, font: { family: `Geist Mono`, size: 11 } },
+          min: 0,
+          max: 100,
+          grid: { color: cGrid },
+          ticks: { color: cText, font: { family: `Geist Mono`, size: 10 } }
+        },
+        y: {
+          title: { display: true, text: isT1 ? `SF9 Gen Math T1` : `SF9 Gen Math T2`, color: cText, font: { family: `Geist Mono`, size: 11 } },
+          min: 70,
+          max: 96,
+          grid: { color: cGrid },
+          ticks: { color: cText, font: { family: `Geist Mono`, size: 10 } }
+        }
+      }
+    }
+  });
+}
+
+// ─── BLOOM'S TAXONOMY CHART ────────────────────────────────────────────────────
+function renderBloomChart() {
+  const canvas = document.getElementById(`bloom-chart`);
+  if (!canvas) return;
+  if (bloomChartInst) bloomChartInst.destroy();
+
+  const cT1 = cssToken(`--data-context`);
+  const cT2 = cssToken(`--data-1`);
+  const cGold = cssToken(`--data-2`);
+  const cGrid = cssToken(`--outline-variant`);
+  const cText = cssToken(`--on-surface-variant`);
+
+  const labels = BLOOM_SUMMARY.map(b => b.level);
+  const datasets = [];
+
+  if (dashboardMode === `compare` || dashboardMode === `t1`) {
+    datasets.push({
+      label: `Term 1 % Correct`,
+      data: BLOOM_SUMMARY.map(b => b.t1Pct),
+      backgroundColor: dashboardMode === `t1` ? cT2 : cT1,
+      borderRadius: 2
+    });
+  }
+  if (dashboardMode === `compare` || dashboardMode === `t2`) {
+    datasets.push({
+      label: `Term 2 % Correct`,
+      data: BLOOM_SUMMARY.map(b => b.t2Pct ?? 0),
+      backgroundColor: BLOOM_SUMMARY.map(b => b.level === `Applying` ? cGold : cT2),
+      borderRadius: 2
+    });
+  }
+
+  bloomChartInst = new Chart(canvas, {
+    type: `bar`,
+    data: { labels, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: `top`,
+          labels: { color: cText, boxWidth: 10, font: { family: `Geist Mono`, size: 11 } }
+        },
+        tooltip: {
+          callbacks: {
+            afterLabel: (ctx) => {
+              const row = BLOOM_SUMMARY[ctx.dataIndex];
+              if (!row) return ``;
+              return ctx.dataset.label.includes(`Term 1`) ? `Items in TE1: ${row.t1Items}` : `Items in TE2: ${row.t2Items}`;
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          min: 0,
+          max: 100,
+          grid: { color: cGrid },
+          ticks: { color: cText, font: { family: `Geist Mono`, size: 11 }, callback: v => `${v}%` }
+        },
+        x: {
+          grid: { display: false },
+          ticks: { color: cText, font: { family: `Geist Mono`, size: 11 } }
+        }
+      }
+    }
+  });
+}
+
+// ─── ITEM QUALITY & DISCRIMINATION CHART ───────────────────────────────────────
+function renderQualityChart() {
+  const canvas = document.getElementById(`quality-chart`);
+  if (!canvas) return;
+  if (qualityChartInst) qualityChartInst.destroy();
+
+  const cT1 = cssToken(`--data-context`);
+  const cT2 = cssToken(`--data-1`);
+  const cGrid = cssToken(`--outline-variant`);
+  const cText = cssToken(`--on-surface-variant`);
+
+  const labels = QUALITY_SUMMARY.cats;
+  const datasets = [];
+
+  if (dashboardMode === `compare` || dashboardMode === `t1`) {
+    datasets.push({
+      label: `Term 1 Items (/60)`,
+      data: labels.map(c => QUALITY_SUMMARY.t1Counts[c]),
+      backgroundColor: dashboardMode === `t1` ? cT2 : cT1,
+      borderRadius: 2
+    });
+  }
+  if (dashboardMode === `compare` || dashboardMode === `t2`) {
+    datasets.push({
+      label: `Term 2 Items (/60)`,
+      data: labels.map(c => QUALITY_SUMMARY.t2Counts[c]),
+      backgroundColor: cT2,
+      borderRadius: 2
+    });
+  }
+
+  qualityChartInst = new Chart(canvas, {
+    type: `bar`,
+    data: { labels, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: `top`,
+          labels: { color: cText, boxWidth: 10, font: { family: `Geist Mono`, size: 11 } }
+        }
+      },
+      scales: {
+        y: {
+          min: 0,
+          max: 40,
+          grid: { color: cGrid },
+          ticks: { color: cText, font: { family: `Geist Mono`, size: 11 } }
+        },
+        x: {
+          grid: { display: false },
+          ticks: { color: cText, font: { family: `Geist Mono`, size: 11 } }
+        }
+      }
+    }
+  });
+}
+
+// ─── SECTION 02: LEDGER TABS & TABLES ──────────────────────────────────────────
+function setLedgerTab(tab) {
+  ledgerTab = tab;
+  const btnS = document.getElementById(`btn-tab-students`);
+  const btnI = document.getElementById(`btn-tab-items`);
+  const panS = document.getElementById(`ledger-students-panel`);
+  const panI = document.getElementById(`ledger-items-panel`);
+  const sub = document.getElementById(`ledger-subtitle`);
+
+  if (btnS) btnS.setAttribute(`aria-pressed`, tab === `students` ? `true` : `false`);
+  if (btnI) btnI.setAttribute(`aria-pressed`, tab === `items` ? `true` : `false`);
+  if (panS) panS.style.display = tab === `students` ? `block` : `none`;
+  if (panI) panI.style.display = tab === `items` ? `block` : `none`;
+  if (sub) {
+    sub.textContent = tab === `students`
+      ? `Cross-reference raw exam scores, trimester Gen Math grades, and Mabisang Komunikasyon T2 flags.`
+      : `Compare all 60 exam items across Term 1 and Term 2 (Bloom’s level, Difficulty Index, Discrimination Index, and quality).`;
+  }
+}
+
+function renderStudentTable() {
+  const tbody = document.getElementById(`student-table-body`);
+  const searchEl = document.getElementById(`ledger-search`);
+  const sortEl = document.getElementById(`ledger-sort`);
+  if (!tbody) return;
+
+  const q = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+  const sortMode = sortEl ? sortEl.value : `roll`;
+
+  const rows = ENRICHED.filter(s => !q || s.fullName.toLowerCase().includes(q) || String(s.roll) === q);
+  rows.sort((a, b) => {
+    if (sortMode === `t2desc`) return b.t2 - a.t2 || a.roll - b.roll;
+    if (sortMode === `t1desc`) return b.t1 - a.t1 || a.roll - b.roll;
+    if (sortMode === `deltaDesc`) return b.delta - a.delta || b.t2 - a.t2;
+    if (sortMode === `sf9desc`) return b.sf9.gm[1] - a.sf9.gm[1] || b.t2 - a.t2;
+    return a.roll - b.roll;
+  });
+
+  tbody.innerHTML = rows.map(s => {
+    const sign = s.delta > 0 ? `+${s.delta}` : `${s.delta}`;
+    const dCls = s.delta > 0 ? `delta-pos` : (s.delta < 0 ? `delta-neg` : ``);
+    const tierCls = s.tier === `urgent` ? `tag-neg` : (s.tier === `bridge` ? `tag-gold` : (s.tier === `pass` ? `tag-info` : `tag-pos`));
+    const mkAlert = s.sf9.mk[1] <= 78 ? `delta-neg` : ``;
+    return `<tr>
+      <td class="num">${String(s.roll).padStart(2, `0`)}</td>
+      <td><button type="button" class="table-link-btn" onclick="jumpToStudent(${s.roll})">${s.fullName}</button></td>
+      <td class="num">${s.t1}/60 (${s.t1Pct.toFixed(1)}%)</td>
+      <td class="num">${s.t2}/60 (${s.t2Pct.toFixed(1)}%)</td>
+      <td class="num ${dCls}">${sign}</td>
+      <td class="num">${s.sf9.gm[0]} → <strong>${s.sf9.gm[1]}</strong></td>
+      <td class="num ${mkAlert}">${s.sf9.mk[0]} → ${s.sf9.mk[1]}</td>
+      <td>${s.t2Desc}</td>
+      <td><span class="tag ${tierCls}">${s.tierLabel}</span></td>
+    </tr>`;
+  }).join(``);
+}
+
+function renderItemTable() {
+  const tbody = document.getElementById(`item-table-body`);
+  const fEl = document.getElementById(`item-filter`);
+  const bEl = document.getElementById(`item-bloom-filter`);
+  if (!tbody) return;
+
+  const f = fEl ? fEl.value : `all`;
+  const bf = bEl ? bEl.value : `all`;
+
+  const rows = [];
+  for (let i = 0; i < 60; i++) {
+    const t1 = ITEMS_T1[i];
+    const t2 = ITEMS_T2[i];
+    const t2NeedsReview = t2.df < 20 || t2.df > 90;
+    const isFlawed = t1.dx < 0 || t2.dx < 0;
+
+    if (f === `t2review` && !t2NeedsReview) continue;
+    if (f === `t2zero` && t2.interp !== `Too Difficult`) continue;
+    if (f === `t2easy` && t2.interp !== `Too Easy`) continue;
+    if (f === `flawed` && !isFlawed) continue;
+    if (f === `applying` && t2.b !== `Applying`) continue;
+    if (bf !== `all` && t2.b !== bf) continue;
+
+    const q1Cls = t1.q === `Flawed` ? `tag-neg` : (t1.q === `Poor` ? `tag-gold` : (t1.q === `Excellent` ? `tag-pos` : `tag-neutral`));
+    const q2Cls = t2.q === `Flawed` ? `tag-neg` : (t2.q === `Poor` ? `tag-gold` : (t2.q === `Excellent` ? `tag-pos` : `tag-neutral`));
+    const t2Flag = t2.interp === `Too Difficult` ? ` · Revise / Key Check` : (t2.interp === `Too Easy` ? ` · Increase Rigor` : ``);
+
+    rows.push(`<tr>
+      <td class="num">#${t1.n}</td>
+      <td>${BLOOM_FULL[t1.b]}</td>
+      <td class="num">${t1.df.toFixed(1)}% (${t1.interp})</td>
+      <td class="num">${t1.dx.toFixed(2)}</td>
+      <td><span class="tag ${q1Cls}">${t1.q}</span></td>
+      <td>${t2.b}</td>
+      <td class="num">${t2.df.toFixed(1)}% (${t2.interp})</td>
+      <td class="num">${t2.dx.toFixed(2)}</td>
+      <td><span class="tag ${q2Cls}">${t2.q}${t2Flag}</span></td>
+    </tr>`);
+  }
+  tbody.innerHTML = rows.join(``);
+}
+
+// ─── SECTION 03: 32 STUDENT PROGRESS & TERM 3 ADVICE CARDS ─────────────────────
+function setTierChip(tier) {
+  activeTierChip = tier;
+  const ids = { all: `chip-all`, urgent: `chip-urgent`, bridge: `chip-bridge`, pass: `chip-pass`, advance: `chip-advance` };
+  Object.keys(ids).forEach(k => {
+    const el = document.getElementById(ids[k]);
+    if (el) el.setAttribute(`aria-pressed`, k === tier ? `true` : `false`);
+  });
+  renderStudentCards();
+}
+
+function resetCardFilters() {
+  const s = document.getElementById(`card-search`);
+  const t = document.getElementById(`card-traj-filter`);
+  const o = document.getElementById(`card-sort`);
+  if (s) s.value = ``;
+  if (t) t.value = `all`;
+  if (o) o.value = `priority`;
+  setTierChip(`all`);
+}
+
+function renderStudentCards() {
+  const grid = document.getElementById(`student-cards-grid`);
+  const badge = document.getElementById(`cards-count-badge`);
+  const searchEl = document.getElementById(`card-search`);
+  const trajEl = document.getElementById(`card-traj-filter`);
+  const sortEl = document.getElementById(`card-sort`);
+  if (!grid) return;
+
+  const q = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+  const traj = trajEl ? trajEl.value : `all`;
+  const sortMode = sortEl ? sortEl.value : `priority`;
+
+  const filtered = ENRICHED.filter(s => {
+    if (activeTierChip !== `all` && s.tier !== activeTierChip) return false;
+    if (q && !s.fullName.toLowerCase().includes(q) && String(s.roll) !== q) return false;
+    if (traj === `gained` && s.delta <= 0) return false;
+    if (traj === `declined` && s.delta >= 0) return false;
+    if (traj === `mabkom` && !(s.sf9.mk[1] <= 80 || s.mkDelta <= -8)) return false;
+    if (traj === `sf9top` && s.sf9.gm[1] < 90) return false;
+    return true;
+  });
+
+  filtered.sort((a, b) => {
+    if (sortMode === `priority`) return a.tierPriority - b.tierPriority || a.t2 - b.t2;
+    if (sortMode === `t2desc`) return b.t2 - a.t2 || a.roll - b.roll;
+    if (sortMode === `deltaDesc`) return b.delta - a.delta || b.t2 - a.t2;
+    if (sortMode === `sf9desc`) return b.sf9.gm[1] - a.sf9.gm[1] || b.t2 - a.t2;
+    return a.roll - b.roll;
+  });
+
+  if (badge) badge.textContent = `Showing ${filtered.length} of 32 Learners`;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="empty-state">
+      <p><strong>No learners match your active filters.</strong></p>
+      <p>Clear the search query or reset the tier and trajectory filters to inspect all 32 Grade 11 – ASSH4 students.</p>
+      <button type="button" class="btn-secondary" onclick="resetCardFilters()">Reset All Filters</button>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(s => {
+    const tierCls = s.tier === `urgent` ? `tag-neg` : (s.tier === `bridge` ? `tag-gold` : (s.tier === `pass` ? `tag-info` : `tag-pos`));
+    const sign = s.delta > 0 ? `+${s.delta}` : `${s.delta}`;
+    const dCls = s.delta > 0 ? `delta-pos` : (s.delta < 0 ? `delta-neg` : `delta-info`);
+    const gmSign = s.gmDelta > 0 ? `+${s.gmDelta}` : `${s.gmDelta}`;
+
+    const mkCls = s.sf9.mk[1] < 75 ? `is-alert` : (s.sf9.mk[1] <= 80 || s.mkDelta <= -8 ? `is-watch` : ``);
+    const philCls = s.sf9.phil[1] < 75 ? `is-alert` : ``;
+    const ecCls = s.sf9.ec[1] < 75 ? `is-alert` : ``;
+    const gsCls = s.sf9.gs[1] < 75 ? `is-alert` : ``;
+    const lcsCls = s.sf9.lcs[1] < 75 ? `is-alert` : ``;
+
+    return `<div class="student-card-wrap" id="student-card-${s.roll}">
+      <article class="student-card">
+        <div class="student-card-head">
+          <div>
+            <span class="student-roll">ROLL NO. ${String(s.roll).padStart(2, `0`)}</span>
+            <h3 class="student-name">${s.last}, ${s.first}</h3>
+            <div class="student-full-sub">TE2 Descriptor: ${s.t2Desc}</div>
+          </div>
+          <span class="tag ${tierCls}">${s.tierLabel}</span>
+        </div>
+
+        <div class="student-metrics-row">
+          <div>
+            <div class="metric-cell-label">TE1 Score</div>
+            <div class="metric-cell-val">${s.t1}/60 <span style="font-weight:400;font-size:0.75rem;">(${s.t1Pct.toFixed(0)}%)</span></div>
+          </div>
+          <div>
+            <div class="metric-cell-label">TE2 Score</div>
+            <div class="metric-cell-val">${s.t2}/60 <span style="font-weight:400;font-size:0.75rem;">(${s.t2Pct.toFixed(0)}%)</span></div>
+          </div>
+          <div>
+            <div class="metric-cell-label">Exam Δ</div>
+            <div class="metric-cell-val ${dCls}">${sign} pts</div>
+          </div>
+          <div>
+            <div class="metric-cell-label">SF9 Math</div>
+            <div class="metric-cell-val">${s.sf9.gm[0]}→${s.sf9.gm[1]} <span style="font-weight:400;font-size:0.75rem;">(${gmSign})</span></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="metric-cell-label" style="margin-bottom:0.35rem;">SF9 Trimester Context (T1→T2)</div>
+          <div class="sf9-strip">
+            <span class="sf9-mini ${mkCls}" title="Mabisang Komunikasyon">MabKom ${s.sf9.mk[0]}→${s.sf9.mk[1]}</span>
+            <span class="sf9-mini ${philCls}" title="Introduction to Philosophy">Phil ${s.sf9.phil[0]}→${s.sf9.phil[1]}</span>
+            <span class="sf9-mini ${ecCls}" title="Effective Communication">EffCom ${s.sf9.ec[0]}→${s.sf9.ec[1]}</span>
+            <span class="sf9-mini ${gsCls}" title="General Science">GenSci ${s.sf9.gs[0]}→${s.sf9.gs[1]}</span>
+            <span class="sf9-mini" title="Philippine Governance">PhilGov ${s.sf9.pg[0]}→${s.sf9.pg[1]}</span>
+            <span class="sf9-mini ${lcsCls}" title="Life and Career Skills">LifeSk ${s.sf9.lcs[0]}→${s.sf9.lcs[1]}</span>
+          </div>
+        </div>
+
+        <div class="advice-block tier-${s.tier}">
+          <div class="advice-kicker">Term 3 Progress Guidance</div>
+          <p class="advice-text">${s.advice}</p>
+          <div class="advice-target">${s.targetGoal}</div>
+        </div>
+      </article>
+    </div>`;
+  }).join(``);
+}
+
+function jumpToStudent(roll) {
+  resetCardFilters();
+  const target = document.getElementById(`student-card-${roll}`);
+  if (!target) return;
+  target.scrollIntoView({ behavior: `smooth`, block: `center` });
+  const card = target.querySelector(`.student-card`);
+  if (card) {
+    card.classList.add(`is-highlighted`);
+    setTimeout(() => card.classList.remove(`is-highlighted`), 1800);
+  }
+}
+
+// ─── INITIALIZE ────────────────────────────────────────────────────────────────
+document.addEventListener(`DOMContentLoaded`, () => {
+  setDashboardMode(`compare`);
+  renderStudentTable();
+  renderItemTable();
+  renderStudentCards();
+});
+</script>
+</body>
+</html>
