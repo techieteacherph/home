@@ -2,11 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Fixed 1: Added viewport-fit=cover for iOS notch -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="artifact-type" content="landing">
   <meta name="design-style" content="showroom">
   <title>techieTEACHER — ClassRecord · CIES · Math@11 · NCPClassHub | explainexplore.com</title>
-  <img src="explainexplore-logo.jpg" alt="explainexplore.com" class="brand-logo" width="40" height="40">
+  
+  <!-- Fixed 2: Removed invalid <img> tag that was here in the head -->
+  
   <meta name="description" content="DO.15s2026-compliant grading, offline PWA, and free edtech apps for Grades 4–12 educators. ClassRecord · Math@11 · TestChecker · NCPClassHub inquiry.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="techieTEACHER — ClassRecord · CIES · Math@11 · NCPClassHub">
@@ -14,8 +17,8 @@
   <meta property="og:url" content="https://explainexplore.com/">
   <meta property="og:image" content="https://explainexplore.com/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/jpeg" href="/explainexplore-logo.jpg">
-<link rel="apple-touch-icon" href="/explainexplore-logo.jpg">  
+  <link rel="icon" type="image/jpeg" href="/explainexplore-logo.jpg">
+  <link rel="apple-touch-icon" href="/explainexplore-logo.jpg">  
   <link rel="canonical" href="https://explainexplore.com/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,8 +89,10 @@
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    
+    /* Fixed 3: Changed clip to hidden for better iOS support */
     html, body {
-      overflow-x: clip;
+      overflow-x: hidden;
       margin: 0; padding: 0;
       background: var(--background);
       color: var(--on-surface);
@@ -96,12 +101,15 @@
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
+    
     body {
-  padding-top: env(safe-area-inset-top);
-  padding-right: env(safe-area-inset-right);
-  padding-bottom: env(safe-area-inset-bottom);
-  padding-left: env(safe-area-inset-left);
-}
+      /* Fixed 4: Moved top padding to header, added dynamic viewport height */
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      min-height: 100vh;
+      min-height: 100dvh; 
+    }
     section[id] { scroll-margin-top: 5rem; }
     :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
     code {
@@ -125,7 +133,9 @@
       backdrop-filter: saturate(180%) blur(12px);
       -webkit-backdrop-filter: saturate(180%) blur(12px);
       border-bottom: 1px solid var(--outline-variant);
-      padding-block: var(--space-sm);
+      /* Fixed 5: Added safe area to header to cover notch */
+      padding-top: calc(var(--space-sm) + env(safe-area-inset-top));
+      padding-bottom: var(--space-sm);
     }
     .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; }
     .brand-group { display: flex; align-items: center; gap: var(--space-sm); text-decoration: none; color: var(--on-surface); }
@@ -137,14 +147,14 @@
       letter-spacing: var(--heading-tracking); flex-shrink: 0;
     }
     .brand-logo {
-  display: inline-block;
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
-  border-radius: var(--rounded-md);
-  background: var(--background);
-  flex-shrink: 0;
-}
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      border-radius: var(--rounded-md);
+      background: var(--background);
+      flex-shrink: 0;
+    }
     .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
     .brand-name { font-family: var(--font-headline); font-weight: 700; font-size: 1.0625rem; letter-spacing: var(--heading-tracking); }
     .brand-sub { font-size: var(--label-size); font-weight: 500; color: var(--on-surface-variant); }
@@ -288,14 +298,16 @@
     .mini-stat .d { font-size: 0.8125rem; margin-top: 4px; font-weight: 500; color: var(--on-surface-variant); }
     .mini-stat .d.positive { color: var(--positive); }
     .mini-stat .d.negative { color: var(--error); }
-.table-wrapper {
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch; /* smooth momentum scrolling on iOS */
-}
-.table-wrapper table {
-  min-width: 600px; /* allow the table to be wider than the screen */
-}
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch; 
+    }
+    .table-wrapper table {
+      min-width: 600px; 
+    }
+    
     /* Chart box */
     .chart-box { position: relative; width: 100%; min-height: 280px; }
 
@@ -376,11 +388,14 @@
     /* Forms */
     .field { display: flex; flex-direction: column; gap: var(--space-xs); flex: 1 1 240px; }
     .field-label { font-family: var(--font-label); font-size: var(--label-size); font-weight: 500; color: var(--on-surface-variant); }
+    
+    /* Fixed 6: Changed font-size to 16px to prevent iOS auto-zoom */
     .input, .select {
       min-height: 44px; padding: var(--space-sm) var(--space-md);
       border-radius: var(--rounded); border: 1px solid var(--outline);
       background: var(--background); color: var(--on-surface);
-      font-family: var(--font-body); font-size: 0.9375rem; width: 100%;
+      font-family: var(--font-body); font-size: 16px; 
+      width: 100%;
       transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
     }
     .select { padding-right: var(--space-xl); }
@@ -450,22 +465,24 @@
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
     .hidden { display: none !important; }
-.inquiry-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px; /* large touch-friendly spacing */
-}
-.inquiry-form input,
-.inquiry-form textarea {
-  font-size: 16px; /* prevents iOS zoom */
-  padding: 12px;
-  width: 100%;
-  box-sizing: border-box;
-}
-.inquiry-form button {
-  min-height: 48px; /* easy to tap */
-  font-size: 16px;
-}
+    
+    .inquiry-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px; 
+    }
+    .inquiry-form input,
+    .inquiry-form textarea {
+      font-size: 16px; 
+      padding: 12px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .inquiry-form button {
+      min-height: 48px; 
+      font-size: 16px;
+    }
+    
     /* Responsive */
     @media (max-width: 960px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -494,12 +511,12 @@
   <div class="container">
     <nav class="nav-bar" aria-label="Primary navigation">
       <a href="/" class="brand-group">
-  <img src="explainexplore-logo.jpg" alt="explainexplore.com" class="brand-logo" width="40" height="40">
-  <span class="brand-text">
-    <span class="brand-name">techieTEACHER</span>
-    <span class="brand-sub">explainexplore.com · #explainexplore</span>
-  </span>
-</a>
+        <img src="explainexplore-logo.jpg" alt="explainexplore.com" class="brand-logo" width="40" height="40">
+        <span class="brand-text">
+          <span class="brand-name">techieTEACHER</span>
+          <span class="brand-sub">explainexplore.com · #explainexplore</span>
+        </span>
+      </a>
       <div class="nav-links">
         <a href="#cies" class="nav-link">CIES</a>
         <a href="#apps" class="nav-link">Apps</a>
@@ -808,7 +825,7 @@
             </div>
           </div>
         </div>
-        <div class="table-wrap" style="max-height: 400px; overflow-y: auto;">
+        <div class="table-wrapper" style="max-height: 400px; overflow-y: auto;">
           <table class="data-table" aria-label="60-item analysis">
             <thead>
               <tr>
@@ -961,7 +978,7 @@
               </div>
             </div>
 
-            <div class="table-wrap">
+            <div class="table-wrapper">
               <table class="data-table" aria-label="Individual student SF9 grades">
                 <thead>
                   <tr>
@@ -1173,12 +1190,12 @@
     <div class="footer-top">
       <div class="footer-brand">
         <a href="/" class="brand-group">
-  <span class="brand-mark" aria-hidden="true">eE</span>
-  <span class="brand-text">
-    <span class="brand-name">techieTEACHER</span>
-    <span class="brand-sub">explainexplore.com · #explainexplore</span>
-  </span>
-</a>
+          <span class="brand-mark" aria-hidden="true">eE</span>
+          <span class="brand-text">
+            <span class="brand-name">techieTEACHER</span>
+            <span class="brand-sub">explainexplore.com · #explainexplore</span>
+          </span>
+        </a>
         <p>
           Classroom-grade edtech for DepEd educators and SSHS General Mathematics learners. Built by a teacher, for teachers.
         </p>
@@ -1658,7 +1675,7 @@ function handleAsh4Inquiry(evt) {
   }
 
   statusEl.className = 'inquiry-status success visible';
-  statusEl.textContent = 'Access verified. Error might occur, it's better to get your credential from the teacher. Displaying confidential trimester report for ' + record.n + '.';
+  statusEl.textContent = 'Access verified. Error might occur, it\'s better to get your credential from the teacher. Displaying confidential trimester report for ' + record.n + '.';
   renderAsh4Student(record);
 }
 
