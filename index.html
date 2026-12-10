@@ -2,13 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!-- Fixed 1: Added viewport-fit=cover for iOS notch -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="artifact-type" content="landing">
   <meta name="design-style" content="showroom">
   <title>techieTEACHER — ClassRecord · CIES · Math@11 · NCPClassHub | explainexplore.com</title>
-  
-  <!-- Fixed 2: Removed invalid <img> tag that was here in the head -->
   
   <meta name="description" content="DO.15s2026-compliant grading, offline PWA, and free edtech apps for Grades 4–12 educators. ClassRecord · Math@11 · TestChecker · NCPClassHub inquiry.">
   <meta property="og:type" content="website">
@@ -25,6 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  
   <style>
     :root {
       color-scheme: light;
@@ -90,7 +88,6 @@
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     
-    /* Fixed 3: Changed clip to hidden for better iOS support */
     html, body {
       overflow-x: hidden;
       margin: 0; padding: 0;
@@ -103,7 +100,6 @@
     }
     
     body {
-      /* Fixed 4: Moved top padding to header, added dynamic viewport height */
       padding-right: env(safe-area-inset-right);
       padding-bottom: env(safe-area-inset-bottom);
       padding-left: env(safe-area-inset-left);
@@ -133,7 +129,6 @@
       backdrop-filter: saturate(180%) blur(12px);
       -webkit-backdrop-filter: saturate(180%) blur(12px);
       border-bottom: 1px solid var(--outline-variant);
-      /* Fixed 5: Added safe area to header to cover notch */
       padding-top: calc(var(--space-sm) + env(safe-area-inset-top));
       padding-bottom: var(--space-sm);
     }
@@ -389,7 +384,6 @@
     .field { display: flex; flex-direction: column; gap: var(--space-xs); flex: 1 1 240px; }
     .field-label { font-family: var(--font-label); font-size: var(--label-size); font-weight: 500; color: var(--on-surface-variant); }
     
-    /* Fixed 6: Changed font-size to 16px to prevent iOS auto-zoom */
     .input, .select {
       min-height: 44px; padding: var(--space-sm) var(--space-md);
       border-radius: var(--rounded); border: 1px solid var(--outline);
@@ -1447,7 +1441,38 @@ function normalizeAccessInput(raw) {
 }
 
 const RAW_VAULT = [
- 
+  { k:'NQYNBA52587565', n:'ADLAON, VINCE KENNETH QUIDLAT', bd:'07/03/2010', t1:31, t2:48, g:{ecmk:[87,83],ec:[88,90],mk:[86,76],gm:[85,90],gs:[89,90],lcs:[88,94],pk:[90,94],phi:89,ppg:82} },
+  { k:'OREZRWB56627554', n:'BERMEJO, JAN KARL', bd:'01/17/2009', t1:20, t2:43, g:{ecmk:[86,82],ec:[86,87],mk:[86,76],gm:[84,91],gs:[85,89],lcs:[87,94],pk:[90,94],phi:90,ppg:85} },
+  { k:'YYBCRM54777554', n:'LLOPEZ, DAVID GABRIEL ESTILLORE', bd:'09/22/2009', t1:20, t2:44, g:{ecmk:[87,81],ec:[88,86],mk:[86,76],gm:[88,89],gs:[95,94],lcs:[91,92],pk:[89,92],phi:90,ppg:85} },
+  { k:'ZNPZBQ58717565', n:'MACMOD, AHSAN ADAP', bd:'03/26/2010', t1:29, t2:46, g:{ecmk:[87,82],ec:[87,88],mk:[86,75],gm:[86,88],gs:[90,91],lcs:[87,93],pk:[90,93],phi:87,ppg:84} },
+  { k:'ZNTONAHN56637565', n:'MAGBANUA, JOHN VERGEL LABAJO', bd:'01/18/2010', t1:31, t2:51, g:{ecmk:[91,88],ec:[92,93],mk:[90,82],gm:[86,93],gs:[95,93],lcs:[90,94],pk:[91,94],phi:97,ppg:84} },
+  { k:'BEGR51747565', n:'ORTE, SAMUEL III REMEDIOS', bd:'06/29/2010', t1:22, t2:40, g:{ecmk:[87,84],ec:[87,89],mk:[87,78],gm:[85,93],gs:[90,91],lcs:[87,93],pk:[87,93],phi:92,ppg:82} },
+  { k:'FRIVYYR66567565', n:'SEVILLE, JAZEN DOROMAL', bd:'11/01/2010', t1:36, t2:46, g:{ecmk:[88,82],ec:[88,86],mk:[87,77],gm:[85,90],gs:[90,92],lcs:[85,94],pk:[91,94],phi:88,ppg:84} },
+  { k:'LNOB65777565', n:'YABO, VINCENT KYLE LUNA', bd:'10/22/2010', t1:34, t2:47, g:{ecmk:[91,89],ec:[91,93],mk:[90,85],gm:[87,92],gs:[90,92],lcs:[92,91],pk:[90,92],phi:91,ppg:86} },
+  { k:'NPBFGN67867554', n:'ACOSTA, AMBER TEFFAMAE ORTEZ', bd:'12/31/2009', t1:32, t2:50, g:{ecmk:[88,83],ec:[88,88],mk:[88,77],gm:[89,93],gs:[88,92],lcs:[87,90],pk:[91,94],phi:89,ppg:81} },
+  { k:'NYVFRE53767565', n:'ALISER, STACY MARIAE PANCHO', bd:'08/21/2010', t1:32, t2:39, g:{ecmk:[91,88],ec:[91,94],mk:[90,81],gm:[87,90],gs:[93,95],lcs:[92,93],pk:[92,96],phi:94,ppg:86} },
+  { k:'ONPNPNB53667565', n:'BACACAO, ALEIA ETOG', bd:'08/11/2010', t1:40, t2:50, g:{ecmk:[88,81],ec:[89,87],mk:[87,75],gm:[90,93],gs:[90,92],lcs:[87,91],pk:[89,91],phi:90,ppg:80} },
+  { k:'ONYHPBF59657565', n:'BALUCOS, AVRIEL ROSE NACALABAN', bd:'04/10/2010', t1:27, t2:33, g:{ecmk:[87,84],ec:[86,87],mk:[88,80],gm:[84,89],gs:[78,82],lcs:[87,93],pk:[90,93],phi:89,ppg:83} },
+  { k:'ONANF65727565', n:'BAÑAS, RHEA LOURINE MAGHANOY', bd:'10/27/2010', t1:32, t2:45, g:{ecmk:[90,87],ec:[90,93],mk:[89,80],gm:[84,92],gs:[91,92],lcs:[88,94],pk:[90,94],phi:92,ppg:83} },
+  { k:'PNYVNB67677554', n:'CALIAO, KRISTY LEE COMALING', bd:'12/12/2009', t1:33, t2:50, g:{ecmk:[89,85],ec:[89,88],mk:[88,81],gm:[84,92],gs:[93,91],lcs:[89,93],pk:[90,93],phi:91,ppg:82} },
+  { k:'PNZVTHVAT65617565', n:'CAMIGUING, ALTHEA KITH MALUGAO', bd:'10/16/2010', t1:28, t2:49, g:{ecmk:[88,81],ec:[88,86],mk:[87,76],gm:[85,91],gs:[91,90],lcs:[88,94],pk:[90,93],phi:89,ppg:82} },
+  { k:'PNFNF58857565', n:'CASAS, PRECIOUS LARA BOLOTAOLO', bd:'03/30/2010', t1:37, t2:44, g:{ecmk:[87,85],ec:[87,90],mk:[87,80],gm:[89,90],gs:[90,92],lcs:[91,93],pk:[93,96],phi:89,ppg:82} },
+  { k:'QRYNPREAN54797565', n:'DELA CERNA, ARVENA MARIE', bd:'09/24/2010', t1:38, t2:46, g:{ecmk:[88,88],ec:[89,90],mk:[87,86],gm:[88,93],gs:[94,95],lcs:[89,91],pk:[91,93],phi:91,ppg:87} },
+  { k:'QVNA58857565', n:'DIAN, SHAIRA JORGE', bd:'03/30/2010', t1:32, t2:44, g:{ecmk:[92,91],ec:[92,94],mk:[91,88],gm:[89,91],gs:[96,96],lcs:[91,94],pk:[91,94],phi:93,ppg:81} },
+  { k:'QVMBA54537565', n:'DIZON, ATHENA MARIE CARBAJOSA', bd:'09/08/2010', t1:16, t2:20, g:{ecmk:[87,80],ec:[86,84],mk:[87,75],gm:[81,83],gs:[78,82],lcs:[86,90],pk:[87,90],phi:80,ppg:78} },
+  { k:'RZOHFPNQB66577554', n:'EMBUSCADO, AUDREY NICOLE VARGAS', bd:'11/02/2009', t1:31, t2:45, g:{ecmk:[91,86],ec:[90,91],mk:[91,80],gm:[84,93],gs:[90,91],lcs:[90,94],pk:[91,92],phi:92,ppg:87} },
+  { k:'WBEBYNA58777565', n:'JOROLAN, ZYRIELANNE NOYNAY', bd:'03/22/2010', t1:34, t2:44, g:{ecmk:[89,86],ec:[89,90],mk:[89,81],gm:[87,91],gs:[91,91],lcs:[92,92],pk:[92,92],phi:92,ppg:85} },
+  { k:'ZNTUNABL56637565', n:'MAGHANOY, LAIKA MONTEFALCON', bd:'01/18/2010', t1:34, t2:49, g:{ecmk:[90,87],ec:[89,90],mk:[90,83],gm:[88,94],gs:[95,93],lcs:[89,93],pk:[92,95],phi:92,ppg:85} },
+  { k:'ZNANLNA54667565', n:'MANAYAN, GREMAILA SUPERABLE', bd:'09/11/2010', t1:31, t2:49, g:{ecmk:[88,85],ec:[88,89],mk:[88,80],gm:[85,92],gs:[87,88],lcs:[87,94],pk:[89,92],phi:88,ppg:81} },
+  { k:'ZBYRWBA50627565', n:'MOLEJON, ELLEN MAE ALAGENIO', bd:'05/17/2010', t1:40, t2:47, g:{ecmk:[87,82],ec:[87,86],mk:[87,77],gm:[89,91],gs:[91,92],lcs:[87,90],pk:[89,91],phi:88,ppg:88} },
+  { k:'CNPHYON67747554', n:'PACULBA, JHONAH JANE BESANDRE', bd:'12/29/2009', t1:38, t2:23, g:{ecmk:[91,89],ec:[91,94],mk:[90,84],gm:[89,87],gs:[92,92],lcs:[94,93],pk:[94,96],phi:93,ppg:88} },
+  { k:'CEVRGB54727565', n:'PRIETO, ALLYSSA JESHELLE DEL SOCCORO', bd:'09/27/2010', t1:31, t2:45, g:{ecmk:[92,91],ec:[92,93],mk:[91,88],gm:[88,92],gs:[94,94],lcs:[89,94],pk:[89,91],phi:93,ppg:88} },
+  { k:'DHRMBA53527565', n:'QUEZON, RHEA MAE NENEIL', bd:'08/07/2010', t1:39, t2:49, g:{ecmk:[89,84],ec:[88,88],mk:[89,80],gm:[89,93],gs:[90,93],lcs:[88,93],pk:[92,93],phi:89,ppg:89} },
+  { k:'EBOYR53797565', n:'ROBLE, JHAMAIKAH ZNEIL TAPINIT', bd:'08/24/2010', t1:45, t2:44, g:{ecmk:[92,92],ec:[92,94],mk:[91,90],gm:[90,91],gs:[95,96],lcs:[92,94],pk:[93,94],phi:97,ppg:89} },
+  { k:'HEFNOVN65697565', n:'URSABIA, ANGEL FAITH UNTAG', bd:'10/14/2010', t1:34, t2:50, g:{ecmk:[89,83],ec:[89,88],mk:[89,78],gm:[86,91],gs:[89,91],lcs:[90,93],pk:[93,94],phi:90,ppg:83} },
+  { k:'INETNF66617554', n:'VARGAS, ELLYSA MAE BASIT', bd:'11/16/2009', t1:34, t2:23, g:{ecmk:[89,84],ec:[88,87],mk:[89,80],gm:[87,88],gs:[84,86],lcs:[91,93],pk:[91,93],phi:90,ppg:83} },
+  { k:'JNZVANY59727554', n:'WAMINAL, DAPHNIE SOPHIA MAEVE', bd:'04/27/2009', t1:36, t2:44, g:{ecmk:[91,85],ec:[90,89],mk:[91,81],gm:[85,90],gs:[89,90],lcs:[89,93],pk:[91,93],phi:90,ppg:88} }
+];
 
 const VAULT_MAP = new Map();
 (function buildVault() {
@@ -1668,8 +1693,8 @@ function renderAsh4Student(st) {
   const t1Pct = (st.t1 / 60) * 100;
   const t2Pct = (st.t2 / 60) * 100;
   const teDiff = st.t2 - st.t1;
-  const t1CoreAvg = (st.g.ecmk[0] + st.g.gm[0] + st.g.gs[0] + st.g.lcs[0] + st.g.pk) / 5;
-  const t2CoreAvg = (st.g.ecmk[1] + st.g.gm[1] + st.g.gs[1] + st.g.lcs[1]) / 4;
+  const t1CoreAvg = (st.g.ecmk[0] + st.g.gm[0] + st.g.gs[0] + st.g.lcs[0] + st.g.pk[0]) / 5;
+  const t2CoreAvg = (st.g.ecmk[1] + st.g.gm[1] + st.g.gs[1] + st.g.lcs[1] + st.g.pk[1]) / 5;
 
   function setText(id, val, cls) {
     const el = document.getElementById(id);
@@ -1704,7 +1729,7 @@ function renderAsh4Student(st) {
       { name: 'General Mathematics', t1: st.g.gm[0], t2: st.g.gm[1] },
       { name: 'General Science', t1: st.g.gs[0], t2: st.g.gs[1] },
       { name: 'Life and Career Skills', t1: st.g.lcs[0], t2: st.g.lcs[1] },
-      { name: 'Pag-aaral ng Kasaysayan', t1: st.g.pk, t2: null }
+      { name: 'Pag-aaral ng Kasaysayan', t1: st.g.pk[0], t2: st.g.pk[1] }
     ];
     let rowsHtml = '<tr class="group-band"><td colspan="5">Core Subjects</td></tr>';
     for (let i = 0; i < coreList.length; i++) {
