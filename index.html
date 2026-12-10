@@ -5,42 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="landing">
   <meta name="design-style" content="showroom">
-  <title>techieTEACHER — ClassRecord · CIES · Math@11 | explainexplore.com</title>
-  <meta name="description" content="DO.15s2026-compliant grading, offline PWA, and free edtech apps for Grades 4–12 educators and SSHS General Mathematics learners. ClassRecord · Math@11 · TestChecker.">
-
-  <!-- Open Graph / social preview -->
+  <title>techieTEACHER — ClassRecord · CIES · Math@11 · NCPClassHub | explainexplore.com</title>
+  <meta name="description" content="DO.15s2026-compliant grading, offline PWA, and free edtech apps for Grades 4–12 educators. ClassRecord · Math@11 · TestChecker · NCPClassHub inquiry.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="techieTEACHER — ClassRecord · CIES · Math@11">
+  <meta property="og:title" content="techieTEACHER — ClassRecord · CIES · Math@11 · NCPClassHub">
   <meta property="og:description" content="DO.15s2026-compliant grading, offline PWA, and free edtech apps for Grades 4–12 educators.">
   <meta property="og:url" content="https://explainexplore.com/">
   <meta property="og:image" content="https://explainexplore.com/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://explainexplore.com/">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
-
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
       color-scheme: light;
-
-      /* Page and surfaces */
       --background: #fbfbfd;
       --surface-container-low: #f5f5f7;
       --surface-container: #e8e8ed;
       --surface-container-high: #dcdce1;
-
-      /* Ink */
       --on-surface: #1d1d1f;
       --on-surface-variant: #6e6e73;
-
-      /* Rules */
       --outline: #d2d2d7;
       --outline-variant: #e5e5ea;
-
-      /* Accents */
       --primary: #006bd6;
       --primary-hover: #0058b0;
       --on-primary: #ffffff;
@@ -51,29 +40,23 @@
       --tertiary: #1d1d1f;
       --error: #d70015;
       --error-container: #fdecee;
-
-      /* Semantic */
       --positive: #248a3d;
       --positive-container: #e9f6ec;
       --warning: #b25000;
       --warning-container: #fdf1ea;
       --focus: #006bd6;
-
-      /* Data series */
+      --data-1: #006bd6;
+      --data-2: #bf4800;
+      --data-3: #248a3d;
       --data-4: #8944ab;
+      --data-context: #aeaeb2;
       --data-4-soft: rgba(137, 68, 171, 0.12);
-
-      /* Fonts */
       --font-headline: 'Inter Tight', sans-serif;
       --font-body: 'Inter', sans-serif;
       --font-label: 'Inter', sans-serif;
-
-      /* Shape */
       --rounded: 9999px;
       --rounded-md: 0.75rem;
       --rounded-lg: 1.25rem;
-
-      /* Style effects */
       --headline-tracking: -0.035em;
       --heading-tracking: -0.02em;
       --figure-tracking: -0.03em;
@@ -82,40 +65,27 @@
       --focus-ring: 0 0 0 3px rgba(0, 107, 214, 0.28);
       --chevron: " \203A";
       --external: " \2197";
-
-      /* Type scale */
       --display-size: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
       --headline-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem);
       --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
       --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
       --label-size: 0.75rem;
-
-      /* Spacing scale (4pt base) */
       --space-xs: 0.25rem;
       --space-sm: 0.5rem;
       --space-md: 1rem;
       --space-lg: 1.5rem;
       --space-xl: 2.5rem;
       --space-2xl: 4rem;
-      --space-3xl: 6rem;
-
-      /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       --dur-micro: 120ms;
       --dur-short: 220ms;
       --dur-long: 420ms;
     }
-
-    /* ===== Base reset ===== */
     *, *::before, *::after { box-sizing: border-box; }
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     html, body {
       overflow-x: clip;
-      margin: 0;
-      padding: 0;
+      margin: 0; padding: 0;
       background: var(--background);
       color: var(--on-surface);
       font-family: var(--font-body);
@@ -123,11 +93,8 @@
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-    /* Sticky header offset for anchor jumps */
     section[id] { scroll-margin-top: 5rem; }
-
     :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.88em;
@@ -135,165 +102,78 @@
       padding: 0.1em 0.35em;
       border-radius: 0.35em;
     }
-
-    .container { max-width: 1160px; margin: 0 auto; padding-inline: var(--space-lg); }
+    .container { max-width: 1200px; margin: 0 auto; padding-inline: var(--space-lg); }
     .container * { min-width: 0; }
 
-    /* ===== Bands ===== */
     .band { padding-block: var(--space-2xl); background: var(--background); }
     .band.alt { background: var(--surface-container-low); }
     .band.alt .tile { background: var(--background); }
 
-    /* ===== Header / Nav ===== */
+    /* Header */
     .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      position: sticky; top: 0; z-index: 100;
       background: rgba(251, 251, 253, 0.92);
       backdrop-filter: saturate(180%) blur(12px);
       -webkit-backdrop-filter: saturate(180%) blur(12px);
       border-bottom: 1px solid var(--outline-variant);
       padding-block: var(--space-sm);
     }
-    .nav-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-      flex-wrap: wrap;
-    }
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-      text-decoration: none;
-      color: var(--on-surface);
-    }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; }
+    .brand-group { display: flex; align-items: center; gap: var(--space-sm); text-decoration: none; color: var(--on-surface); }
     .brand-mark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 2.25rem;
-      height: 2.25rem;
-      border-radius: var(--rounded);
-      background: var(--primary);
-      color: var(--on-primary);
-      font-family: var(--font-headline);
-      font-weight: 700;
-      font-size: 0.9375rem;
-      letter-spacing: var(--heading-tracking);
-      flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 2.25rem; height: 2.25rem; border-radius: var(--rounded);
+      background: var(--primary); color: var(--on-primary);
+      font-family: var(--font-headline); font-weight: 700; font-size: 0.9375rem;
+      letter-spacing: var(--heading-tracking); flex-shrink: 0;
     }
     .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-    .brand-name {
-      font-family: var(--font-headline);
-      font-weight: 700;
-      font-size: 1.0625rem;
-      letter-spacing: var(--heading-tracking);
-    }
-    .brand-sub {
-      font-size: var(--label-size);
-      font-weight: 500;
-      color: var(--on-surface-variant);
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: var(--space-xs);
-      flex-wrap: wrap;
-    }
+    .brand-name { font-family: var(--font-headline); font-weight: 700; font-size: 1.0625rem; letter-spacing: var(--heading-tracking); }
+    .brand-sub { font-size: var(--label-size); font-weight: 500; color: var(--on-surface-variant); }
+    .nav-links { display: flex; align-items: center; gap: var(--space-xs); flex-wrap: wrap; }
     .nav-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-md);
-      border-radius: var(--rounded);
-      color: var(--on-surface);
-      text-decoration: none;
-      font-size: 0.875rem;
-      font-weight: 500;
+      display: inline-flex; align-items: center; min-height: 44px;
+      padding: var(--space-xs) var(--space-md); border-radius: var(--rounded);
+      color: var(--on-surface); text-decoration: none;
+      font-size: 0.875rem; font-weight: 500;
       transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
     }
     .nav-link:hover { background: var(--surface-container-low); color: var(--primary); }
-    .nav-link.is-external::after {
-      content: var(--external);
-      font-size: 0.75em;
-      color: var(--on-surface-variant);
-      margin-left: 0.2em;
-      transform: translateY(-0.15em);
-      display: inline-block;
-    }
-    .nav-link.is-cta {
-      background: var(--primary);
-      color: var(--on-primary);
-      padding-inline: var(--space-lg);
-    }
+    .nav-link.is-external::after { content: var(--external); font-size: 0.75em; color: var(--on-surface-variant); margin-left: 0.2em; transform: translateY(-0.15em); display: inline-block; }
+    .nav-link.is-cta { background: var(--primary); color: var(--on-primary); padding-inline: var(--space-lg); }
     .nav-link.is-cta:hover { background: var(--primary-hover); color: var(--on-primary); }
 
-    /* ===== Headline stacks ===== */
-    .headline-stack {
-      text-align: center;
-      padding-block: var(--space-lg) var(--space-xl);
-    }
+    /* Headline stacks */
+    .headline-stack { text-align: center; padding-block: var(--space-lg) var(--space-xl); }
     .headline-stack.is-hero { padding-block: var(--space-xl) var(--space-lg); }
     .eyebrow {
-      display: inline-block;
-      margin: 0 0 var(--space-sm);
-      font-family: var(--font-label);
-      font-size: 0.875rem;
-      font-weight: 600;
+      display: inline-block; margin: 0 0 var(--space-sm);
+      font-family: var(--font-label); font-size: 0.875rem; font-weight: 600;
       color: var(--secondary);
     }
     .headline-stack h1 {
-      margin: 0 auto;
-      max-width: 22ch;
-      font-family: var(--font-headline);
-      font-size: var(--display-size);
-      font-weight: 700;
-      letter-spacing: var(--headline-tracking);
-      line-height: 1.06;
+      margin: 0 auto; max-width: 22ch;
+      font-family: var(--font-headline); font-size: var(--display-size);
+      font-weight: 700; letter-spacing: var(--headline-tracking); line-height: 1.06;
     }
     .headline-stack h2 {
-      margin: 0 auto;
-      max-width: 26ch;
-      font-family: var(--font-headline);
-      font-size: var(--headline-size);
-      font-weight: 700;
-      letter-spacing: var(--heading-tracking);
-      line-height: 1.1;
+      margin: 0 auto; max-width: 26ch;
+      font-family: var(--font-headline); font-size: var(--headline-size);
+      font-weight: 700; letter-spacing: var(--heading-tracking); line-height: 1.1;
     }
     .headline-stack .lede {
-      margin: var(--space-md) auto 0;
-      max-width: 58ch;
-      font-size: var(--subhead-size);
-      color: var(--on-surface-variant);
-      line-height: 1.5;
+      margin: var(--space-md) auto 0; max-width: 62ch;
+      font-size: var(--subhead-size); color: var(--on-surface-variant); line-height: 1.5;
     }
 
-    /* ===== Buttons ===== */
-    .action-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-md);
-      flex-wrap: wrap;
-      margin-top: var(--space-lg);
-    }
-    .btn-primary,
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-sm);
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-lg);
-      border-radius: var(--rounded);
-      border: 0;
-      font-family: var(--font-label);
-      font-size: 0.875rem;
-      font-weight: 500;
-      text-decoration: none;
-      cursor: pointer;
+    /* Buttons */
+    .action-row { display: flex; align-items: center; justify-content: center; gap: var(--space-md); flex-wrap: wrap; margin-top: var(--space-lg); }
+    .btn-primary, .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--space-sm);
+      min-height: 44px; padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded); border: 0;
+      font-family: var(--font-label); font-size: 0.875rem; font-weight: 500;
+      text-decoration: none; cursor: pointer;
       transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
     }
     .btn-primary { background: var(--primary); color: var(--on-primary); }
@@ -302,108 +182,51 @@
     .btn-secondary { background: var(--surface-container); color: var(--on-surface); }
     .btn-secondary:hover { background: var(--surface-container-high); }
     .btn-secondary:active { transform: scale(0.98); }
-
     .link-more {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding-inline: var(--space-sm);
-      color: var(--primary);
-      font-weight: 500;
-      font-size: 0.9375rem;
-      text-decoration: none;
-      background: transparent;
-      border: 0;
-      cursor: pointer;
+      display: inline-flex; align-items: center; min-height: 44px;
+      padding-inline: var(--space-sm); color: var(--primary);
+      font-weight: 500; font-size: 0.9375rem;
+      text-decoration: none; background: transparent; border: 0; cursor: pointer;
     }
     .link-more::after { content: var(--chevron); }
-    .link-more.is-external::after {
-      content: var(--external);
-      font-size: 0.8em;
-      transform: translateY(-0.1em);
-      display: inline-block;
-    }
+    .link-more.is-external::after { content: var(--external); font-size: 0.8em; transform: translateY(-0.1em); display: inline-block; }
     .link-more:hover { text-decoration: underline; }
 
-    /* ===== Tiles ===== */
+    /* Tiles */
     .tile {
-      background: var(--surface-container-low);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-lg);
-      border: 0;
+      background: var(--surface-container-low); border-radius: var(--rounded-lg);
+      padding: var(--space-lg); border: 0;
       transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
     }
-    .tile.figure {
-      text-align: center;
-      padding: var(--space-lg) var(--space-md);
-    }
-    .tile.figure .fig-label {
-      font-size: var(--label-size);
-      font-weight: 500;
-      color: var(--on-surface-variant);
-      margin-bottom: var(--space-xs);
-    }
+    .tile.figure { text-align: center; padding: var(--space-lg) var(--space-md); }
+    .tile.figure .fig-label { font-size: var(--label-size); font-weight: 500; color: var(--on-surface-variant); margin-bottom: var(--space-xs); }
     .tile.figure .value {
       font-family: var(--font-headline);
       font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem);
-      font-weight: 700;
-      letter-spacing: var(--figure-tracking);
-      line-height: 1.1;
+      font-weight: 700; letter-spacing: var(--figure-tracking); line-height: 1.1;
       font-variant-numeric: tabular-nums;
     }
-    .tile.figure .value .unit {
-      font-size: 0.52em;
-      font-weight: 600;
-      color: var(--on-surface-variant);
-      margin-left: var(--space-xs);
-    }
-    .tile.figure .caption {
-      margin-top: var(--space-xs);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      color: var(--on-surface-variant);
-    }
+    .tile.figure .value .unit { font-size: 0.52em; font-weight: 600; color: var(--on-surface-variant); margin-left: var(--space-xs); }
+    .tile.figure .caption { margin-top: var(--space-xs); font-size: 0.8125rem; font-weight: 500; color: var(--on-surface-variant); }
 
-    /* ===== Grids ===== */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: var(--space-md);
-    }
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: var(--space-md);
-    }
+    /* Grids */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); }
+    .bento-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-md); }
     .span-12 { grid-column: span 12; }
     .span-8  { grid-column: span 8; }
     .span-7  { grid-column: span 7; }
     .span-6  { grid-column: span 6; }
     .span-5  { grid-column: span 5; }
     .span-4  { grid-column: span 4; }
-    .app-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-      gap: var(--space-md);
-    }
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-      gap: var(--space-md);
-    }
+    .app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--space-md); }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--space-md); }
 
-    /* ===== Chips ===== */
+    /* Chips */
     .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded);
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      font-size: var(--label-size);
-      font-weight: 500;
-      line-height: 1.2;
+      display: inline-flex; align-items: center; gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm); border-radius: var(--rounded);
+      background: var(--primary-container); color: var(--on-primary-container);
+      font-size: var(--label-size); font-weight: 500; line-height: 1.2;
     }
     .chip.positive  { background: var(--positive-container); color: var(--positive); }
     .chip.warning   { background: var(--warning-container); color: var(--warning); }
@@ -411,336 +234,199 @@
     .chip.neutral   { background: var(--surface-container); color: var(--on-surface); }
     .band.alt .chip.neutral { background: var(--surface-container-high); color: var(--on-surface); }
 
-    /* ===== Segmented control ===== */
-    .segmented {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-      padding: var(--space-xs);
-      border-radius: var(--rounded);
-      background: var(--surface-container);
-    }
+    /* Segmented */
+    .segmented { display: inline-flex; flex-wrap: wrap; gap: var(--space-xs); padding: var(--space-xs); border-radius: var(--rounded); background: var(--surface-container); }
     .seg-btn {
-      min-height: 36px;
-      padding: var(--space-xs) var(--space-md);
-      border-radius: var(--rounded);
-      border: 0;
-      background: transparent;
-      color: var(--on-surface);
-      font-family: var(--font-label);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      cursor: pointer;
+      min-height: 36px; padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded); border: 0; background: transparent;
+      color: var(--on-surface); font-family: var(--font-label);
+      font-size: 0.8125rem; font-weight: 500; cursor: pointer;
       transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
     }
-    .seg-btn.is-active {
-      background: var(--background);
-      color: var(--on-surface);
-      box-shadow: var(--seg-shadow);
-    }
+    .seg-btn.is-active { background: var(--background); color: var(--on-surface); box-shadow: var(--seg-shadow); }
     .band.alt .segmented { background: var(--surface-container-high); }
     .band.alt .seg-btn.is-active { background: var(--background); }
 
-    /* ===== Tile typography ===== */
-    .tile-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: var(--space-md);
-      flex-wrap: wrap;
-      margin-bottom: var(--space-md);
-    }
-    .tile-title {
-      margin: 0;
-      font-family: var(--font-headline);
-      font-size: var(--subhead-size);
-      font-weight: 700;
-      letter-spacing: var(--heading-tracking);
-      line-height: 1.2;
-    }
-    .tile-subtitle {
-      margin: var(--space-xs) 0 0;
-      font-size: 0.875rem;
-      color: var(--on-surface-variant);
-      max-width: 62ch;
-      line-height: 1.5;
-    }
+    /* Tile typography */
+    .tile-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; margin-bottom: var(--space-md); }
+    .tile-title { margin: 0; font-family: var(--font-headline); font-size: var(--subhead-size); font-weight: 700; letter-spacing: var(--heading-tracking); line-height: 1.2; }
+    .tile-subtitle { margin: var(--space-xs) 0 0; font-size: 0.875rem; color: var(--on-surface-variant); max-width: 62ch; line-height: 1.5; }
 
-    /* ===== Feature list ===== */
-    .feature-list {
-      list-style: none;
-      margin: var(--space-md) 0 0;
-      padding: 0;
-      display: grid;
-      gap: var(--space-sm);
-    }
-    .feature-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: var(--space-sm);
-      font-size: 0.9375rem;
-      color: var(--on-surface-variant);
-      line-height: 1.5;
-    }
+    /* Feature list */
+    .feature-list { list-style: none; margin: var(--space-md) 0 0; padding: 0; display: grid; gap: var(--space-sm); }
+    .feature-list li { display: flex; align-items: flex-start; gap: var(--space-sm); font-size: 0.9375rem; color: var(--on-surface-variant); line-height: 1.5; }
     .feature-list strong { color: var(--on-surface); }
     .feature-icon { color: var(--primary); flex-shrink: 0; margin-top: 3px; }
 
-    /* ===== Stat strip ===== */
-    .stat-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-md);
-      margin-top: var(--space-md);
-    }
-    .mini-stat {
-      background: var(--surface-container);
-      border-radius: var(--rounded-md);
-      padding: var(--space-md);
-    }
+    /* Mini stat */
+    .mini-stat { background: var(--surface-container); border-radius: var(--rounded-md); padding: var(--space-md); }
     .band.alt .mini-stat { background: var(--surface-container-low); }
-    .mini-stat .k {
-      font-size: var(--label-size);
-      color: var(--on-surface-variant);
-      font-weight: 500;
-    }
+    .mini-stat .k { font-size: var(--label-size); color: var(--on-surface-variant); font-weight: 500; }
     .mini-stat .v {
-      font-family: var(--font-headline);
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: var(--figure-tracking);
-      font-variant-numeric: tabular-nums;
+      font-family: var(--font-headline); font-size: 1.5rem; font-weight: 700;
+      letter-spacing: var(--figure-tracking); font-variant-numeric: tabular-nums;
       margin-top: var(--space-xs);
     }
+    .mini-stat .d { font-size: 0.8125rem; margin-top: 4px; font-weight: 500; color: var(--on-surface-variant); }
+    .mini-stat .d.positive { color: var(--positive); }
+    .mini-stat .d.negative { color: var(--error); }
 
-    /* ===== App cards ===== */
+    /* Chart box */
+    .chart-box { position: relative; width: 100%; min-height: 280px; }
+
+    /* Data table */
+    .data-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.875rem; }
+    .data-table thead th {
+      text-align: left; padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size); font-weight: 600;
+      color: var(--on-surface-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      white-space: nowrap; position: sticky; top: 0; z-index: 1;
+    }
+    .data-table td { padding: var(--space-sm) var(--space-md); border-bottom: 1px solid var(--outline-variant); vertical-align: middle; }
+    .data-table tbody tr:hover { background: var(--surface-container-low); }
+    .data-table .num { text-align: right; }
+    .data-table tr.group-band td {
+      background: var(--surface-container);
+      font-family: var(--font-label); font-size: var(--label-size); font-weight: 700;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--primary);
+    }
+    .delta-pill { font-weight: 600; font-variant-numeric: tabular-nums; }
+    .delta-pill.up { color: var(--positive); }
+    .delta-pill.down { color: var(--error); }
+    .delta-pill.flat { color: var(--on-surface-variant); }
+
+    /* Difficulty / quality tags */
+    .tag {
+      display: inline-flex; align-items: center;
+      padding: 2px 8px; border-radius: var(--rounded);
+      font-size: 0.6875rem; font-weight: 600;
+      background: var(--surface-container); color: var(--on-surface-variant);
+    }
+    .tag.error { background: var(--error-container); color: var(--error); }
+    .tag.positive { background: var(--positive-container); color: var(--positive); }
+
+    /* App cards */
     .app-card {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-      background: var(--surface-container-low);
-      border-radius: var(--rounded-lg);
+      display: flex; flex-direction: column; gap: var(--space-md);
+      background: var(--surface-container-low); border-radius: var(--rounded-lg);
       padding: var(--space-xl) var(--space-lg);
-      text-decoration: none;
-      color: inherit;
+      text-decoration: none; color: inherit;
       transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
     }
     .band.alt .app-card { background: var(--background); }
     .app-card:hover { box-shadow: var(--tile-shadow-hover); transform: translateY(-3px); }
-    .app-card-head {
-      display: flex;
-      align-items: center;
-      gap: var(--space-md);
-    }
+    .app-card-head { display: flex; align-items: center; gap: var(--space-md); }
     .app-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: var(--rounded-md);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--primary-container);
-      color: var(--on-primary-container);
+      width: 48px; height: 48px; border-radius: var(--rounded-md);
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--primary-container); color: var(--on-primary-container);
       flex-shrink: 0;
     }
     .app-icon.green  { background: var(--positive-container); color: var(--positive); }
     .app-icon.orange { background: var(--secondary-container); color: var(--secondary); }
     .app-icon.purple { background: var(--data-4-soft); color: var(--data-4); }
-    .app-card h3 {
-      margin: 0;
-      font-family: var(--font-headline);
-      font-size: 1.125rem;
-      font-weight: 700;
-      letter-spacing: var(--heading-tracking);
-      line-height: 1.2;
-    }
-    .app-url {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--primary);
-      font-weight: 500;
-      margin-top: 2px;
-      word-break: break-word;
-    }
-    .app-card p {
-      margin: 0;
-      font-size: 0.9375rem;
-      color: var(--on-surface-variant);
-      line-height: 1.5;
-    }
-    .app-cta {
-      margin-top: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      color: var(--primary);
-      font-weight: 500;
-      font-size: 0.875rem;
-      padding-top: var(--space-sm);
-    }
-    .app-cta::after {
-      content: var(--external);
-      font-size: 0.8em;
-      transform: translateY(-0.1em);
-      display: inline-block;
-      transition: transform var(--dur-micro) var(--ease-out);
-    }
+    .app-card h3 { margin: 0; font-family: var(--font-headline); font-size: 1.125rem; font-weight: 700; letter-spacing: var(--heading-tracking); line-height: 1.2; }
+    .app-url { font-family: var(--font-label); font-size: var(--label-size); color: var(--primary); font-weight: 500; margin-top: 2px; word-break: break-word; }
+    .app-card p { margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant); line-height: 1.5; }
+    .app-cta { margin-top: auto; display: inline-flex; align-items: center; gap: var(--space-xs); color: var(--primary); font-weight: 500; font-size: 0.875rem; padding-top: var(--space-sm); }
+    .app-cta::after { content: var(--external); font-size: 0.8em; transform: translateY(-0.1em); display: inline-block; transition: transform var(--dur-micro) var(--ease-out); }
     .app-card:hover .app-cta::after { transform: translate(2px, -0.1em); }
+    .app-card.is-internal .app-cta::after { content: " \2193"; }
+    .app-card.is-internal:hover .app-cta::after { transform: translateY(2px); }
 
-    /* ===== Notices ===== */
+    /* Notices */
     .notice {
-      margin-top: var(--space-md);
-      padding: var(--space-md);
-      border-radius: var(--rounded-md);
-      font-size: 0.875rem;
-      display: flex;
-      align-items: flex-start;
-      gap: var(--space-sm);
-      line-height: 1.5;
+      margin-top: var(--space-md); padding: var(--space-md);
+      border-radius: var(--rounded-md); font-size: 0.875rem;
+      display: flex; align-items: flex-start; gap: var(--space-sm); line-height: 1.5;
     }
     .notice.info     { background: var(--primary-container); color: var(--on-primary-container); }
     .notice.positive { background: var(--positive-container); color: var(--positive); }
+    .notice.warning  { background: var(--warning-container); color: var(--warning); }
     .notice.error    { background: var(--error-container); color: var(--error); }
 
-    /* ===== Forms ===== */
-    .form-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-md);
-    }
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-      flex: 1 1 240px;
-    }
-    .field label {
-      font-size: 0.8125rem;
-      font-weight: 500;
-      color: var(--on-surface);
-    }
-    .field .hint {
-      font-size: var(--label-size);
-      color: var(--on-surface-variant);
-    }
+    /* Forms */
+    .field { display: flex; flex-direction: column; gap: var(--space-xs); flex: 1 1 240px; }
+    .field-label { font-family: var(--font-label); font-size: var(--label-size); font-weight: 500; color: var(--on-surface-variant); }
     .input, .select {
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      border: 1px solid var(--outline);
-      background: var(--background);
-      color: var(--on-surface);
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      width: 100%;
+      min-height: 44px; padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded); border: 1px solid var(--outline);
+      background: var(--background); color: var(--on-surface);
+      font-family: var(--font-body); font-size: 0.9375rem; width: 100%;
       transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
     }
     .select { padding-right: var(--space-xl); }
-    .input:focus, .select:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: var(--focus-ring);
-    }
-    .checkbox-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
-      gap: var(--space-sm);
-      margin-top: var(--space-xs);
-    }
+    .input:focus, .select:focus { outline: none; border-color: var(--primary); box-shadow: var(--focus-ring); }
+    .form-row { display: flex; flex-wrap: wrap; gap: var(--space-md); }
+    .checkbox-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--space-sm); margin-top: var(--space-xs); }
     .checkbox-item {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
+      display: flex; align-items: center; gap: var(--space-sm);
       padding: var(--space-sm) var(--space-md);
-      background: var(--background);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--rounded-md);
-      font-size: 0.875rem;
-      cursor: pointer;
+      background: var(--background); border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-md); font-size: 0.875rem; cursor: pointer;
       transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
     }
     .checkbox-item:hover { border-color: var(--primary); background: var(--primary-container); }
     .checkbox-item input { accent-color: var(--primary); width: 16px; height: 16px; flex-shrink: 0; }
 
-    /* ===== Footer ===== */
-    .site-footer {
-      background: var(--background);
-      border-top: 1px solid var(--outline-variant);
-      padding-block: var(--space-xl);
-    }
-    .footer-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: var(--space-xl);
-      flex-wrap: wrap;
-    }
+    /* SHA-256 inquiry gate + student dossier */
+    .inquiry-gate-row { display: grid; grid-template-columns: 1fr auto; gap: var(--space-sm); align-items: stretch; }
+    .inquiry-gate-row .input { min-width: 0; }
+    .inquiry-status { margin-top: var(--space-md); padding: var(--space-md); border-radius: var(--rounded-md); font-size: 0.875rem; display: none; line-height: 1.5; }
+    .inquiry-status.visible { display: block; }
+    .inquiry-status.success { background: var(--positive-container); color: var(--positive); }
+    .inquiry-status.error { background: var(--error-container); color: var(--error); }
+
+    .progress-row { display: grid; grid-template-columns: 110px 1fr 60px; gap: var(--space-sm); align-items: center; margin-bottom: var(--space-sm); font-size: 0.875rem; }
+    .progress-row:last-child { margin-bottom: 0; }
+    .progress-label { color: var(--on-surface-variant); font-size: var(--label-size); font-weight: 500; }
+    .progress-track { height: 12px; background: var(--surface-container); border-radius: var(--rounded); position: relative; }
+    .progress-fill { height: 100%; border-radius: var(--rounded); transition: width var(--dur-long) var(--ease-out); }
+    .progress-fill.t1 { background: var(--data-context); }
+    .progress-fill.t2 { background: var(--positive); }
+    .progress-fill.bench { background: var(--primary); }
+    .progress-threshold { position: absolute; top: -2px; bottom: -2px; left: 75%; width: 2px; background: var(--secondary); border-radius: 1px; }
+    .progress-val { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+
+    .advice-list { margin: var(--space-sm) 0 0; padding-left: var(--space-lg); display: grid; gap: var(--space-sm); font-size: 0.875rem; line-height: 1.5; }
+
+    /* Footer */
+    .site-footer { background: var(--background); border-top: 1px solid var(--outline-variant); padding-block: var(--space-xl); }
+    .footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-xl); flex-wrap: wrap; }
     .footer-brand { max-width: 34ch; }
-    .footer-brand p {
-      margin: var(--space-sm) 0 0;
-      font-size: 0.875rem;
-      color: var(--on-surface-variant);
-      line-height: 1.55;
-    }
-    .footer-cols {
-      display: flex;
-      gap: var(--space-2xl);
-      flex-wrap: wrap;
-    }
+    .footer-brand p { margin: var(--space-sm) 0 0; font-size: 0.875rem; color: var(--on-surface-variant); line-height: 1.55; }
+    .footer-cols { display: flex; gap: var(--space-2xl); flex-wrap: wrap; }
     .footer-col h4 {
-      margin: 0 0 var(--space-sm);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      margin: 0 0 var(--space-sm); font-family: var(--font-label);
+      font-size: var(--label-size); font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
       color: var(--on-surface-variant);
     }
-    .footer-col ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: var(--space-xs);
-    }
+    .footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); }
     .footer-col a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 32px;
-      color: var(--on-surface);
-      text-decoration: none;
-      font-size: 0.875rem;
+      display: inline-flex; align-items: center; min-height: 32px;
+      color: var(--on-surface); text-decoration: none; font-size: 0.875rem;
       transition: color var(--dur-micro) var(--ease-out);
     }
     .footer-col a:hover { color: var(--primary); text-decoration: underline; }
-    .footer-col a.ext::after {
-      content: var(--external);
-      font-size: 0.75em;
-      color: var(--on-surface-variant);
-      margin-left: 0.25em;
-      transform: translateY(-0.1em);
-      display: inline-block;
-    }
+    .footer-col a.ext::after { content: var(--external); font-size: 0.75em; color: var(--on-surface-variant); margin-left: 0.25em; transform: translateY(-0.1em); display: inline-block; }
     .footer-bottom {
-      margin-top: var(--space-xl);
-      padding-top: var(--space-md);
+      margin-top: var(--space-xl); padding-top: var(--space-md);
       border-top: 1px solid var(--outline-variant);
-      display: flex;
-      justify-content: space-between;
-      gap: var(--space-md);
-      flex-wrap: wrap;
-      font-size: var(--label-size);
-      color: var(--on-surface-variant);
+      display: flex; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap;
+      font-size: var(--label-size); color: var(--on-surface-variant);
     }
 
-    /* ===== Reveal ===== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
-    }
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(12px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-    /* ===== Responsive ===== */
+    .hidden { display: none !important; }
+
+    /* Responsive */
     @media (max-width: 960px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .span-8, .span-7, .span-6, .span-5, .span-4 { grid-column: span 12; }
@@ -749,24 +435,21 @@
       .container { padding-inline: var(--space-md); }
       .band { padding-block: var(--space-xl); }
       .kpi-grid { grid-template-columns: 1fr; }
-      .stat-strip { grid-template-columns: 1fr; }
       .nav-links { width: 100%; gap: var(--space-xs); }
       .tile, .app-card { padding: var(--space-md); }
       .footer-cols { gap: var(--space-lg); }
+      .progress-row { grid-template-columns: 90px 1fr 50px; }
+      .inquiry-gate-row { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
       .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
 
-<!-- ============================= HEADER ============================= -->
 <header class="site-header">
   <div class="container">
     <nav class="nav-bar" aria-label="Primary navigation">
@@ -779,9 +462,9 @@
       </a>
       <div class="nav-links">
         <a href="#cies" class="nav-link">CIES</a>
-        <a href="https://classrecord.explainexplore.com" class="nav-link is-external">ClassRecord</a>
-        <a href="https://generalmath11.explainexplore.com" class="nav-link is-external">Math@11</a>
         <a href="#apps" class="nav-link">Apps</a>
+        <a href="#ncpclasshub" class="nav-link">NCPClassHub</a>
+        <a href="#math11" class="nav-link">Math@11</a>
         <a href="/blog/" class="nav-link">Blog</a>
         <a href="#signup" class="nav-link is-cta">Sign Up Free</a>
       </div>
@@ -791,22 +474,22 @@
 
 <main>
 
-  <!-- ============================= HERO ============================= -->
+  <!-- HERO -->
   <section class="band" id="home">
     <div class="container">
       <div class="headline-stack is-hero">
         <p class="eyebrow">explainexplore.com · techieTEACHER · #explainexplore</p>
         <h1>ClassRecord, Math@11, and free edtech — one ecosystem.</h1>
         <p class="lede">
-          DO.15s2026-compliant grading, automated item analysis, an offline-ready General Mathematics PWA, and live parent grade inquiry — built for Grades 4–12 educators, SSHS learners, and Molave Vocational Technical School.
+          DO.15s2026-compliant grading, automated item analysis, an offline-ready General Mathematics PWA, and the NCPClassHub parent inquiry portal — built for Grades 4–12 educators, SSHS learners, and schools.
         </p>
         <div class="action-row">
           <a href="#apps" class="btn-primary">
             <i data-lucide="layout-grid" width="16" height="16" aria-hidden="true"></i>
             Open the app suite
           </a>
-          <a href="#signup" class="btn-secondary">Request free account</a>
-          <a href="#cies" class="link-more">How the ecosystem fits together</a>
+          <a href="#ncpclasshub" class="btn-secondary">Parent inquiry portal</a>
+          <a href="#signup" class="link-more">Request free account</a>
         </div>
       </div>
 
@@ -823,7 +506,7 @@
         </div>
         <div class="tile figure">
           <div class="fig-label">A***4 GenMath Mean</div>
-          <div class="value">90.31</div>
+          <div class="value">90.84</div>
           <div class="caption">Highest of 3 sections · Term 2</div>
         </div>
         <div class="tile figure">
@@ -835,14 +518,14 @@
     </div>
   </section>
 
-  <!-- ============================= CIES EXPLORER ============================= -->
+  <!-- CIES EXPLORER -->
   <section class="band alt" id="cies">
     <div class="container">
       <div class="headline-stack">
         <p class="eyebrow">techieTEACHER CIES Ecosystem</p>
         <h2>Built for classroom reality, offline or online</h2>
         <p class="lede">
-          The CIES family unites a desktop offline installer, a cross-platform web-app, and the Math@11 General Mathematics learning aid — all under one explainexplore.com account.
+          The CIES family unites a desktop offline installer, a cross-platform web-app, the Math@11 General Mathematics learning aid, and NCPClassHub — all under one explainexplore.com account.
         </p>
       </div>
 
@@ -890,19 +573,18 @@
     </div>
   </section>
 
-  <!-- ============================= APP LAUNCHER ============================= -->
+  <!-- APP LAUNCHER -->
   <section class="band" id="apps">
     <div class="container">
       <div class="headline-stack">
         <p class="eyebrow">Sign Up · Free Edtech Apps</p>
-        <h2>One account. Useful tools. Each with its own home.</h2>
+        <h2>One account. Four tools. Each with its own home.</h2>
         <p class="lede">
           Every app below is live on its own subdomain. Open it directly, or request free access and we'll provision your account within 48 hours.
         </p>
       </div>
 
       <div class="app-grid reveal">
-        <!-- ClassRecord -->
         <a class="app-card" href="https://classrecord.explainexplore.com">
           <div class="app-card-head">
             <div class="app-icon"><i data-lucide="clipboard-list" width="24" height="24" aria-hidden="true"></i></div>
@@ -911,13 +593,10 @@
               <div class="app-url">classrecord.explainexplore.com</div>
             </div>
           </div>
-          <p>
-            DO.15s2026 grading engine with SF9 mastersheets, weighted score computation, Bloom's item analysis, and signatory endorsement exports.
-          </p>
+          <p>DO.15s2026 grading engine with SF9 mastersheets, weighted score computation, Bloom's item analysis, and signatory endorsement exports.</p>
           <span class="app-cta">Open ClassRecord</span>
         </a>
 
-        <!-- Math@11 -->
         <a class="app-card" href="https://generalmath11.explainexplore.com">
           <div class="app-card-head">
             <div class="app-icon green"><i data-lucide="sigma" width="24" height="24" aria-hidden="true"></i></div>
@@ -926,13 +605,10 @@
               <div class="app-url">generalmath11.explainexplore.com</div>
             </div>
           </div>
-          <p>
-            Grade 11 General Mathematics learning aid — offline PWA, 100+ Term 2 item bank, in-app LAS viewer, and worked solutions on every practice item.
-          </p>
+          <p>Grade 11 General Mathematics learning aid — offline PWA, 100+ Term 2 item bank, in-app LAS viewer, and worked solutions on every practice item.</p>
           <span class="app-cta">Open Math@11</span>
         </a>
 
-        <!-- TestChecker -->
         <a class="app-card" href="https://testchecker.explainexplore.com">
           <div class="app-card-head">
             <div class="app-icon orange"><i data-lucide="check-square" width="24" height="24" aria-hidden="true"></i></div>
@@ -941,25 +617,20 @@
               <div class="app-url">testchecker.explainexplore.com</div>
             </div>
           </div>
-          <p>
-            Scan and score answer sheets, export item analysis, and sync results straight into ClassRecord — no manual encoding.
-          </p>
+          <p>Scan and score answer sheets, export item analysis, and sync results straight into ClassRecord — no manual encoding.</p>
           <span class="app-cta">Open TestChecker</span>
         </a>
 
-        <!-- NCPClassHub -->
-        <a class="app-card" href="#signup">
+        <a class="app-card is-internal" href="#ncpclasshub">
           <div class="app-card-head">
             <div class="app-icon purple"><i data-lucide="users" width="24" height="24" aria-hidden="true"></i></div>
             <div>
               <h3>NCPClassHub</h3>
-              <div class="app-url">Parent grade inquiry · by request</div>
+              <div class="app-url">Parent inquiry · A***4</div>
             </div>
           </div>
-          <p>
-            Live parent inquiry portal for the Grade 11 - A***4 cohort at Molave VTS. Consolidates Term 1 and Term 2 standings in one shareable dossier.
-          </p>
-          <span class="app-cta">Request inquiry access</span>
+          <p>Parent grade inquiry and class reports for Grade 11 – A***4 at MLV VTS. SHA-256 gated individual lookup, Term 1 vs Term 2 progress, GenMath diagnostics.</p>
+          <span class="app-cta">View A***4 reports</span>
         </a>
       </div>
 
@@ -972,58 +643,321 @@
     </div>
   </section>
 
-  <!-- ============================= CLASSRECORD PREVIEW ============================= -->
-  <section class="band alt" id="classrecord">
+  <!-- NCPCLASSHUB — EMBEDDED PARENT INQUIRY -->
+  <section class="band alt" id="ncpclasshub">
     <div class="container">
       <div class="headline-stack">
-        <p class="eyebrow">Preview · ClassRecord</p>
-        <h2>Every quiz check feeds directly into skill mastery</h2>
+        <p class="eyebrow">NCPClassHub · Parent Grade Inquiry</p>
+        <h2>Grade 11 – A***4 · Term 1 &amp; Term 2 Progress</h2>
         <p class="lede">
-          Term 2 question banks link straight to your section roster — surfacing skill gaps across Piecewise Functions, Trigonometry, Probability, and Sampling without a single re-encode.
+          Class performance summary, General Mathematics diagnostics, and secure individual student inquiry for the A***4 cohort. Maintained by Sir Neljohn.
         </p>
       </div>
 
-      <div class="tile reveal">
+      <!-- CLASS KPIs -->
+      <div class="kpi-grid reveal">
+        <div class="mini-stat">
+          <div class="k">GenMath TE MPS</div>
+          <div class="v">53.6% → 72.4%</div>
+          <div class="d positive">+18.8 pp · 1/31 → 18/31 passers</div>
+        </div>
+        <div class="mini-stat">
+          <div class="k">GenMath TE Pass Rate</div>
+          <div class="v">3.2% → 58.1%</div>
+          <div class="d positive">+17 additional passers (≥75%)</div>
+        </div>
+        <div class="mini-stat">
+          <div class="k">SF9 GenMath Mean</div>
+          <div class="v">86.55 → 90.84</div>
+          <div class="d positive">+4.29 pts · 100% active passing (83–94)</div>
+        </div>
+        <div class="mini-stat">
+          <div class="k">Term 2 Watch Area</div>
+          <div class="v" style="font-size: 1.0625rem; line-height: 1.3;">Mabisang Komunikasyon</div>
+          <div class="d negative">−8.26 pts (88.45 → 80.19)</div>
+        </div>
+      </div>
+
+      <!-- CHARTS -->
+      <div class="bento-grid reveal" style="margin-top: var(--space-lg);">
+        <div class="tile span-7">
+          <div class="tile-header">
+            <div>
+              <span class="chip">Core Subjects</span>
+              <h3 class="tile-title" style="margin-top: var(--space-xs);">Term 1 vs Term 2 Class Mean</h3>
+              <p class="tile-subtitle">Average SF9 trimester grades across 31 active A***4 students. Kasaysayan reflects Term 1 data only.</p>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="ash4-subject-chart" aria-label="Core subjects T1 vs T2 chart"></canvas>
+          </div>
+        </div>
+
+        <div class="tile span-5">
+          <div class="tile-header">
+            <div>
+              <span class="chip">General Mathematics</span>
+              <h3 class="tile-title" style="margin-top: var(--space-xs);">TE Proficiency Bands</h3>
+              <p class="tile-subtitle">Distribution of 60-item exam percentages across DepEd descriptors.</p>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="ash4-proficiency-chart" aria-label="Proficiency band distribution chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOOM + KEY FINDING -->
+      <div class="bento-grid reveal" style="margin-top: var(--space-lg);">
+        <div class="tile span-7">
+          <div class="tile-header">
+            <div>
+              <span class="chip">Item Analysis</span>
+              <h3 class="tile-title" style="margin-top: var(--space-xs);">Bloom's Taxonomy Accuracy</h3>
+              <p class="tile-subtitle">Percentage of correct responses per cognitive domain across 60-item TE exams (N = 32 examinees).</p>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="ash4-bloom-chart" aria-label="Bloom's taxonomy accuracy chart"></canvas>
+          </div>
+        </div>
+
+        <div class="tile span-5">
+          <span class="chip warning">Key Finding</span>
+          <h3 class="tile-title" style="margin-top: var(--space-sm);">Term 2 Applying is the bottleneck</h3>
+          <p class="tile-subtitle">
+            Term 2 shifted heavily toward Applying (29 of 60 items, 48.3%) — the lowest accuracy domain at <strong>63.5%</strong>. Six of Term 2's eight Too Difficult items (≤6.3% DF) came from Applying, including five items with 0/32 correct responses (#25, #27, #46, #50, #52).
+          </p>
+          <ul class="feature-list">
+            <li>
+              <i data-lucide="target" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
+              <span>Focus Term 3 review on multi-step Applying problems.</span>
+            </li>
+            <li>
+              <i data-lucide="repeat" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
+              <span>Re-teach the five zero-score items before the next summative check.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 60-ITEM EXPLORER -->
+      <div class="tile reveal" style="margin-top: var(--space-lg);">
         <div class="tile-header">
           <div>
-            <span class="chip positive">Grade 11 - A***4 · Molave VTS</span>
-            <h3 class="tile-title" style="margin-top: var(--space-sm);">Term 2 performance snapshot</h3>
-            <p class="tile-subtitle">
-              Sir Neljohn Class  · 31 active learners.
-            </p>
+            <span class="chip">Item Diagnostics</span>
+            <h3 class="tile-title" style="margin-top: var(--space-xs);">60-Item Explorer</h3>
+            <p class="tile-subtitle">Inspect Difficulty Index (DF%) and Discrimination Index (DX) across all 60 General Mathematics items.</p>
           </div>
-          <a class="btn-secondary" href="https://classrecord.explainexplore.com">
-            Open full ClassRecord
-            <i data-lucide="arrow-up-right" width="16" height="16" aria-hidden="true"></i>
-          </a>
+          <div style="display: flex; gap: var(--space-md); flex-wrap: wrap; align-items: flex-end;">
+            <div class="field" style="flex: 0 1 auto;">
+              <label class="field-label" for="ash4-item-term">Exam Term</label>
+              <select id="ash4-item-term" class="select" onchange="renderAsh4Items()" style="min-width: 210px;">
+                <option value="t2" selected>Term 2 · 41 Good / 19 Review</option>
+                <option value="t1">Term 1 · 60 Good / 0 Review</option>
+              </select>
+            </div>
+            <div class="field" style="flex: 0 1 auto;">
+              <label class="field-label" for="ash4-item-filter">Filter</label>
+              <select id="ash4-item-filter" class="select" onchange="renderAsh4Items()" style="min-width: 220px;">
+                <option value="flagged" selected>Priority flags only</option>
+                <option value="difficult">Too difficult / difficult</option>
+                <option value="flawed">Poor or flawed DX</option>
+                <option value="all">All 60 items</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap" style="max-height: 400px; overflow-y: auto;">
+          <table class="data-table" aria-label="60-item analysis">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Bloom's Level</th>
+                <th class="num">Correct / 32</th>
+                <th class="num">DF (%)</th>
+                <th>Difficulty</th>
+                <th class="num">DX</th>
+                <th>Quality</th>
+              </tr>
+            </thead>
+            <tbody id="ash4-item-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ELECTIVES -->
+      <div class="bento-grid reveal" style="margin-top: var(--space-lg); grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));">
+        <div class="tile">
+          <span class="chip">Term 1 Elective</span>
+          <h3 class="tile-title" style="margin-top: var(--space-sm);">Introduction to Philosophy</h3>
+          <div class="mini-stat" style="margin-top: var(--space-sm);">
+            <div class="k">Class Mean</div>
+            <div class="v">89.03</div>
+            <div class="d">31 active students · Range 85–94</div>
+          </div>
+        </div>
+        <div class="tile">
+          <span class="chip positive">Term 2 Elective</span>
+          <h3 class="tile-title" style="margin-top: var(--space-sm);">Philippine Politics &amp; Governance</h3>
+          <div class="mini-stat" style="margin-top: var(--space-sm);">
+            <div class="k">Class Mean</div>
+            <div class="v">90.58</div>
+            <div class="d">31 active students · Range 86–94</div>
+          </div>
+        </div>
+        <div class="tile">
+          <span class="chip neutral">Term 3 Elective</span>
+          <h3 class="tile-title" style="margin-top: var(--space-sm);">Creative Composition 1</h3>
+          <div class="mini-stat" style="margin-top: var(--space-sm);">
+            <div class="k">Status</div>
+            <div class="v" style="font-size: 1.0625rem;">Scheduled</div>
+            <div class="d">Upcoming in Term 3 · SY 2026–2027</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PARENT INQUIRY PORTAL -->
+      <div class="bento-grid reveal" style="margin-top: var(--space-lg);">
+        <div class="tile span-5">
+          <span class="chip">SHA-256 Access Gate</span>
+          <h3 class="tile-title" style="margin-top: var(--space-sm);">Unlock Individual Student Record</h3>
+          <p class="tile-subtitle">
+            Enter your child's access code using <strong>LASTNAME + MMDDYYYY</strong>. Spaces, case, and Ñ/N variations are normalized automatically. The code is hashed in-browser — no roster or individual grade is ever publicly visible.
+          </p>
+          <form id="ash4-inquiry-form" onsubmit="handleAsh4Inquiry(event)" novalidate style="margin-top: var(--space-md);">
+            <div class="field">
+              <label class="field-label" for="ash4-access-code">Student Access Code</label>
+              <div class="inquiry-gate-row">
+                <input id="ash4-access-code" class="input" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. LASTNAME11302010" aria-describedby="ash4-code-help">
+                <button type="submit" class="btn-primary">
+                  <i data-lucide="lock-open" width="16" height="16" aria-hidden="true"></i>
+                  View
+                </button>
+              </div>
+              <span id="ash4-code-help" class="tile-subtitle" style="font-size: var(--label-size); margin-top: var(--space-xs); display: block;">
+                Example: <code>LASTNAME11302010</code> or <code>COZ09242010</code>
+              </span>
+            </div>
+          </form>
+          <div id="ash4-inquiry-status" class="inquiry-status" role="status" aria-live="polite"></div>
+          <div class="notice info" style="margin-top: var(--space-lg);">
+            <i data-lucide="shield-check" width="18" height="18" aria-hidden="true" style="flex-shrink:0;"></i>
+            <span>
+              <strong>Privacy:</strong> No student roster or individual grade table is published online. Each lookup computes a SHA-256 digest in-browser and unlocks only the matching active learner. Student #28 is excluded from active records.
+            </span>
+          </div>
         </div>
 
-        <div class="stat-strip">
-          <div class="mini-stat">
-            <div class="k">GenMath Section Mean</div>
-            <div class="v">90.31</div>
+        <div class="span-7">
+          <div class="tile" id="ash4-locked-state">
+            <span class="chip">Awaiting Verification</span>
+            <h3 class="tile-title" style="margin-top: var(--space-sm);">Individual Record Locked</h3>
+            <p class="tile-subtitle">Once verified with a valid <code>LASTNAMEmmddyyyy</code> access code, this panel displays:</p>
+            <ul class="feature-list">
+              <li><i data-lucide="check" width="16" height="16" class="feature-icon" aria-hidden="true"></i><span>Term 1 &amp; Term 2 SF9 grades grouped by Core Subject and Single-Term Elective</span></li>
+              <li><i data-lucide="check" width="16" height="16" class="feature-icon" aria-hidden="true"></i><span>General Mathematics TE scores (out of 60), DepEd descriptor bands, and Term 1 → Term 2 growth vs class MPS</span></li>
+              <li><i data-lucide="check" width="16" height="16" class="feature-icon" aria-hidden="true"></i><span>A personalized Term 3 Advice Card covering GenMath priorities, Mabisang Komunikasyon readiness, and Creative Composition 1 preparation</span></li>
+            </ul>
           </div>
-          <div class="mini-stat">
-            <div class="k">Honors Standing (90+)</div>
-            <div class="v">19 / 31</div>
-          </div>
-          <div class="mini-stat">
-            <div class="k">Term Exam MPS (Active 31)</div>
-            <div class="v">72.4%</div>
-          </div>
-        </div>
 
-        <div class="notice info">
-          <i data-lucide="info" width="18" height="18" aria-hidden="true" style="flex-shrink:0;"></i>
-          <span>
-            <strong>Intervention target:</strong> Mabisang Komunikasyon slipped from 88.4 to 80.0 in Term 2 and is flagged for Term 3. Effective Communication held at 89.4, keeping the EC/MK composite at 84.9.
-          </span>
+          <div class="tile hidden" id="ash4-unlocked-state" aria-live="polite">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-md); flex-wrap: wrap; margin-bottom: var(--space-md);">
+              <div>
+                <span class="chip positive">Verified Record</span>
+                <h3 class="tile-title" id="ash4-st-name" style="margin-top: var(--space-sm);">—</h3>
+                <p class="tile-subtitle" id="ash4-st-meta">—</p>
+              </div>
+              <button type="button" class="btn-secondary" onclick="lockAsh4Student()">
+                <i data-lucide="lock" width="16" height="16" aria-hidden="true"></i>
+                Lock &amp; Clear
+              </button>
+            </div>
+
+            <div class="kpi-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: var(--space-md);">
+              <div class="mini-stat">
+                <div class="k">Term 1 GenMath TE</div>
+                <div class="v" id="ash4-st-t1">—</div>
+                <div class="d" id="ash4-st-t1-desc">—</div>
+              </div>
+              <div class="mini-stat">
+                <div class="k">Term 2 GenMath TE</div>
+                <div class="v" id="ash4-st-t2">—</div>
+                <div class="d" id="ash4-st-t2-desc">—</div>
+              </div>
+              <div class="mini-stat">
+                <div class="k">Term 2 Core Avg</div>
+                <div class="v" id="ash4-st-core">—</div>
+                <div class="d" id="ash4-st-core-desc">—</div>
+              </div>
+            </div>
+
+            <div style="margin-bottom: var(--space-md);">
+              <h4 class="tile-title" style="font-size: 1rem;">GenMath TE vs 75% Passing Standard</h4>
+              <p class="tile-subtitle" style="margin-bottom: var(--space-sm);">Brass marker indicates the 45/60 passing threshold.</p>
+              <div class="progress-row">
+                <span class="progress-label">Term 1 TE</span>
+                <div class="progress-track">
+                  <div class="progress-fill t1" id="ash4-bar-t1" style="width: 0%;"></div>
+                  <div class="progress-threshold"></div>
+                </div>
+                <span class="progress-val" id="ash4-bar-t1-val">0%</span>
+              </div>
+              <div class="progress-row">
+                <span class="progress-label">Term 2 TE</span>
+                <div class="progress-track">
+                  <div class="progress-fill t2" id="ash4-bar-t2" style="width: 0%;"></div>
+                  <div class="progress-threshold"></div>
+                </div>
+                <span class="progress-val" id="ash4-bar-t2-val">0%</span>
+              </div>
+              <div class="progress-row">
+                <span class="progress-label">Class MPS (T2)</span>
+                <div class="progress-track">
+                  <div class="progress-fill bench" style="width: 72.4%;"></div>
+                  <div class="progress-threshold"></div>
+                </div>
+                <span class="progress-val">72.4%</span>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table" aria-label="Individual student SF9 grades">
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>Classification</th>
+                    <th class="num">Term 1</th>
+                    <th class="num">Term 2</th>
+                    <th class="num">Change</th>
+                  </tr>
+                </thead>
+                <tbody id="ash4-st-grades"></tbody>
+              </table>
+            </div>
+
+            <div class="notice positive" id="ash4-advice" style="margin-top: var(--space-md); flex-direction: column; align-items: flex-start;">
+              <div style="width: 100%;">
+                <span class="chip positive">Term 3 Guidance</span>
+                <h4 style="margin: var(--space-sm) 0 var(--space-xs); font-family: var(--font-headline); font-size: 1rem; font-weight: 700;" id="ash4-advice-title">Term 3 Advice</h4>
+                <p id="ash4-advice-summary" style="margin: 0; font-size: 0.875rem;">—</p>
+                <ul class="advice-list" id="ash4-advice-bullets"></ul>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
+
+      <div class="notice info reveal" style="margin-top: var(--space-lg);">
+        <i data-lucide="user-check" width="18" height="18" aria-hidden="true" style="flex-shrink:0;"></i>
+        <span>
+          <strong>Maintained by Sir Neljohn</strong> · Grade 11 – A***4 Adviser · TEACHER VI· ClassRecordCIES v3.0.4 (DO 015, s. 2026 compliant) · Synced from <code>classrecord.explainexplore.com</code>.
+        </span>
       </div>
     </div>
   </section>
 
-  <!-- ============================= MATH@11 PREVIEW ============================= -->
+  <!-- MATH@11 PREVIEW -->
   <section class="band" id="math11">
     <div class="container">
       <div class="headline-stack">
@@ -1043,22 +977,10 @@
             </div>
           </div>
           <ul class="feature-list">
-            <li>
-              <i data-lucide="wifi-off" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
-              <span><strong>Offline-first service worker:</strong> <code>sw.js</code> pre-caches the core shell, weekly schedules, and practice banks.</span>
-            </li>
-            <li>
-              <i data-lucide="file-text" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
-              <span><strong>In-app PDF LAS viewer:</strong> bundled <code>pdf.min.js</code> renders worksheets inside the browser sandbox.</span>
-            </li>
-            <li>
-              <i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
-              <span><strong>Worked solutions on every item:</strong> step-by-step explanations at the moment of practice, not after grading.</span>
-            </li>
-            <li>
-              <i data-lucide="layers" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
-              <span><strong>Bloom-aligned item bank:</strong> 100+ EX, PR &amp; CK items mapped across Remember → Create.</span>
-            </li>
+            <li><i data-lucide="wifi-off" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Offline-first service worker:</strong> <code>sw.js</code> pre-caches the core shell, weekly schedules, and practice banks.</span></li>
+            <li><i data-lucide="file-text" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>In-app PDF LAS viewer:</strong> bundled <code>pdf.min.js</code> renders worksheets inside the browser sandbox.</span></li>
+            <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Worked solutions on every item:</strong> step-by-step explanations at the moment of practice.</span></li>
+            <li><i data-lucide="layers" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Bloom-aligned item bank:</strong> 100+ EX, PR &amp; CK items mapped across Remember → Create.</span></li>
           </ul>
           <div style="margin-top: var(--space-lg);">
             <a class="btn-primary" href="https://generalmath11.explainexplore.com">
@@ -1076,7 +998,7 @@
               <p class="tile-subtitle">Live geometric and statistical labs ship with the app — here's a taste.</p>
             </div>
           </div>
-          <div class="stat-strip" style="grid-template-columns: 1fr;">
+          <div style="display: grid; gap: var(--space-sm); grid-template-columns: 1fr;">
             <div class="mini-stat">
               <div class="k">Lab 01 · T2W8–T2W9</div>
               <div class="v" style="font-size: 1.0625rem; font-weight: 600; letter-spacing: var(--heading-tracking);">Normal Distribution &amp; Z-Score Explorer</div>
@@ -1097,7 +1019,7 @@
     </div>
   </section>
 
-  <!-- ============================= BLOG ============================= -->
+  <!-- BLOG -->
   <section class="band alt" id="blog">
     <div class="container">
       <div class="headline-stack">
@@ -1139,14 +1061,14 @@
     </div>
   </section>
 
-  <!-- ============================= SIGN UP ============================= -->
+  <!-- SIGNUP -->
   <section class="band" id="signup">
     <div class="container">
       <div class="headline-stack">
         <p class="eyebrow">Sign Up · Free Edtech Apps</p>
         <h2>Request your free explainexplore.com account</h2>
         <p class="lede">
-          Register once to unlock ClassRecord, Math@11, TestChecker, and the NCPClassHub inquiry portal. Accounts are provisioned by email within 48 hours.
+          Register once to unlock ClassRecord, Math@11, TestChecker, and NCPClassHub inquiry access. Accounts are provisioned by email within 48 hours.
         </p>
       </div>
 
@@ -1160,14 +1082,14 @@
             <div class="field">
               <label for="signup-email">School Email</label>
               <input id="signup-email" class="input" type="email" placeholder="teacher@school.edu.ph" autocomplete="email" required>
-              <span class="hint">School addresses are verified fastest.</span>
+              <span class="tile-subtitle" style="font-size: var(--label-size); margin-top: var(--space-xs); display: block;">School addresses are verified fastest.</span>
             </div>
           </div>
 
           <div class="form-row" style="margin-top: var(--space-md);">
             <div class="field">
               <label for="signup-school">School / Division</label>
-              <input id="signup-school" class="input" type="text" placeholder="Molave Vocational Technical School" autocomplete="organization">
+              <input id="signup-school" class="input" type="text" placeholder="School" autocomplete="organization">
             </div>
             <div class="field">
               <label for="signup-role">Role</label>
@@ -1181,8 +1103,8 @@
             </div>
           </div>
 
-          <fieldset class="field" style="border:0; padding:0; margin-top: var(--space-md);">
-            <legend style="font-size:0.8125rem; font-weight:500; padding:0;">Apps Requested</legend>
+          <fieldset class="field" style="border: 0; padding: 0; margin-top: var(--space-md);">
+            <legend style="font-size: 0.8125rem; font-weight: 500; padding: 0;">Apps Requested</legend>
             <div class="checkbox-grid">
               <label class="checkbox-item"><input type="checkbox" name="apps" value="ClassRecord" checked> ClassRecord</label>
               <label class="checkbox-item"><input type="checkbox" name="apps" value="Math@11" checked> Math@11</label>
@@ -1191,13 +1113,13 @@
             </div>
           </fieldset>
 
-          <div style="margin-top: var(--space-lg); display:flex; align-items:center; gap: var(--space-md); flex-wrap:wrap;">
+          <div style="margin-top: var(--space-lg); display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap;">
             <button type="submit" class="btn-primary">Request free account</button>
-            <span class="tile-subtitle" style="margin:0;">48-hour email delivery · no credit card</span>
+            <span class="tile-subtitle" style="margin: 0;">48-hour email delivery · no credit card</span>
           </div>
 
-          <div id="signup-status" class="notice positive" style="display:none;" role="status" aria-live="polite">
-            <i data-lucide="check-circle-2" width="18" height="18" aria-hidden="true" style="flex-shrink:0;"></i>
+          <div id="signup-status" class="notice positive" style="display: none;" role="status" aria-live="polite">
+            <i data-lucide="check-circle-2" width="18" height="18" aria-hidden="true" style="flex-shrink: 0;"></i>
             <span id="signup-status-text"></span>
           </div>
         </form>
@@ -1206,7 +1128,6 @@
   </section>
 </main>
 
-<!-- ============================= FOOTER ============================= -->
 <footer class="site-footer">
   <div class="container">
     <div class="footer-top">
@@ -1229,6 +1150,7 @@
           <ul>
             <li><a href="#cies">CIES ecosystem</a></li>
             <li><a href="#apps">App suite</a></li>
+            <li><a href="#ncpclasshub">NCPClassHub inquiry</a></li>
             <li><a href="/blog/">Articles &amp; blog</a></li>
             <li><a href="#signup">Sign up free</a></li>
           </ul>
@@ -1239,7 +1161,7 @@
             <li><a class="ext" href="https://classrecord.explainexplore.com">ClassRecord</a></li>
             <li><a class="ext" href="https://generalmath11.explainexplore.com">Math@11</a></li>
             <li><a class="ext" href="https://testchecker.explainexplore.com">TestChecker</a></li>
-            <li><a href="#signup">NCPClassHub inquiry</a></li>
+            <li><a href="#ncpclasshub">NCPClassHub · A***4</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -1261,131 +1183,637 @@
 </footer>
 
 <script>
-  /* =========================================================================
-     CIES — Deployment & Compliance Explorer
-     ========================================================================= */
-  const SPEC_CONTENT = {
-    windows: `
-      <h4 style="margin:0 0 var(--space-sm); font-family:var(--font-headline); font-size:1.125rem; letter-spacing:var(--heading-tracking);">Offline Windows Install · ClassRecordCIES v3.0.4</h4>
-      <p class="tile-subtitle" style="margin:0 0 var(--space-md);">A self-contained desktop build for computer labs and school offices with unreliable connectivity. Installs the full DO.15s2026 grading engine, SF9 mastersheets, and Bloom's item analysis locally.</p>
-      <ul class="feature-list">
-        <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Zero internet needed:</strong> all templates, item banks, and report generators ship in the installer.</span></li>
-        <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Automatic sync:</strong> connect once to push rosters and scores to the NCPClassHub inquiry portal.</span></li>
-        <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Signatory-ready:</strong> exports Subject Teacher → Department Head → Principal IV endorsement PDFs.</span></li>
-      </ul>
-      <div class="notice info"><i data-lucide="monitor" width="18" height="18" aria-hidden="true" style="flex-shrink:0;"></i><span>Recommended for Windows 10/11, 4 GB RAM, 500 MB disk.</span></div>
-      <div style="margin-top: var(--space-lg);"><a href="#signup" class="link-more">Request the installer</a></div>
-    `,
-    web: `
-      <h4 style="margin:0 0 var(--space-sm); font-family:var(--font-headline); font-size:1.125rem; letter-spacing:var(--heading-tracking);">Online Web-App · macOS, Linux &amp; All OS</h4>
-      <p class="tile-subtitle" style="margin:0 0 var(--space-md);">Browser-based access for teachers on macOS, Linux, ChromeOS, and tablets. Same grading engine, no installer, updates automatically.</p>
-      <ul class="feature-list">
-        <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Universal access:</strong> Chrome, Edge, Safari, and Firefox on any modern device.</span></li>
-        <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Cloud-backed:</strong> rosters, scores, and item analyses stored in your explainexplore.com workspace.</span></li>
-        <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Parent portal ready:</strong> NCPClassHub inquiry works out of the box on any phone.</span></li>
-      </ul>
-      <div class="notice info"><i data-lucide="globe" width="18" height="18" aria-hidden="true" style="flex-shrink:0;"></i><span>No install, no admin rights — sign in and start grading.</span></div>
-      <div style="margin-top: var(--space-lg);"><a href="https://classrecord.explainexplore.com" class="link-more is-external">Open the web-app</a></div>
-    `,
-    sshs: `
-      <h4 style="margin:0 0 var(--space-sm); font-family:var(--font-headline); font-size:1.125rem; letter-spacing:var(--heading-tracking);">SSHS General Mathematics Students · Math@11</h4>
-      <p class="tile-subtitle" style="margin:0 0 var(--space-md);">Term 2 General Mathematics learners use Math@11 as a standalone PWA: install once, study offline, receive worked solutions on every PR/CK/EX item.</p>
-      <ul class="feature-list">
-        <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Offline LAS packets:</strong> PDF activity sheets render inside the app via bundled <code>pdf.min.js</code>.</span></li>
-        <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Skill mastery sync:</strong> every practice item feeds the teacher's ClassRecord mastery chart.</span></li>
-        <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Bloom-aligned banks:</strong> 100+ Term 2 items across Remember → Create.</span></li>
-      </ul>
-      <div class="notice positive"><i data-lucide="smartphone" width="18" height="18" aria-hidden="true" style="flex-shrink:0;"></i><span>Open <strong>generalmath11.explainexplore.com</strong> and tap Add to Home Screen to install.</span></div>
-      <div style="margin-top: var(--space-lg);"><a href="https://generalmath11.explainexplore.com" class="link-more is-external">Open Math@11</a></div>
-    `
-  };
+/* =========================================================================
+   1. CIES DEPLOYMENT EXPLORER
+   ========================================================================= */
+const SPEC_CONTENT = {
+  windows: `
+    <h4 style="margin:0 0 var(--space-sm); font-family:var(--font-headline); font-size:1.125rem; letter-spacing:var(--heading-tracking);">Offline Windows Install · ClassRecordCIES v3.0.4</h4>
+    <p class="tile-subtitle" style="margin:0 0 var(--space-md);">A self-contained desktop build for computer labs and school offices with unreliable connectivity. Installs the full DO.15s2026 grading engine, SF9 mastersheets, and Bloom's item analysis locally.</p>
+    <ul class="feature-list">
+      <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Zero internet needed:</strong> all templates, item banks, and report generators ship in the installer.</span></li>
+      <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Automatic sync:</strong> connect once to push rosters and scores to NCPClassHub inquiry.</span></li>
+      <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Signatory-ready:</strong> exports Subject Teacher → Department Head → Principal IV endorsement PDFs.</span></li>
+    </ul>
+    <div class="notice info"><i data-lucide="monitor" width="18" height="18" aria-hidden="true" style="flex-shrink:0;"></i><span>Recommended for Windows 10/11, 4 GB RAM, 500 MB disk.</span></div>
+    <div style="margin-top: var(--space-lg);"><a href="#signup" class="link-more">Request the installer</a></div>
+  `,
+  web: `
+    <h4 style="margin:0 0 var(--space-sm); font-family:var(--font-headline); font-size:1.125rem; letter-spacing:var(--heading-tracking);">Online Web-App · macOS, Linux &amp; All OS</h4>
+    <p class="tile-subtitle" style="margin:0 0 var(--space-md);">Browser-based access for teachers on macOS, Linux, ChromeOS, and tablets. Same grading engine, no installer, updates automatically. ClassRecord is online-only at <code>classrecord.explainexplore.com</code>.</p>
+    <ul class="feature-list">
+      <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Universal access:</strong> Chrome, Edge, Safari, and Firefox on any modern device.</span></li>
+      <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Cloud-backed:</strong> rosters, scores, and item analyses stored in your explainexplore.com workspace.</span></li>
+      <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>NCPClassHub ready:</strong> parent inquiry works out of the box on any phone.</span></li>
+    </ul>
+    <div style="margin-top: var(--space-lg);"><a href="https://classrecord.explainexplore.com" class="link-more is-external">Open ClassRecord web-app</a></div>
+  `,
+  sshs: `
+    <h4 style="margin:0 0 var(--space-sm); font-family:var(--font-headline); font-size:1.125rem; letter-spacing:var(--heading-tracking);">SSHS General Mathematics Students · Math@11</h4>
+    <p class="tile-subtitle" style="margin:0 0 var(--space-md);">Term 2 General Mathematics learners use Math@11 as a standalone PWA: install once, study offline, receive worked solutions on every PR/CK/EX item.</p>
+    <ul class="feature-list">
+      <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Offline LAS packets:</strong> PDF activity sheets render inside the app via bundled <code>pdf.min.js</code>.</span></li>
+      <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Skill mastery sync:</strong> every practice item feeds the teacher's ClassRecord mastery chart.</span></li>
+      <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Bloom-aligned banks:</strong> 100+ Term 2 items across Remember → Create.</span></li>
+    </ul>
+    <div class="notice positive"><i data-lucide="smartphone" width="18" height="18" aria-hidden="true" style="flex-shrink:0;"></i><span>Open <strong>generalmath11.explainexplore.com</strong> and tap Add to Home Screen to install.</span></div>
+  `
+};
 
-  function selectSpecTab(key) {
-    ['windows', 'web', 'sshs'].forEach(function (k) {
-      const btn = document.getElementById('spec-btn-' + k);
-      if (!btn) return;
-      const active = k === key;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+function selectSpecTab(key) {
+  ['windows','web','sshs'].forEach(function (k) {
+    const btn = document.getElementById('spec-btn-' + k);
+    if (!btn) return;
+    const active = k === key;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  const panel = document.getElementById('spec-panel');
+  if (panel) {
+    panel.innerHTML = SPEC_CONTENT[key];
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  }
+}
+
+/* =========================================================================
+   2. SHA-256 (pure JS, works offline)
+   ========================================================================= */
+function sha256(ascii) {
+  function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+  const mathPow = Math.pow;
+  const maxWord = mathPow(2, 32);
+  const lengthProperty = 'length';
+  let i, j;
+  let result = '';
+  const words = [];
+  const asciiBitLength = ascii[lengthProperty] * 8;
+  let hash = sha256.h = sha256.h || [];
+  let k = sha256.k = sha256.k || [];
+  let primeCounter = k[lengthProperty];
+  const isComposite = {};
+  for (let candidate = 2; primeCounter < 64; candidate++) {
+    if (!isComposite[candidate]) {
+      for (i = 0; i < 313; i += candidate) { isComposite[i] = candidate; }
+      hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+      k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+    }
+  }
+  ascii += '\x80';
+  while ((ascii[lengthProperty] % 64) - 56) ascii += '\x00';
+  for (i = 0; i < ascii[lengthProperty]; i++) {
+    j = ascii.charCodeAt(i);
+    if (j >> 8) return '';
+    words[i >> 2] |= j << (((3 - i) % 4) * 8);
+  }
+  words[words[lengthProperty]] = (asciiBitLength / maxWord) | 0;
+  words[words[lengthProperty]] = asciiBitLength;
+  for (j = 0; j < words[lengthProperty]; ) {
+    const w = words.slice(j, (j += 16));
+    const oldHash = hash;
+    hash = hash.slice(0, 8);
+    for (i = 0; i < 64; i++) {
+      const w15 = w[i - 15], w2 = w[i - 2];
+      const a = hash[0], e = hash[4];
+      const temp1 = hash[7] +
+        (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+        ((e & hash[5]) ^ (~e & hash[6])) + k[i] +
+        (w[i] = i < 16 ? w[i] : (w[i - 16] +
+          (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+          w[i - 7] +
+          (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+      const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+        ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash = [(temp1 + temp2) | 0].concat(hash);
+      hash[4] = (hash[4] + temp1) | 0;
+    }
+    for (i = 0; i < 8; i++) { hash[i] = (hash[i] + oldHash[i]) | 0; }
+  }
+  for (i = 0; i < 8; i++) {
+    for (j = 3; j + 1; j--) {
+      const b = (hash[i] >> (j * 8)) & 255;
+      result += (b < 16 ? '0' : '') + b.toString(16);
+    }
+  }
+  return result;
+}
+
+/* =========================================================================
+   3. CLASS SUMMARY DATA (A***4 only, 31 active students, #28 excluded)
+   ========================================================================= */
+const CLASS_SUMMARY = {
+  activeCount: 31,
+  t1: { teMean: 32.16, teMps: 53.60, tePassers: 1, tePassRate: 3.2, proficiency: [0, 0, 1, 3, 27], sf9GenMathMean: 86.55 },
+  t2: { teMean: 43.45, teMps: 72.42, tePassers: 18, tePassRate: 58.1, proficiency: [0, 10, 8, 9, 4], sf9GenMathMean: 90.84 },
+  subjects: [
+    { name: 'EC/MK (Composite)', t1: 88.94, t2: 85.10 },
+    { name: 'Effective Comm.', t1: 88.87, t2: 89.42 },
+    { name: 'Mabisang Kom.', t1: 88.45, t2: 80.19 },
+    { name: 'General Mathematics', t1: 86.55, t2: 90.84 },
+    { name: 'General Science', t1: 90.10, t2: 91.16 },
+    { name: 'Life &amp; Career Skills', t1: 90.74, t2: 92.81 },
+    { name: 'Kasaysayan (T1)', t1: 90.58, t2: null }
+  ],
+  blooms: {
+    labels: ['Remembering', 'Understanding', 'Applying', 'Analyzing', 'Evaluating', 'Creating'],
+    t1Pct: [54.3, 56.8, 51.4, 51.7, 55.9, 53.1],
+    t2Pct: [75.5, 78.1, 63.5, 75.5, 76.6, null]
+  }
+};
+
+/* 60-Item Analysis Data (Term 1 & Term 2) */
+const ITEM_DATA = {
+  t1: [
+    [1,'Understanding',21,65.6,'Moderate',-0.22,'Flawed'],[2,'Remembering',17,53.1,'Moderate',-0.22,'Flawed'],[3,'Applying',20,62.5,'Moderate',0.44,'Excellent'],
+    [4,'Analyzing',16,50.0,'Moderate',0.33,'Excellent'],[5,'Evaluating',14,43.8,'Moderate',0.33,'Excellent'],[6,'Creating',15,46.9,'Moderate',0.11,'Fair'],
+    [7,'Understanding',18,56.3,'Moderate',0.11,'Fair'],[8,'Remembering',16,50.0,'Moderate',0.67,'Excellent'],[9,'Applying',19,59.4,'Moderate',0.22,'Good'],
+    [10,'Analyzing',16,50.0,'Moderate',0.44,'Excellent'],[11,'Evaluating',16,50.0,'Moderate',0.00,'Poor'],[12,'Creating',17,53.1,'Moderate',0.44,'Excellent'],
+    [13,'Understanding',22,68.8,'Moderate',0.44,'Excellent'],[14,'Remembering',16,50.0,'Moderate',0.00,'Poor'],[15,'Applying',19,59.4,'Moderate',-0.22,'Flawed'],
+    [16,'Analyzing',13,40.6,'Moderate',0.00,'Poor'],[17,'Evaluating',22,68.8,'Moderate',0.44,'Excellent'],[18,'Creating',16,50.0,'Moderate',0.56,'Excellent'],
+    [19,'Understanding',16,50.0,'Moderate',0.22,'Good'],[20,'Remembering',21,65.6,'Moderate',0.22,'Good'],[21,'Applying',11,34.4,'Difficult',0.00,'Poor'],
+    [22,'Analyzing',16,50.0,'Moderate',0.67,'Excellent'],[23,'Evaluating',17,53.1,'Moderate',0.22,'Good'],[24,'Creating',19,59.4,'Moderate',0.00,'Poor'],
+    [25,'Understanding',14,43.8,'Moderate',0.44,'Excellent'],[26,'Remembering',19,59.4,'Moderate',0.22,'Good'],[27,'Applying',16,50.0,'Moderate',0.44,'Excellent'],
+    [28,'Analyzing',17,53.1,'Moderate',0.33,'Excellent'],[29,'Evaluating',19,59.4,'Moderate',-0.11,'Flawed'],[30,'Creating',18,56.3,'Moderate',0.33,'Excellent'],
+    [31,'Understanding',13,40.6,'Moderate',0.22,'Good'],[32,'Remembering',12,37.5,'Difficult',0.00,'Poor'],[33,'Applying',20,62.5,'Moderate',0.00,'Poor'],
+    [34,'Analyzing',14,43.8,'Moderate',0.33,'Excellent'],[35,'Evaluating',21,65.6,'Moderate',0.22,'Good'],[36,'Creating',20,62.5,'Moderate',0.67,'Excellent'],
+    [37,'Understanding',16,50.0,'Moderate',0.11,'Fair'],[38,'Remembering',19,59.4,'Moderate',0.44,'Excellent'],[39,'Applying',14,43.8,'Moderate',0.22,'Good'],
+    [40,'Analyzing',16,50.0,'Moderate',0.33,'Excellent'],[41,'Evaluating',20,62.5,'Moderate',0.11,'Fair'],[42,'Creating',14,43.8,'Moderate',0.44,'Excellent'],
+    [43,'Understanding',24,75.0,'Easy',-0.11,'Flawed'],[44,'Remembering',18,56.3,'Moderate',0.22,'Good'],[45,'Applying',15,46.9,'Moderate',0.56,'Excellent'],
+    [46,'Analyzing',17,53.1,'Moderate',0.56,'Excellent'],[47,'Evaluating',16,50.0,'Moderate',-0.22,'Flawed'],[48,'Creating',20,62.5,'Moderate',0.11,'Fair'],
+    [49,'Understanding',19,59.4,'Moderate',-0.22,'Flawed'],[50,'Remembering',15,46.9,'Moderate',0.22,'Good'],[51,'Evaluating',19,59.4,'Moderate',0.33,'Excellent'],
+    [52,'Creating',16,50.0,'Moderate',0.33,'Excellent'],[53,'Understanding',21,65.6,'Moderate',0.11,'Fair'],[54,'Remembering',20,62.5,'Moderate',0.44,'Excellent'],
+    [55,'Applying',14,43.8,'Moderate',0.33,'Excellent'],[56,'Analyzing',24,75.0,'Easy',0.00,'Poor'],[57,'Evaluating',15,46.9,'Moderate',0.22,'Good'],
+    [58,'Creating',15,46.9,'Moderate',0.67,'Excellent'],[59,'Understanding',16,50.0,'Moderate',0.33,'Excellent'],[60,'Remembering',18,56.3,'Moderate',0.44,'Excellent']
+  ],
+  t2: [
+    [1,'Understanding',30,93.8,'Too Easy',0.22,'Good'],[2,'Applying',19,59.4,'Moderate',0.78,'Excellent'],[3,'Applying',22,68.8,'Moderate',0.67,'Excellent'],
+    [4,'Applying',27,84.4,'Easy',0.56,'Excellent'],[5,'Analyzing',18,56.3,'Moderate',0.33,'Excellent'],[6,'Evaluating',26,81.3,'Easy',0.33,'Excellent'],
+    [7,'Understanding',23,71.9,'Easy',0.44,'Excellent'],[8,'Analyzing',25,78.1,'Easy',0.33,'Excellent'],[9,'Evaluating',25,78.1,'Easy',0.33,'Excellent'],
+    [10,'Remembering',26,81.3,'Easy',0.22,'Good'],[11,'Applying',24,75.0,'Easy',0.22,'Good'],[12,'Applying',26,81.3,'Easy',0.67,'Excellent'],
+    [13,'Applying',26,81.3,'Easy',0.56,'Excellent'],[14,'Understanding',28,87.5,'Easy',0.33,'Excellent'],[15,'Applying',29,90.6,'Too Easy',0.33,'Excellent'],
+    [16,'Understanding',31,96.9,'Too Easy',0.11,'Fair'],[17,'Understanding',29,90.6,'Too Easy',0.33,'Excellent'],[18,'Applying',13,40.6,'Moderate',-0.33,'Flawed'],
+    [19,'Applying',28,87.5,'Easy',0.33,'Excellent'],[20,'Analyzing',30,93.8,'Too Easy',0.22,'Good'],[21,'Remembering',23,71.9,'Easy',0.44,'Excellent'],
+    [22,'Remembering',24,75.0,'Easy',0.44,'Excellent'],[23,'Remembering',20,62.5,'Moderate',0.56,'Excellent'],[24,'Remembering',28,87.5,'Easy',0.33,'Excellent'],
+    [25,'Applying',0,0.0,'Too Difficult',0.00,'Poor'],[26,'Applying',26,81.3,'Easy',0.44,'Excellent'],[27,'Understanding',0,0.0,'Too Difficult',0.00,'Poor'],
+    [28,'Applying',1,3.1,'Too Difficult',0.00,'Poor'],[29,'Remembering',27,84.4,'Easy',0.56,'Excellent'],[30,'Applying',24,75.0,'Easy',0.33,'Excellent'],
+    [31,'Evaluating',22,68.8,'Moderate',0.67,'Excellent'],[32,'Analyzing',22,68.8,'Moderate',0.78,'Excellent'],[33,'Analyzing',20,62.5,'Moderate',0.67,'Excellent'],
+    [34,'Understanding',31,96.9,'Too Easy',0.11,'Fair'],[35,'Applying',26,81.3,'Easy',0.00,'Poor'],[36,'Applying',26,81.3,'Easy',0.67,'Excellent'],
+    [37,'Applying',27,84.4,'Easy',0.56,'Excellent'],[38,'Applying',27,84.4,'Easy',0.44,'Excellent'],[39,'Applying',29,90.6,'Too Easy',0.33,'Excellent'],
+    [40,'Applying',28,87.5,'Easy',0.22,'Good'],[41,'Understanding',27,84.4,'Easy',0.56,'Excellent'],[42,'Applying',27,84.4,'Easy',0.44,'Excellent'],
+    [43,'Applying',1,3.1,'Too Difficult',-0.11,'Flawed'],[44,'Applying',28,87.5,'Easy',0.44,'Excellent'],[45,'Applying',24,75.0,'Easy',0.56,'Excellent'],
+    [46,'Applying',0,0.0,'Too Difficult',0.00,'Poor'],[47,'Remembering',28,87.5,'Easy',0.44,'Excellent'],[48,'Remembering',31,96.9,'Too Easy',0.11,'Fair'],
+    [49,'Remembering',29,90.6,'Too Easy',0.33,'Excellent'],[50,'Remembering',0,0.0,'Too Difficult',0.00,'Poor'],[51,'Applying',28,87.5,'Easy',0.44,'Excellent'],
+    [52,'Applying',0,0.0,'Too Difficult',0.00,'Poor'],[53,'Understanding',26,81.3,'Easy',0.11,'Fair'],[54,'Remembering',26,81.3,'Easy',0.33,'Excellent'],
+    [55,'Remembering',28,87.5,'Easy',0.33,'Excellent'],[56,'Analyzing',30,93.8,'Too Easy',0.22,'Good'],[57,'Applying',29,90.6,'Too Easy',0.33,'Excellent'],
+    [58,'Applying',22,68.8,'Moderate',0.67,'Excellent'],[59,'Evaluating',25,78.1,'Easy',0.33,'Excellent'],[60,'Applying',2,6.3,'Too Difficult',0.11,'Fair']
+  ]
+};
+
+/* =========================================================================
+   4. HASH-GATED STUDENT VAULT (A***4, 31 active students)
+   ========================================================================= */
+function unmaskCode(masked) {
+  let out = '';
+  for (let i = 0; i < masked.length; i++) {
+    const c = masked.charCodeAt(i);
+    if (c >= 65 && c <= 90) out += String.fromCharCode(((c - 65 + 13) % 26) + 65);
+    else if (c >= 48 && c <= 57) out += String.fromCharCode(((c - 48 + 5) % 10) + 48);
+    else out += masked[i];
+  }
+  return out;
+}
+
+function normalizeAccessInput(raw) {
+  return String(raw || '')
+    .toUpperCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^A-Z0-9]/g, '');
+}
+
+const RAW_VAULT = [
+  { k:'NQYNBA52587565', n:'ADLAON, VINCE KENNETH QUIDLAT', bd:'07/03/2010', t1:31, t2:48, g:{ecmk:[87,83],ec:[88,90],mk:[86,76],gm:[85,90],gs:[89,90],lcs:[90,94],pk:89,phi:88,ppg:91} },
+  { k:'OREZRWB56627554', n:'BERMEJO, JAN KARL', bd:'01/17/2009', t1:20, t2:43, g:{ecmk:[86,82],ec:[86,87],mk:[86,76],gm:[84,91],gs:[85,89],lcs:[90,94],pk:90,phi:87,ppg:89} },
+  { k:'YYBCRM54777554', n:'LLOPEZ, DAVID GABRIEL ESTILLORE', bd:'09/22/2009', t1:20, t2:44, g:{ecmk:[87,81],ec:[88,86],mk:[86,76],gm:[88,89],gs:[95,94],lcs:[89,92],pk:90,phi:91,ppg:91} },
+  { k:'ZNPZBQ58717565', n:'MACMOD, AHSAN ADAP', bd:'03/26/2010', t1:29, t2:46, g:{ecmk:[87,82],ec:[87,88],mk:[86,75],gm:[86,88],gs:[90,91],lcs:[90,93],pk:87,phi:87,ppg:88} },
+  { k:'ZNTONAHN56637565', n:'MAGBANUA, JOHN VERGEL LABAJO', bd:'01/18/2010', t1:31, t2:51, g:{ecmk:[91,88],ec:[92,93],mk:[90,82],gm:[86,93],gs:[95,93],lcs:[91,94],pk:97,phi:90,ppg:92} },
+  { k:'BEGR51747565', n:'ORTE, SAMUEL III REMEDIOS', bd:'06/29/2010', t1:22, t2:40, g:{ecmk:[87,84],ec:[87,89],mk:[87,78],gm:[85,93],gs:[90,91],lcs:[90,93],pk:92,phi:87,ppg:86} },
+  { k:'FRIVYYR66567565', n:'SEVILLE, JAZEN DOROMAL', bd:'11/01/2010', t1:36, t2:46, g:{ecmk:[88,82],ec:[88,86],mk:[87,77],gm:[85,90],gs:[90,92],lcs:[91,94],pk:88,phi:85,ppg:87} },
+  { k:'LNOB65777565', n:'YABO, VINCENT KYLE LUNA', bd:'10/22/2010', t1:34, t2:47, g:{ecmk:[91,89],ec:[91,93],mk:[90,85],gm:[87,92],gs:[90,92],lcs:[91,91],pk:91,phi:92,ppg:92} },
+  { k:'NPBFGN67867554', n:'ACOSTA, AMBER TEFFAMAE ORTEZ', bd:'12/31/2009', t1:32, t2:50, g:{ecmk:[88,83],ec:[88,88],mk:[88,77],gm:[89,93],gs:[88,92],lcs:[92,90],pk:89,phi:87,ppg:88} },
+  { k:'NYVFRE53767565', n:'ALISER, STACY MARIAE PANCHO', bd:'08/21/2010', t1:32, t2:39, g:{ecmk:[91,88],ec:[91,94],mk:[90,81],gm:[87,90],gs:[93,95],lcs:[92,93],pk:94,phi:92,ppg:94} },
+  { k:'ONPNPNB53667565', n:'BACACAO, ALEIA ETOG', bd:'08/11/2010', t1:40, t2:50, g:{ecmk:[88,81],ec:[89,87],mk:[87,75],gm:[90,93],gs:[90,92],lcs:[89,91],pk:90,phi:87,ppg:88} },
+  { k:'ONYHPBF59657565', n:'BALUCOS, AVRIEL ROSE NACALABAN', bd:'04/10/2010', t1:27, t2:33, g:{ecmk:[87,84],ec:[86,87],mk:[88,80],gm:[84,89],gs:[78,82],lcs:[90,93],pk:89,phi:87,ppg:87} },
+  { k:'ONANF65727565', n:'BAÑAS, RHEA LOURINE MAGHANOY', bd:'10/27/2010', t1:32, t2:45, g:{ecmk:[90,87],ec:[90,93],mk:[89,80],gm:[84,92],gs:[91,92],lcs:[90,94],pk:92,phi:88,ppg:92} },
+  { k:'PNYVNB67677554', n:'CALIAO, KRISTY LEE COMALING', bd:'12/12/2009', t1:33, t2:50, g:{ecmk:[89,85],ec:[89,88],mk:[88,81],gm:[84,92],gs:[93,91],lcs:[90,93],pk:91,phi:89,ppg:92} },
+  { k:'PNZVTHVAT65617565', n:'CAMIGUING, ALTHEA KITH MALUGAO', bd:'10/16/2010', t1:28, t2:49, g:{ecmk:[88,81],ec:[88,86],mk:[87,76],gm:[85,91],gs:[91,90],lcs:[93,94],pk:89,phi:88,ppg:89} },
+  { k:'PNFNF58857565', n:'CASAS, PRECIOUS LARA BOLOTAOLO', bd:'03/30/2010', t1:37, t2:44, g:{ecmk:[87,85],ec:[87,90],mk:[87,80],gm:[89,90],gs:[90,92],lcs:[91,93],pk:92,phi:91,ppg:92} },
+  { k:'QRYNPREAN54797565', n:'DELA CERNA, ARVENA MARIE', bd:'09/24/2010', t1:38, t2:46, g:{ecmk:[88,88],ec:[89,90],mk:[87,86],gm:[88,93],gs:[94,95],lcs:[91,91],pk:91,phi:89,ppg:90} },
+  { k:'QVNA58857565', n:'DIAN, SHAIRA JORGE', bd:'03/30/2010', t1:32, t2:44, g:{ecmk:[92,91],ec:[92,94],mk:[91,88],gm:[89,91],gs:[96,96],lcs:[92,94],pk:93,phi:91,ppg:92} },
+  { k:'QVMBA54537565', n:'DIZON, ATHENA MARIE CARBAJOSA', bd:'09/08/2010', t1:16, t2:20, g:{ecmk:[87,80],ec:[86,84],mk:[87,75],gm:[81,83],gs:[78,82],lcs:[87,90],pk:80,phi:86,ppg:87} },
+  { k:'RZOHFPNQB66577554', n:'EMBUSCADO, AUDREY NICOLE VARGAS', bd:'11/02/2009', t1:31, t2:45, g:{ecmk:[91,86],ec:[90,91],mk:[91,80],gm:[84,93],gs:[90,91],lcs:[93,94],pk:92,phi:90,ppg:93} },
+  { k:'WBEBYNA58777565', n:'JOROLAN, ZYRIELANNE NOYNAY', bd:'03/22/2010', t1:34, t2:44, g:{ecmk:[89,86],ec:[89,90],mk:[89,81],gm:[87,91],gs:[91,91],lcs:[89,92],pk:92,phi:92,ppg:92} },
+  { k:'ZNTUNABL56637565', n:'MAGHANOY, LAIKA MONTEFALCON', bd:'01/18/2010', t1:34, t2:49, g:{ecmk:[90,87],ec:[89,90],mk:[90,83],gm:[88,94],gs:[95,93],lcs:[92,93],pk:92,phi:89,ppg:93} },
+  { k:'ZNANLNA54667565', n:'MANAYAN, GREMAILA SUPERABLE', bd:'09/11/2010', t1:31, t2:49, g:{ecmk:[88,85],ec:[88,89],mk:[88,80],gm:[85,92],gs:[87,88],lcs:[89,94],pk:88,phi:87,ppg:90} },
+  { k:'ZBYRWBA50627565', n:'MOLEJON, ELLEN MAE ALAGENIO', bd:'05/17/2010', t1:40, t2:47, g:{ecmk:[87,82],ec:[87,86],mk:[87,77],gm:[89,91],gs:[91,92],lcs:[87,90],pk:88,phi:87,ppg:91} },
+  { k:'CNPHYON67747554', n:'PACULBA, JHONAH JANE BESANDRE', bd:'12/29/2009', t1:38, t2:23, g:{ecmk:[91,89],ec:[91,94],mk:[90,84],gm:[89,87],gs:[92,92],lcs:[94,93],pk:93,phi:94,ppg:94} },
+  { k:'CEVRGB54727565', n:'PRIETO, ALLYSSA JESHELLE DEL SOCCORO', bd:'09/27/2010', t1:31, t2:45, g:{ecmk:[92,91],ec:[92,93],mk:[91,88],gm:[88,92],gs:[94,94],lcs:[90,94],pk:93,phi:89,ppg:92} },
+  { k:'DHRMBA53527565', n:'QUEZON, RHEA MAE NENEIL', bd:'08/07/2010', t1:39, t2:49, g:{ecmk:[89,84],ec:[88,88],mk:[89,80],gm:[89,93],gs:[90,93],lcs:[92,93],pk:89,phi:88,ppg:90} },
+  { k:'EBOYR53797565', n:'ROBLE, JHAMAIKAH ZNEIL TAPINIT', bd:'08/24/2010', t1:45, t2:44, g:{ecmk:[92,92],ec:[92,94],mk:[91,90],gm:[90,91],gs:[95,96],lcs:[93,94],pk:97,phi:92,ppg:93} },
+  { k:'HEFNOVN65697565', n:'URSABIA, ANGEL FAITH UNTAG', bd:'10/14/2010', t1:34, t2:50, g:{ecmk:[89,83],ec:[89,88],mk:[89,78],gm:[86,91],gs:[89,91],lcs:[93,93],pk:90,phi:90,ppg:90} },
+  { k:'INETNF66617554', n:'VARGAS, ELLYSA MAE BASIT', bd:'11/16/2009', t1:34, t2:23, g:{ecmk:[89,84],ec:[88,87],mk:[89,80],gm:[87,88],gs:[84,86],lcs:[91,93],pk:90,phi:91,ppg:91} },
+  { k:'JNZVANY59727554', n:'WAMINAL, DAPHNIE SOPHIA MAEVE', bd:'04/27/2009', t1:36, t2:44, g:{ecmk:[91,85],ec:[90,89],mk:[91,81],gm:[85,90],gs:[89,90],lcs:[91,93],pk:90,phi:89,ppg:92} }
+];
+
+const VAULT_MAP = new Map();
+(function buildVault() {
+  for (let i = 0; i < RAW_VAULT.length; i++) {
+    const item = RAW_VAULT[i];
+    const plainKey = unmaskCode(item.k);
+    const digest = sha256(plainKey + '|A***4-SY2627');
+    VAULT_MAP.set(digest, {
+      digestPrefix: digest.slice(0, 12),
+      n: item.n, bd: item.bd, t1: item.t1, t2: item.t2, g: item.g
     });
-    const panel = document.getElementById('spec-panel');
-    if (panel) {
-      panel.innerHTML = SPEC_CONTENT[key];
-      if (typeof lucide !== 'undefined') lucide.createIcons();
-    }
   }
+  RAW_VAULT.length = 0;
+})();
 
-  /* =========================================================================
-     Sign-up form (front-end only — no backend wired)
-     ========================================================================= */
-  function handleSignup(event) {
-    event.preventDefault();
+/* =========================================================================
+   5. CHARTS
+   ========================================================================= */
+let ash4SubjectChart = null;
+let ash4ProficiencyChart = null;
+let ash4BloomChart = null;
 
-    const nameEl = document.getElementById('signup-name');
-    const emailEl = document.getElementById('signup-email');
-    const status = document.getElementById('signup-status');
-    const statusText = document.getElementById('signup-status-text');
+function getToken(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
 
-    const name = nameEl ? nameEl.value.trim() : '';
-    const email = emailEl ? emailEl.value.trim() : '';
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+function getDescriptor(pct) {
+  if (pct >= 90) return 'Advancing (Nangunguna)';
+  if (pct >= 80) return 'Benchmarking (Napamamalas)';
+  if (pct >= 75) return 'Connecting (Natutungo)';
+  if (pct >= 65) return 'Developing (Napaunlad)';
+  return 'Emerging (Nagsisimula)';
+}
 
-    if (!status || !statusText) return;
+function renderAsh4SubjectChart() {
+  const canvas = document.getElementById('ash4-subject-chart');
+  if (!canvas || typeof Chart === 'undefined') return;
+  const core = CLASS_SUMMARY.subjects;
+  const labels = core.map(function(s) { return s.name.replace(/&amp;/g, '&'); });
+  const t1Data = core.map(function(s) { return s.t1; });
+  const t2Data = core.map(function(s) { return s.t2; });
+  const textColor = getToken('--on-surface-variant');
+  const gridColor = getToken('--outline-variant');
+  const ctxColor = getToken('--data-context');
+  const blue = getToken('--data-1');
 
-    if (!name || !emailOk) {
-      status.className = 'notice error';
-      status.style.display = 'flex';
-      statusText.textContent = 'Please enter your full name and a valid email address so we can send your credentials.';
-      if (!name && nameEl) nameEl.focus();
-      else if (!emailOk && emailEl) emailEl.focus();
-      return;
-    }
-
-    const apps = Array.from(document.querySelectorAll('input[name="apps"]:checked'))
-      .map(function (el) { return el.value; });
-
-    if (apps.length === 0) {
-      status.className = 'notice error';
-      status.style.display = 'flex';
-      statusText.textContent = 'Select at least one app to request access to.';
-      return;
-    }
-
-    status.className = 'notice positive';
-    status.style.display = 'flex';
-    statusText.textContent =
-      'Thanks, ' + name.split(' ')[0] + '! Your request for ' + apps.join(', ') +
-      ' is queued. Check ' + email + ' within 48 hours for your activation link.';
-
-    if (typeof lucide !== 'undefined') lucide.createIcons();
-  }
-
-  /* =========================================================================
-     Init
-     ========================================================================= */
-  document.addEventListener('DOMContentLoaded', function () {
-    if (typeof lucide !== 'undefined') lucide.createIcons();
-
-    selectSpecTab('windows');
-
-    const year = document.getElementById('year');
-    if (year) year.textContent = new Date().getFullYear();
-
-    const reveals = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(function (entries, obs) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08 });
-      reveals.forEach(function (el) { observer.observe(el); });
-    } else {
-      reveals.forEach(function (el) { el.classList.add('is-visible'); });
+  if (ash4SubjectChart) ash4SubjectChart.destroy();
+  ash4SubjectChart = new Chart(canvas, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [
+        { label: 'Term 1', data: t1Data, backgroundColor: ctxColor, borderRadius: 4, borderSkipped: false, barPercentage: 0.7 },
+        { label: 'Term 2', data: t2Data, backgroundColor: blue, borderRadius: 4, borderSkipped: false, barPercentage: 0.7 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top', align: 'start', labels: { boxWidth: 12, color: textColor, font: { family: 'Inter', size: 11 } } },
+        tooltip: { callbacks: { label: function(ctx) { return ' ' + ctx.dataset.label + ': ' + (ctx.parsed.y !== null ? ctx.parsed.y : '—'); } } }
+      },
+      scales: {
+        y: { min: 70, max: 100, grid: { color: gridColor }, ticks: { color: textColor, font: { family: 'Inter', size: 11 } }, border: { display: false } },
+        x: { grid: { display: false }, ticks: { color: textColor, font: { family: 'Inter', size: 10 }, maxRotation: 40 }, border: { display: false } }
+      }
     }
   });
+}
+
+function renderAsh4ProficiencyChart() {
+  const canvas = document.getElementById('ash4-proficiency-chart');
+  if (!canvas || typeof Chart === 'undefined') return;
+  const bands = ['Advancing\n(90–100%)', 'Benchmarking\n(80–89%)', 'Connecting\n(75–79%)', 'Developing\n(65–74%)', 'Emerging\n(0–64%)'];
+  const textColor = getToken('--on-surface-variant');
+  const gridColor = getToken('--outline-variant');
+  const ctxColor = getToken('--data-context');
+  const blue = getToken('--data-1');
+
+  if (ash4ProficiencyChart) ash4ProficiencyChart.destroy();
+  ash4ProficiencyChart = new Chart(canvas, {
+    type: 'bar',
+    data: {
+      labels: bands,
+      datasets: [
+        { label: 'Term 1', data: CLASS_SUMMARY.t1.proficiency, backgroundColor: ctxColor, borderRadius: 4, borderSkipped: false, barPercentage: 0.7 },
+        { label: 'Term 2', data: CLASS_SUMMARY.t2.proficiency, backgroundColor: blue, borderRadius: 4, borderSkipped: false, barPercentage: 0.7 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'top', align: 'start', labels: { boxWidth: 12, color: textColor, font: { family: 'Inter', size: 11 } } } },
+      scales: {
+        y: { beginAtZero: true, suggestedMax: 30, grid: { color: gridColor }, ticks: { stepSize: 5, color: textColor, font: { family: 'Inter', size: 11 } }, border: { display: false } },
+        x: { grid: { display: false }, ticks: { color: textColor, font: { family: 'Inter', size: 10 } }, border: { display: false } }
+      }
+    }
+  });
+}
+
+function renderAsh4BloomChart() {
+  const canvas = document.getElementById('ash4-bloom-chart');
+  if (!canvas || typeof Chart === 'undefined') return;
+  const textColor = getToken('--on-surface-variant');
+  const gridColor = getToken('--outline-variant');
+  const ctxColor = getToken('--data-context');
+  const blue = getToken('--data-1');
+
+  if (ash4BloomChart) ash4BloomChart.destroy();
+  ash4BloomChart = new Chart(canvas, {
+    type: 'bar',
+    data: {
+      labels: CLASS_SUMMARY.blooms.labels,
+      datasets: [
+        { label: 'Term 1 (% correct)', data: CLASS_SUMMARY.blooms.t1Pct, backgroundColor: ctxColor, borderRadius: 4, borderSkipped: false, barPercentage: 0.7 },
+        { label: 'Term 2 (% correct)', data: CLASS_SUMMARY.blooms.t2Pct, backgroundColor: blue, borderRadius: 4, borderSkipped: false, barPercentage: 0.7 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'top', align: 'start', labels: { boxWidth: 12, color: textColor, font: { family: 'Inter', size: 11 } } } },
+      scales: {
+        y: { min: 0, max: 100, grid: { color: gridColor }, ticks: { callback: function(v) { return v + '%'; }, color: textColor, font: { family: 'Inter', size: 11 } }, border: { display: false } },
+        x: { grid: { display: false }, ticks: { color: textColor, font: { family: 'Inter', size: 11 } }, border: { display: false } }
+      }
+    }
+  });
+}
+
+/* =========================================================================
+   6. ITEM ANALYSIS
+   ========================================================================= */
+function renderAsh4Items() {
+  const termSel = document.getElementById('ash4-item-term');
+  const filterSel = document.getElementById('ash4-item-filter');
+  const tbody = document.getElementById('ash4-item-tbody');
+  if (!termSel || !filterSel || !tbody) return;
+
+  const rows = ITEM_DATA[termSel.value] || [];
+  const filter = filterSel.value;
+  const filtered = rows.filter(function(r) {
+    if (filter === 'all') return true;
+    if (filter === 'difficult') return r[4] === 'Too Difficult' || r[4] === 'Difficult';
+    if (filter === 'flawed') return r[5] <= 0;
+    return r[4] === 'Too Difficult' || r[4] === 'Too Easy' || r[4] === 'Difficult' || r[6] === 'Flawed' || r[6] === 'Poor';
+  });
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color: var(--on-surface-variant);">No items match this filter in the selected term.</td></tr>';
+    return;
+  }
+
+  let html = '';
+  for (let i = 0; i < filtered.length; i++) {
+    const r = filtered[i];
+    const diffCls = (r[4] === 'Too Difficult' || r[4] === 'Too Easy') ? 'error' : (r[4] === 'Easy' ? 'positive' : '');
+    const qualCls = (r[6] === 'Flawed' || r[6] === 'Poor') ? 'error' : (r[6] === 'Excellent' ? 'positive' : '');
+    html += '<tr>' +
+      '<td><strong>#' + r[0] + '</strong></td>' +
+      '<td>' + r[1] + '</td>' +
+      '<td class="num">' + r[2] + ' / 32</td>' +
+      '<td class="num">' + r[3].toFixed(1) + '%</td>' +
+      '<td><span class="tag ' + diffCls + '">' + r[4] + '</span></td>' +
+      '<td class="num">' + r[5].toFixed(2) + '</td>' +
+      '<td><span class="tag ' + qualCls + '">' + r[6] + '</span></td>' +
+      '</tr>';
+  }
+  tbody.innerHTML = html;
+}
+
+/* =========================================================================
+   7. PARENT INQUIRY
+   ========================================================================= */
+function handleAsh4Inquiry(evt) {
+  if (evt) evt.preventDefault();
+  const inputEl = document.getElementById('ash4-access-code');
+  const statusEl = document.getElementById('ash4-inquiry-status');
+  if (!inputEl || !statusEl) return;
+
+  const normalized = normalizeAccessInput(inputEl.value);
+  if (normalized.length < 10) {
+    statusEl.className = 'inquiry-status error visible';
+    statusEl.textContent = 'Incomplete access code. Enter the student\'s last name followed by the 8-digit in MMDDYYYY format (e.g., LASTNAME11302010).';
+    return;
+  }
+
+  const lookupHash = sha256(normalized + '|A***4-SY2627');
+  const record = VAULT_MAP.get(lookupHash);
+
+  if (!record) {
+    statusEl.className = 'inquiry-status error visible';
+    statusEl.textContent = 'No active Grade 11 – A***4 record matched that access code. Check last-name spelling and MMDDYYYY order (note: Student #28 is excluded from active records).';
+    return;
+  }
+
+  statusEl.className = 'inquiry-status success visible';
+  statusEl.textContent = 'Access verified. Error might occur, it's better to get your credential from the teacher. Displaying confidential trimester report for ' + record.n + '.';
+  renderAsh4Student(record);
+}
+
+function lockAsh4Student() {
+  const locked = document.getElementById('ash4-locked-state');
+  const unlocked = document.getElementById('ash4-unlocked-state');
+  const inputEl = document.getElementById('ash4-access-code');
+  const statusEl = document.getElementById('ash4-inquiry-status');
+  if (locked) locked.classList.remove('hidden');
+  if (unlocked) unlocked.classList.add('hidden');
+  if (inputEl) { inputEl.value = ''; inputEl.focus(); }
+  if (statusEl) { statusEl.className = 'inquiry-status'; statusEl.textContent = ''; }
+}
+
+function renderAsh4Student(st) {
+  const locked = document.getElementById('ash4-locked-state');
+  const unlocked = document.getElementById('ash4-unlocked-state');
+  if (locked) locked.classList.add('hidden');
+  if (unlocked) unlocked.classList.remove('hidden');
+
+  const t1Pct = (st.t1 / 60) * 100;
+  const t2Pct = (st.t2 / 60) * 100;
+  const teDiff = st.t2 - st.t1;
+  const t1CoreAvg = (st.g.ecmk[0] + st.g.gm[0] + st.g.gs[0] + st.g.lcs[0] + st.g.pk) / 5;
+  const t2CoreAvg = (st.g.ecmk[1] + st.g.gm[1] + st.g.gs[1] + st.g.lcs[1]) / 4;
+
+  function setText(id, val, cls) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = val;
+    if (cls !== undefined) el.className = cls;
+  }
+
+  setText('ash4-st-name', st.n);
+  setText('ash4-st-meta', 'Birthdate: ' + st.bd + ' · Record token: ' + st.digestPrefix + '…');
+  setText('ash4-st-t1', st.t1 + '/60 (' + t1Pct.toFixed(1) + '%)');
+  setText('ash4-st-t1-desc', getDescriptor(t1Pct), 'd');
+  setText('ash4-st-t2', st.t2 + '/60 (' + t2Pct.toFixed(1) + '%)');
+  const sign = teDiff > 0 ? '+' : '';
+  setText('ash4-st-t2-desc', getDescriptor(t2Pct) + ' (' + sign + teDiff + ' pts vs T1)', 'd ' + (teDiff >= 0 ? 'positive' : 'negative'));
+  setText('ash4-st-core', t2CoreAvg.toFixed(2));
+  setText('ash4-st-core-desc', 'GenMath SF9: ' + st.g.gm[1] + ' (class mean 90.84)', 'd ' + (st.g.gm[1] >= 90 ? 'positive' : ''));
+
+  const b1 = document.getElementById('ash4-bar-t1');
+  const b2 = document.getElementById('ash4-bar-t2');
+  if (b1) b1.style.width = Math.min(100, t1Pct).toFixed(1) + '%';
+  if (b2) b2.style.width = Math.min(100, t2Pct).toFixed(1) + '%';
+  setText('ash4-bar-t1-val', t1Pct.toFixed(1) + '%');
+  setText('ash4-bar-t2-val', t2Pct.toFixed(1) + '%');
+
+  const tbody = document.getElementById('ash4-st-grades');
+  if (tbody) {
+    const coreList = [
+      { name: 'EC/MK Composite', t1: st.g.ecmk[0], t2: st.g.ecmk[1] },
+      { name: 'Effective Communication', t1: st.g.ec[0], t2: st.g.ec[1] },
+      { name: 'Mabisang Komunikasyon', t1: st.g.mk[0], t2: st.g.mk[1] },
+      { name: 'General Mathematics', t1: st.g.gm[0], t2: st.g.gm[1] },
+      { name: 'General Science', t1: st.g.gs[0], t2: st.g.gs[1] },
+      { name: 'Life and Career Skills', t1: st.g.lcs[0], t2: st.g.lcs[1] },
+      { name: 'Pag-aaral ng Kasaysayan', t1: st.g.pk, t2: null }
+    ];
+    let rowsHtml = '<tr class="group-band"><td colspan="5">Core Subjects</td></tr>';
+    for (let i = 0; i < coreList.length; i++) {
+      const c = coreList[i];
+      const t2Val = c.t2 !== null ? c.t2 : 'Pending';
+      let dHtml = '<span class="delta-pill flat">—</span>';
+      if (c.t2 !== null) {
+        const d = c.t2 - c.t1;
+        const cls = d > 0 ? 'up' : d < 0 ? 'down' : 'flat';
+        dHtml = '<span class="delta-pill ' + cls + '">' + (d > 0 ? '+' : '') + d + '</span>';
+      }
+      rowsHtml += '<tr><td><strong>' + c.name + '</strong></td><td>Core</td><td class="num">' + c.t1 + '</td><td class="num">' + t2Val + '</td><td class="num">' + dHtml + '</td></tr>';
+    }
+    rowsHtml += '<tr class="group-band"><td colspan="5">Single-Term Electives</td></tr>';
+    rowsHtml += '<tr><td><strong>Introduction to Philosophy</strong></td><td>Term 1 Elective</td><td class="num">' + st.g.phi + '</td><td class="num">—</td><td class="num"><span class="delta-pill flat">Completed T1</span></td></tr>';
+    rowsHtml += '<tr><td><strong>Philippine Politics &amp; Governance</strong></td><td>Term 2 Elective</td><td class="num">—</td><td class="num">' + st.g.ppg + '</td><td class="num"><span class="delta-pill flat">Completed T2</span></td></tr>';
+    rowsHtml += '<tr><td><strong>Creative Composition 1</strong></td><td>Term 3 Elective</td><td class="num">—</td><td class="num">—</td><td class="num"><span class="delta-pill flat">Upcoming T3</span></td></tr>';
+    tbody.innerHTML = rowsHtml;
+  }
+
+  renderAsh4Advice(st, t1Pct, t2Pct, teDiff);
+}
+
+function renderAsh4Advice(st, t1Pct, t2Pct, teDiff) {
+  const titleEl = document.getElementById('ash4-advice-title');
+  const summaryEl = document.getElementById('ash4-advice-summary');
+  const bulletsEl = document.getElementById('ash4-advice-bullets');
+  if (!titleEl || !summaryEl || !bulletsEl) return;
+
+  titleEl.textContent = 'Term 3 Academic Advice — ' + st.n.split(',')[0];
+  const bullets = [];
+
+  if (teDiff >= 15) {
+    summaryEl.textContent = 'Outstanding Term 2 momentum: ' + st.n + ' gained +' + teDiff + ' points on the General Mathematics Term Exam (' + t1Pct.toFixed(1) + '% → ' + t2Pct.toFixed(1) + '%) while earning ' + st.g.gm[1] + ' in SF9 General Mathematics.';
+    bullets.push('General Mathematics Mastery: Maintain the study habits that powered this +' + teDiff + '-point gain, and dedicate Term 3 review to multi-step Applying problems (where class accuracy averaged 63.5%).');
+  } else if (teDiff < 0 && t2Pct < 60) {
+    summaryEl.textContent = 'Priority Exam Alert: While SF9 coursework remained passing (' + st.g.gm[1] + ' in General Mathematics), the Term 2 Term Exam score dropped from ' + st.t1 + '/60 (' + t1Pct.toFixed(1) + '%) to ' + st.t2 + '/60 (' + t2Pct.toFixed(1) + '%).';
+    bullets.push('Immediate General Mathematics Remediation: Schedule guided practice on Term 2 Applying competencies and timed 60-item mock drills before Term 3 assessments to close the gap between classwork (' + st.g.gm[1] + ') and summative exam recall (' + t2Pct.toFixed(1) + '%).');
+  } else if (t2Pct >= 75) {
+    summaryEl.textContent = 'Strong Term 2 Standing: ' + st.n + ' met the 75% General Mathematics Term Exam benchmark at ' + st.t2 + '/60 (' + t2Pct.toFixed(1) + '%) alongside an SF9 General Mathematics grade of ' + st.g.gm[1] + '.';
+    bullets.push('Advance Toward 90%+ in Term 3: Consolidate core problem-solving fluency and tackle higher-order Evaluating and Analyzing exercises to move from ' + getDescriptor(t2Pct) + ' into Advancing.');
+  } else {
+    summaryEl.textContent = 'Steady Progress with Exam Target Ahead: ' + st.n + ' earned ' + st.g.gm[1] + ' in SF9 General Mathematics and scored ' + st.t2 + '/60 (' + t2Pct.toFixed(1) + '%) on the Term 2 Term Exam (' + (teDiff >= 0 ? '+' + teDiff : teDiff) + ' pts from Term 1).';
+    bullets.push('Bridge to 75% Passing Exam Standard: Only ' + Math.max(1, 45 - st.t2) + ' additional correct items are needed to reach the 45/60 (75%) benchmark — focus weekly practice on Applying word problems and formula selection.');
+  }
+
+  const mkT2 = st.g.mk[1];
+  const mkDiff = mkT2 - st.g.mk[0];
+  if (mkT2 < 80) {
+    bullets.push('Mabisang Komunikasyon Priority Watch: Term 2 dipped to ' + mkT2 + ' (' + mkDiff + ' pts vs Term 1\'s ' + st.g.mk[0] + '), reflecting the section-wide drop. Strengthen Filipino academic writing, comprehension tasks, and timely performance outputs early in Term 3.');
+  } else if (mkDiff <= -5) {
+    bullets.push('Mabisang Komunikasyon Recovery: Term 2 eased from ' + st.g.mk[0] + ' to ' + mkT2 + ' (' + mkDiff + ' pts). Rebuilding consistency in Filipino analytical essays and oral tasks will lift the composite EC/MK grade (' + st.g.ecmk[1] + ') back toward 90+.');
+  } else {
+    bullets.push('Language Resilience: Maintained ' + mkT2 + ' in Mabisang Komunikasyon alongside ' + st.g.ec[1] + ' in Effective Communication — a solid foundation entering Term 3.');
+  }
+
+  const bestCore = [
+    { label: 'General Mathematics', val: st.g.gm[1] },
+    { label: 'General Science', val: st.g.gs[1] },
+    { label: 'Life and Career Skills', val: st.g.lcs[1] },
+    { label: 'Effective Communication', val: st.g.ec[1] }
+  ].sort(function(a, b) { return b.val - a.val; })[0];
+
+  bullets.push('Strengths & Term 3 Elective (Creative Composition 1): Leverage top Term 2 performance in ' + bestCore.label + ' (' + bestCore.val + ') and Effective Communication (' + st.g.ec[1] + ') as you transition from Philippine Politics & Governance (' + st.g.ppg + ') into Term 3\'s Creative Composition 1.');
+
+  bulletsEl.innerHTML = bullets.map(function(b) { return '<li>' + b + '</li>'; }).join('');
+}
+
+/* =========================================================================
+   8. SIGNUP
+   ========================================================================= */
+function handleSignup(event) {
+  event.preventDefault();
+  const nameEl = document.getElementById('signup-name');
+  const emailEl = document.getElementById('signup-email');
+  const status = document.getElementById('signup-status');
+  const statusText = document.getElementById('signup-status-text');
+  const name = nameEl ? nameEl.value.trim() : '';
+  const email = emailEl ? emailEl.value.trim() : '';
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if (!status || !statusText) return;
+
+  if (!name || !emailOk) {
+    status.className = 'notice error';
+    status.style.display = 'flex';
+    statusText.textContent = 'Please enter your full name and a valid email address so we can send your credentials.';
+    if (!name && nameEl) nameEl.focus();
+    else if (!emailOk && emailEl) emailEl.focus();
+    return;
+  }
+
+  const apps = Array.from(document.querySelectorAll('input[name="apps"]:checked')).map(function(el) { return el.value; });
+  if (apps.length === 0) {
+    status.className = 'notice error';
+    status.style.display = 'flex';
+    statusText.textContent = 'Select at least one app to request access to.';
+    return;
+  }
+
+  status.className = 'notice positive';
+  status.style.display = 'flex';
+  statusText.textContent = 'Thanks, ' + name.split(' ')[0] + '! Your request for ' + apps.join(', ') + ' is queued. Check ' + email + ' within 48 hours for your activation link.';
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+/* =========================================================================
+   9. INIT
+   ========================================================================= */
+document.addEventListener('DOMContentLoaded', function () {
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+  selectSpecTab('windows');
+
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+
+  renderAsh4SubjectChart();
+  renderAsh4ProficiencyChart();
+  renderAsh4BloomChart();
+  renderAsh4Items();
+
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(function (el) { observer.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+});
 </script>
 </body>
 </html>
