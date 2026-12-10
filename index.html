@@ -1160,7 +1160,7 @@
               <span class="chip">Parent Grade Inquiry Portal · DO 015, s. 2026</span>
               <h3 class="tile-title" style="margin-top: var(--space-xs);">Look Up Individual Learner Report</h3>
               <p class="tile-subtitle">
-                Enter the learner's access code using the format <strong>LASTNAMEbirthdatemmddyyyy</strong> (for example, <strong>ADLAON07032010</strong>). Core Subjects (including EC/MK), Single-Term Electives, General Mathematics exam progress, and Term 3 advice cards will unlock below.
+                Enter the learner's access code using the format <strong>LASTNAMEbirthdatemmddyyyy</strong> (for example, <strong>CRUZ03242010</strong>). Core Subjects (including EC/MK), Single-Term Electives, General Mathematics exam progress, and Term 3 advice cards will unlock below.
               </p>
             </div>
           </div>
@@ -1173,7 +1173,7 @@
                 id="access-code-input"
                 class="input"
                 autocomplete="off"
-                placeholder="e.g., ADLAON07032010"
+                placeholder="e.g., CRUZ03242010"
               >
             </div>
             <button type="submit" class="btn-primary">
@@ -1185,11 +1185,11 @@
 
           <div style="display:flex; align-items:center; gap:var(--space-sm); flex-wrap:wrap; margin-top:var(--space-md);">
             <span class="muted" style="font-size:0.8125rem;">Quick demo codes:</span>
-            <button type="button" class="chip-btn" onclick="tryCode('ADLAON07032010')">ADLAON07032010</button>
-            <button type="button" class="chip-btn" onclick="tryCode('ROBLE08242010')">ROBLE08242010</button>
-            <button type="button" class="chip-btn" onclick="tryCode('DIAN03302010')">DIAN03302010</button>
-            <button type="button" class="chip-btn" onclick="tryCode('DIZON09082010')">DIZON09082010</button>
-            <button type="button" class="chip-btn" onclick="tryCode('BAÑAS10272010')">BAÑAS10272010</button>
+            <button type="button" class="chip-btn" onclick="tryCode('YU07032010')">YUN07032010</button>
+            <button type="button" class="chip-btn" onclick="tryCode('ROB09242010')">ROB09242010</button>
+            <button type="button" class="chip-btn" onclick="tryCode('DI04302010')">DIN04302010</button>
+            <button type="button" class="chip-btn" onclick="tryCode('ZON09082010')">ZON09082010</button>
+            <button type="button" class="chip-btn" onclick="tryCode('BAS10172010')">BAS10172010</button>
           </div>
 
           <div id="inquiry-feedback"></div>
@@ -1432,36 +1432,36 @@
     //    Excluded from active T1-T2 cohort summary: #28 , 
     // =========================================================================
     const ACTIVE_STUDENTS = [
-      { no: 1, last: `ADLAON`, first: `VINCE KENNETH`, middle: `QUIDLAT`, dob: `07032010`, ec: [88, 90], mk: [86, 76], ecmk: [87, 83], gm: [85, 90], gs: [89, 90], lcs: [88, 91], pklp: [90, 94], phil: 89, ppg: 82, wgt: [88, 89], te1: 31, te2: 48 },
+      { no: 1, last: `ADLAON`, first: `VINCE KENNETH`, middle: `QT`, dob: `07032010`, ec: [88, 90], mk: [86, 76], ecmk: [87, 83], gm: [85, 90], gs: [89, 90], lcs: [88, 91], pklp: [90, 94], phil: 89, ppg: 82, wgt: [88, 89], te1: 31, te2: 48 },
       { no: 2, last: `BERMEJO`, first: `JAN KARL`, middle: ``, dob: `01172009`, ec: [86, 87], mk: [86, 76], ecmk: [86, 82], gm: [84, 91], gs: [85, 89], lcs: [87, 89], pklp: [90, 94], phil: 90, ppg: 85, wgt: [87, 89], te1: 20, te2: 43 },
-      { no: 3, last: `LLOPEZ`, first: `DAVID GABRIEL`, middle: `ESTILLORE`, dob: `09222009`, ec: [88, 86], mk: [86, 76], ecmk: [87, 81], gm: [88, 89], gs: [95, 94], lcs: [91, 91], pklp: [89, 92], phil: 90, ppg: 85, wgt: [90, 90], te1: 20, te2: 44 },
-      { no: 4, last: `MACMOD`, first: `AHSAN`, middle: `ADAP`, dob: `03262010`, ec: [87, 88], mk: [86, 75], ecmk: [87, 82], gm: [86, 88], gs: [90, 91], lcs: [87, 88], pklp: [90, 93], phil: 87, ppg: 84, wgt: [88, 88], te1: 29, te2: 46 },
-      { no: 5, last: `MAGBANUA`, first: `JOHN VERGEL`, middle: `LABAJO`, dob: `01182010`, ec: [92, 93], mk: [90, 82], ecmk: [91, 88], gm: [86, 93], gs: [95, 93], lcs: [90, 92], pklp: [91, 94], phil: 97, ppg: 90, wgt: [92, 93], te1: 31, te2: 51 },
-      { no: 6, last: `ORTE`, first: `SAMUEL III`, middle: `REMEDIOS`, dob: `06292010`, ec: [87, 89], mk: [87, 78], ecmk: [87, 84], gm: [85, 93], gs: [90, 91], lcs: [87, 86], pklp: [90, 93], phil: 92, ppg: 86, wgt: [89, 90], te1: 22, te2: 40 },
-      { no: 7, last: `SEVILLE`, first: `JAZEN`, middle: `DOROMAL`, dob: `11012010`, ec: [88, 86], mk: [87, 77], ecmk: [88, 82], gm: [85, 90], gs: [90, 92], lcs: [85, 87], pklp: [91, 94], phil: 88, ppg: 81, wgt: [88, 89], te1: 36, te2: 46 },
-      { no: 8, last: `YABO`, first: `VINCENT KYLE`, middle: `LUNA`, dob: `10222010`, ec: [91, 93], mk: [90, 85], ecmk: [91, 89], gm: [87, 92], gs: [90, 92], lcs: [92, 92], pklp: [91, 91], phil: 91, ppg: 86, wgt: [90, 91], te1: 34, te2: 47 },
-      { no: 9, last: `ACOSTA`, first: `AMBER TEFFAMAE`, middle: `ORTEZ`, dob: `12312009`, ec: [88, 88], mk: [88, 77], ecmk: [88, 83], gm: [89, 93], gs: [88, 92], lcs: [87, 88], pklp: [92, 90], phil: 89, ppg: 83, wgt: [89, 89], te1: 32, te2: 50 },
-      { no: 10, last: `ALISER`, first: `STACY MARIAE`, middle: `PANCHO`, dob: `08212010`, ec: [91, 94], mk: [90, 81], ecmk: [91, 88], gm: [87, 90], gs: [93, 95], lcs: [92, 94], pklp: [92, 93], phil: 94, ppg: 89, wgt: [92, 92], te1: 32, te2: 39 },
-      { no: 11, last: `BACACAO`, first: `ALEIA`, middle: `ETOG`, dob: `08112010`, ec: [89, 87], mk: [87, 75], ecmk: [88, 81], gm: [90, 93], gs: [90, 92], lcs: [87, 88], pklp: [89, 91], phil: 90, ppg: 81, wgt: [89, 89], te1: 40, te2: 50 },
-      { no: 12, last: `BALUCOS`, first: `AVRIEL ROSE`, middle: `NACALABAN`, dob: `04102010`, ec: [86, 87], mk: [88, 80], ecmk: [87, 84], gm: [84, 89], gs: [78, 82], lcs: [87, 87], pklp: [90, 93], phil: 89, ppg: 80, wgt: [86, 87], te1: 27, te2: 33 },
-      { no: 13, last: `BAÑAS`, first: `RHEA LOURINE`, middle: `MAGHANOY`, dob: `10272010`, ec: [90, 93], mk: [89, 80], ecmk: [90, 87], gm: [84, 92], gs: [91, 92], lcs: [88, 92], pklp: [90, 94], phil: 92, ppg: 90, wgt: [89, 91], te1: 32, te2: 45 },
-      { no: 14, last: `CALIAO`, first: `KRISTY LEE`, middle: `COMALING`, dob: `12122009`, ec: [89, 88], mk: [88, 81], ecmk: [89, 85], gm: [84, 92], gs: [93, 91], lcs: [89, 92], pklp: [90, 93], phil: 91, ppg: 90, wgt: [89, 91], te1: 33, te2: 50 },
-      { no: 15, last: `CAMIGUING`, first: `ALTHEA KITH`, middle: `MALUGAO`, dob: `10162010`, ec: [88, 86], mk: [87, 76], ecmk: [88, 81], gm: [85, 91], gs: [91, 90], lcs: [88, 89], pklp: [93, 94], phil: 89, ppg: 82, wgt: [89, 89], te1: 28, te2: 49 },
-      { no: 16, last: `CASAS`, first: `PRECIOUS LARA`, middle: `BOLOTAOLO`, dob: `03302010`, ec: [87, 90], mk: [87, 80], ecmk: [87, 85], gm: [89, 90], gs: [90, 92], lcs: [91, 92], pklp: [91, 93], phil: 92, ppg: 87, wgt: [90, 91], te1: 37, te2: 44 },
+      { no: 3, last: `LLOPEZ`, first: `DAVID GABRIEL`, middle: `E`, dob: `09222009`, ec: [88, 86], mk: [86, 76], ecmk: [87, 81], gm: [88, 89], gs: [95, 94], lcs: [91, 91], pklp: [89, 92], phil: 90, ppg: 85, wgt: [90, 90], te1: 20, te2: 44 },
+      { no: 4, last: `MACMOD`, first: `AHSAN`, middle: `A`, dob: `03262010`, ec: [87, 88], mk: [86, 75], ecmk: [87, 82], gm: [86, 88], gs: [90, 91], lcs: [87, 88], pklp: [90, 93], phil: 87, ppg: 84, wgt: [88, 88], te1: 29, te2: 46 },
+      { no: 5, last: `MAGBANUA`, first: `JOHN VERGEL`, middle: `L`, dob: `01182010`, ec: [92, 93], mk: [90, 82], ecmk: [91, 88], gm: [86, 93], gs: [95, 93], lcs: [90, 92], pklp: [91, 94], phil: 97, ppg: 90, wgt: [92, 93], te1: 31, te2: 51 },
+      { no: 6, last: `ORTE`, first: `SAMUEL III`, middle: `R`, dob: `06292010`, ec: [87, 89], mk: [87, 78], ecmk: [87, 84], gm: [85, 93], gs: [90, 91], lcs: [87, 86], pklp: [90, 93], phil: 92, ppg: 86, wgt: [89, 90], te1: 22, te2: 40 },
+      { no: 7, last: `SEVILLE`, first: `JAZEN`, middle: `D`, dob: `11012010`, ec: [88, 86], mk: [87, 77], ecmk: [88, 82], gm: [85, 90], gs: [90, 92], lcs: [85, 87], pklp: [91, 94], phil: 88, ppg: 81, wgt: [88, 89], te1: 36, te2: 46 },
+      { no: 8, last: `YABO`, first: `VINCENT KYLE`, middle: `L`, dob: `10222010`, ec: [91, 93], mk: [90, 85], ecmk: [91, 89], gm: [87, 92], gs: [90, 92], lcs: [92, 92], pklp: [91, 91], phil: 91, ppg: 86, wgt: [90, 91], te1: 34, te2: 47 },
+      { no: 9, last: `ACOSTA`, first: `AMBER TEFFAMAE`, middle: `O`, dob: `12312009`, ec: [88, 88], mk: [88, 77], ecmk: [88, 83], gm: [89, 93], gs: [88, 92], lcs: [87, 88], pklp: [92, 90], phil: 89, ppg: 83, wgt: [89, 89], te1: 32, te2: 50 },
+      { no: 10, last: `ALISER`, first: `STACY MARIAE`, middle: `PA`, dob: `08212010`, ec: [91, 94], mk: [90, 81], ecmk: [91, 88], gm: [87, 90], gs: [93, 95], lcs: [92, 94], pklp: [92, 93], phil: 94, ppg: 89, wgt: [92, 92], te1: 32, te2: 39 },
+      { no: 11, last: `BACACAO`, first: `ALEIA`, middle: `ET`, dob: `08112010`, ec: [89, 87], mk: [87, 75], ecmk: [88, 81], gm: [90, 93], gs: [90, 92], lcs: [87, 88], pklp: [89, 91], phil: 90, ppg: 81, wgt: [89, 89], te1: 40, te2: 50 },
+      { no: 12, last: `BALUCOS`, first: `AVRIEL ROSE`, middle: `NA`, dob: `04102010`, ec: [86, 87], mk: [88, 80], ecmk: [87, 84], gm: [84, 89], gs: [78, 82], lcs: [87, 87], pklp: [90, 93], phil: 89, ppg: 80, wgt: [86, 87], te1: 27, te2: 33 },
+      { no: 13, last: `BAÑAS`, first: `RHEA LOURINE`, middle: `M`, dob: `10272010`, ec: [90, 93], mk: [89, 80], ecmk: [90, 87], gm: [84, 92], gs: [91, 92], lcs: [88, 92], pklp: [90, 94], phil: 92, ppg: 90, wgt: [89, 91], te1: 32, te2: 45 },
+      { no: 14, last: `CALIAO`, first: `KRISTY LEE`, middle: `C`, dob: `12122009`, ec: [89, 88], mk: [88, 81], ecmk: [89, 85], gm: [84, 92], gs: [93, 91], lcs: [89, 92], pklp: [90, 93], phil: 91, ppg: 90, wgt: [89, 91], te1: 33, te2: 50 },
+      { no: 15, last: `CAMIGUING`, first: `ALTHEA KITH`, middle: `M`, dob: `10162010`, ec: [88, 86], mk: [87, 76], ecmk: [88, 81], gm: [85, 91], gs: [91, 90], lcs: [88, 89], pklp: [93, 94], phil: 89, ppg: 82, wgt: [89, 89], te1: 28, te2: 49 },
+      { no: 16, last: `CASAS`, first: `PRECIOUS LARA`, middle: `B`, dob: `03302010`, ec: [87, 90], mk: [87, 80], ecmk: [87, 85], gm: [89, 90], gs: [90, 92], lcs: [91, 92], pklp: [91, 93], phil: 92, ppg: 87, wgt: [90, 91], te1: 37, te2: 44 },
       { no: 17, last: `DELA CERNA`, first: `ARVENA MARIE`, middle: ``, dob: `09242010`, ec: [89, 90], mk: [87, 86], ecmk: [88, 88], gm: [88, 93], gs: [94, 95], lcs: [89, 90], pklp: [91, 91], phil: 91, ppg: 82, wgt: [90, 91], te1: 38, te2: 46 },
-      { no: 18, last: `DIAN`, first: `SHAIRA`, middle: `JORGE`, dob: `03302010`, ec: [92, 94], mk: [91, 88], ecmk: [92, 91], gm: [89, 91], gs: [96, 96], lcs: [91, 92], pklp: [92, 94], phil: 93, ppg: 90, wgt: [92, 93], te1: 32, te2: 44 },
-      { no: 19, last: `DIZON`, first: `ATHENA MARIE`, middle: `CARBAJOSA`, dob: `09082010`, ec: [86, 84], mk: [87, 75], ecmk: [87, 80], gm: [81, 83], gs: [78, 82], lcs: [86, 87], pklp: [87, 90], phil: 80, ppg: 78, wgt: [83, 83], te1: 16, te2: 20 },
-      { no: 20, last: `EMBUSCADO`, first: `AUDREY NICOLE`, middle: `VARGAS`, dob: `11022009`, ec: [90, 91], mk: [91, 80], ecmk: [91, 86], gm: [84, 93], gs: [90, 91], lcs: [90, 93], pklp: [93, 94], phil: 92, ppg: 87, wgt: [90, 91], te1: 31, te2: 45 },
-      { no: 21, last: `JOROLAN`, first: `ZYRIELANNE`, middle: `NOYNAY`, dob: `03222010`, ec: [89, 90], mk: [89, 81], ecmk: [89, 86], gm: [87, 91], gs: [91, 91], lcs: [92, 92], pklp: [89, 92], phil: 92, ppg: 90, wgt: [90, 91], te1: 34, te2: 44 },
-      { no: 22, last: `MAGHANOY`, first: `LAIKA`, middle: `MONTEFALCON`, dob: `01182010`, ec: [89, 90], mk: [90, 83], ecmk: [90, 87], gm: [88, 94], gs: [95, 93], lcs: [89, 93], pklp: [92, 93], phil: 92, ppg: 85, wgt: [91, 92], te1: 34, te2: 49 },
-      { no: 23, last: `MANAYAN`, first: `GREMAILA`, middle: `SUPERABLE`, dob: `09112010`, ec: [88, 89], mk: [88, 80], ecmk: [88, 85], gm: [85, 92], gs: [87, 88], lcs: [87, 90], pklp: [89, 94], phil: 88, ppg: 81, wgt: [87, 89], te1: 31, te2: 49 },
-      { no: 24, last: `MOLEJON`, first: `ELLEN MAE`, middle: `ALAGENIO`, dob: `05172010`, ec: [87, 86], mk: [87, 77], ecmk: [87, 82], gm: [89, 91], gs: [91, 92], lcs: [87, 91], pklp: [87, 90], phil: 88, ppg: 85, wgt: [88, 89], te1: 40, te2: 47 },
-      { no: 25, last: `PACULBA`, first: `JHONAH JANE`, middle: `BESANDRE`, dob: `12292009`, ec: [91, 94], mk: [90, 84], ecmk: [91, 89], gm: [89, 87], gs: [92, 92], lcs: [94, 94], pklp: [94, 93], phil: 93, ppg: 88, wgt: [92, 91], te1: 38, te2: 23 },
-      { no: 26, last: `PRIETO`, first: `ALLYSSA JESHELLE`, middle: `DEL SOCCORO`, dob: `09272010`, ec: [92, 93], mk: [91, 88], ecmk: [92, 91], gm: [88, 92], gs: [94, 94], lcs: [89, 92], pklp: [90, 94], phil: 93, ppg: 89, wgt: [91, 93], te1: 31, te2: 45 },
-      { no: 27, last: `QUEZON`, first: `RHEA MAE`, middle: `NENEIL`, dob: `08072010`, ec: [88, 88], mk: [89, 80], ecmk: [89, 84], gm: [89, 93], gs: [90, 93], lcs: [88, 90], pklp: [92, 93], phil: 89, ppg: 85, wgt: [89, 90], te1: 39, te2: 49 },
-      { no: 29, last: `ROBLE`, first: `JHAMAIKAH ZNEIL`, middle: `TAPINIT`, dob: `08242010`, ec: [92, 94], mk: [91, 90], ecmk: [92, 92], gm: [90, 91], gs: [95, 96], lcs: [92, 93], pklp: [93, 94], phil: 97, ppg: 94, wgt: [93, 94], te1: 45, te2: 44 },
-      { no: 30, last: `URSABIA`, first: `ANGEL FAITH`, middle: `UNTAG`, dob: `10142010`, ec: [89, 88], mk: [89, 78], ecmk: [89, 83], gm: [86, 91], gs: [89, 91], lcs: [90, 90], pklp: [93, 93], phil: 90, ppg: 83, wgt: [90, 90], te1: 34, te2: 50 },
-      { no: 31, last: `VARGAS`, first: `ELLYSA MAE`, middle: `BASIT`, dob: `11162009`, ec: [88, 87], mk: [89, 80], ecmk: [89, 84], gm: [87, 88], gs: [84, 86], lcs: [91, 91], pklp: [91, 93], phil: 90, ppg: 82, wgt: [89, 89], te1: 34, te2: 23 },
+      { no: 18, last: `DIAN`, first: `SHAIRA`, middle: `J`, dob: `03302010`, ec: [92, 94], mk: [91, 88], ecmk: [92, 91], gm: [89, 91], gs: [96, 96], lcs: [91, 92], pklp: [92, 94], phil: 93, ppg: 90, wgt: [92, 93], te1: 32, te2: 44 },
+      { no: 19, last: `DIZON`, first: `ATHENA MARIE`, middle: `CA`, dob: `09082010`, ec: [86, 84], mk: [87, 75], ecmk: [87, 80], gm: [81, 83], gs: [78, 82], lcs: [86, 87], pklp: [87, 90], phil: 80, ppg: 78, wgt: [83, 83], te1: 16, te2: 20 },
+      { no: 20, last: `EMBUSCADO`, first: `AUDREY NICOLE`, middle: `V`, dob: `11022009`, ec: [90, 91], mk: [91, 80], ecmk: [91, 86], gm: [84, 93], gs: [90, 91], lcs: [90, 93], pklp: [93, 94], phil: 92, ppg: 87, wgt: [90, 91], te1: 31, te2: 45 },
+      { no: 21, last: `JOROLAN`, first: `ZYRIELANNE`, middle: `N`, dob: `03222010`, ec: [89, 90], mk: [89, 81], ecmk: [89, 86], gm: [87, 91], gs: [91, 91], lcs: [92, 92], pklp: [89, 92], phil: 92, ppg: 90, wgt: [90, 91], te1: 34, te2: 44 },
+      { no: 22, last: `MAGHANOY`, first: `LAIKA`, middle: `M`, dob: `01182010`, ec: [89, 90], mk: [90, 83], ecmk: [90, 87], gm: [88, 94], gs: [95, 93], lcs: [89, 93], pklp: [92, 93], phil: 92, ppg: 85, wgt: [91, 92], te1: 34, te2: 49 },
+      { no: 23, last: `MANAYAN`, first: `GREMAILA`, middle: `S`, dob: `09112010`, ec: [88, 89], mk: [88, 80], ecmk: [88, 85], gm: [85, 92], gs: [87, 88], lcs: [87, 90], pklp: [89, 94], phil: 88, ppg: 81, wgt: [87, 89], te1: 31, te2: 49 },
+      { no: 24, last: `MOLEJON`, first: `ELLEN MAE`, middle: `A`, dob: `05172010`, ec: [87, 86], mk: [87, 77], ecmk: [87, 82], gm: [89, 91], gs: [91, 92], lcs: [87, 91], pklp: [87, 90], phil: 88, ppg: 85, wgt: [88, 89], te1: 40, te2: 47 },
+      { no: 25, last: `PACULBA`, first: `JHONAH JANE`, middle: `B`, dob: `12292009`, ec: [91, 94], mk: [90, 84], ecmk: [91, 89], gm: [89, 87], gs: [92, 92], lcs: [94, 94], pklp: [94, 93], phil: 93, ppg: 88, wgt: [92, 91], te1: 38, te2: 23 },
+      { no: 26, last: `PRIETO`, first: `ALLYSSA JESHELLE`, middle: `D`, dob: `09272010`, ec: [92, 93], mk: [91, 88], ecmk: [92, 91], gm: [88, 92], gs: [94, 94], lcs: [89, 92], pklp: [90, 94], phil: 93, ppg: 89, wgt: [91, 93], te1: 31, te2: 45 },
+      { no: 27, last: `QUEZON`, first: `RHEA MAE`, middle: `N`, dob: `08072010`, ec: [88, 88], mk: [89, 80], ecmk: [89, 84], gm: [89, 93], gs: [90, 93], lcs: [88, 90], pklp: [92, 93], phil: 89, ppg: 85, wgt: [89, 90], te1: 39, te2: 49 },
+      { no: 29, last: `ROBLE`, first: `JHAMAIKAH ZNEIL`, middle: `T`, dob: `08242010`, ec: [92, 94], mk: [91, 90], ecmk: [92, 92], gm: [90, 91], gs: [95, 96], lcs: [92, 93], pklp: [93, 94], phil: 97, ppg: 94, wgt: [93, 94], te1: 45, te2: 44 },
+      { no: 30, last: `URSABIA`, first: `ANGEL FAITH`, middle: `U`, dob: `10142010`, ec: [89, 88], mk: [89, 78], ecmk: [89, 83], gm: [86, 91], gs: [89, 91], lcs: [90, 90], pklp: [93, 93], phil: 90, ppg: 83, wgt: [90, 90], te1: 34, te2: 50 },
+      { no: 31, last: `VARGAS`, first: `ELLYSA MAE`, middle: `B`, dob: `11162009`, ec: [88, 87], mk: [89, 80], ecmk: [89, 84], gm: [87, 88], gs: [84, 86], lcs: [91, 91], pklp: [91, 93], phil: 90, ppg: 82, wgt: [89, 89], te1: 34, te2: 23 },
       { no: 32, last: `WAMINAL`, first: `DAPHNIE SOPHIA MAEVE`, middle: ``, dob: `04272009`, ec: [90, 89], mk: [91, 81], ecmk: [91, 85], gm: [85, 90], gs: [89, 90], lcs: [89, 92], pklp: [91, 93], phil: 90, ppg: 88, wgt: [89, 90], te1: 36, te2: 44 }
     ];
 
