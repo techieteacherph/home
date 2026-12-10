@@ -3,23 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="artifact-type" content="dashboard">
-  <meta name="design-style" content="showroom"> 
-  <title>techieTEACHER · ClassRecord | GeneralMath | NCPClassHub — explainexplore.com</title>
+  <meta name="artifact-type" content="landing">
+  <meta name="design-style" content="showroom">
+  <title>techieTEACHER — ClassRecord · CIES · Math@11 | explainexplore.com</title>
+  <meta name="description" content="DO.15s2026-compliant grading, offline PWA, and free edtech apps for Grades 4–12 educators and SSHS General Mathematics learners. ClassRecord · Math@11 · TestChecker.">
+
+  <!-- Open Graph / social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="techieTEACHER — ClassRecord · CIES · Math@11">
+  <meta property="og:description" content="DO.15s2026-compliant grading, offline PWA, and free edtech apps for Grades 4–12 educators.">
+  <meta property="og:url" content="https://explainexplore.com/">
+  <meta property="og:image" content="https://explainexplore.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://explainexplore.com/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
-<!-- Main Header Navigation -->
-<nav class="navbar">
-  <a href="[suspicious link removed]" class="brand-logo">
-    <img src="explainexplore logo.jpg" alt="ExplainExplore Logo">
-  </a>
-  <div class="nav-links">
-    <a href="https://Generalmath11.explainexplore.com" class="nav-btn">Math@11 App</a>
-    <a href="classrecord.explainexplore.com" class="nav-btn btn-primary">ClassRecord</a>
-  </div>
-</nav>
-  
+
   <style>
     :root {
       color-scheme: light;
@@ -40,28 +42,26 @@
 
       /* Accents */
       --primary: #006bd6;
+      --primary-hover: #0058b0;
       --on-primary: #ffffff;
       --primary-container: #e8f1fd;
       --on-primary-container: #0058b0;
       --secondary: #bf4800;
+      --secondary-container: #fdf0e6;
       --tertiary: #1d1d1f;
       --error: #d70015;
-      --on-error: #ffffff;
+      --error-container: #fdecee;
 
       /* Semantic */
       --positive: #248a3d;
       --positive-container: #e9f6ec;
-      --warning: #bf4800;
+      --warning: #b25000;
       --warning-container: #fdf1ea;
-      --error-container: #fdecee;
       --focus: #006bd6;
 
       /* Data series */
-      --data-1: #006bd6;
-      --data-2: #bf4800;
-      --data-3: #248a3d;
       --data-4: #8944ab;
-      --data-context: #aeaeb2;
+      --data-4-soft: rgba(137, 68, 171, 0.12);
 
       /* Fonts */
       --font-headline: 'Inter Tight', sans-serif;
@@ -72,7 +72,6 @@
       --rounded: 9999px;
       --rounded-md: 0.75rem;
       --rounded-lg: 1.25rem;
-      --rounded-full: 9999px;
 
       /* Style effects */
       --headline-tracking: -0.035em;
@@ -80,11 +79,12 @@
       --figure-tracking: -0.03em;
       --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
       --seg-shadow: 0 1px 4px rgb(0 0 0 / 0.08);
-      --focus-ring: 0 0 0 3px #e8f1fd;
+      --focus-ring: 0 0 0 3px rgba(0, 107, 214, 0.28);
       --chevron: " \203A";
+      --external: " \2197";
 
-      /* Type scale (Dashboard / Explorer) */
-      --display-size: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+      /* Type scale */
+      --display-size: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
       --headline-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem);
       --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
       --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
@@ -101,14 +101,17 @@
 
       /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
       --dur-micro: 120ms;
       --dur-short: 220ms;
       --dur-long: 420ms;
     }
 
-    /* Base reset */
+    /* ===== Base reset ===== */
     *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
     html, body {
       overflow-x: clip;
       margin: 0;
@@ -118,49 +121,39 @@
       font-family: var(--font-body);
       font-size: var(--body-size);
       line-height: 1.55;
-      scroll-behavior: smooth;
       -webkit-font-smoothing: antialiased;
     }
-    header { position: static !important; }
+    /* Sticky header offset for anchor jumps */
+    section[id] { scroll-margin-top: 5rem; }
 
-    :focus-visible {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
-    }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-    /* Layout containers */
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding-inline: var(--space-lg);
-    }
-
-    .page-grid {
-      display: grid;
-      gap: var(--space-lg);
-      padding: var(--space-lg);
-      max-width: 1200px;
-      margin: 0 auto;
-      overflow: hidden;
-    }
-    .page-grid * { min-width: 0; }
-
-    .band {
-      padding-block: var(--space-2xl);
-      background: var(--background);
-    }
-    .band.alt {
-      background: var(--surface-container-low);
-    }
-    .band.alt .tile {
-      background: var(--background);
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-container);
+      padding: 0.1em 0.35em;
+      border-radius: 0.35em;
     }
 
-    /* Header / Nav */
+    .container { max-width: 1160px; margin: 0 auto; padding-inline: var(--space-lg); }
+    .container * { min-width: 0; }
+
+    /* ===== Bands ===== */
+    .band { padding-block: var(--space-2xl); background: var(--background); }
+    .band.alt { background: var(--surface-container-low); }
+    .band.alt .tile { background: var(--background); }
+
+    /* ===== Header / Nav ===== */
     .site-header {
-      background: var(--background);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251, 251, 253, 0.92);
+      backdrop-filter: saturate(180%) blur(12px);
+      -webkit-backdrop-filter: saturate(180%) blur(12px);
       border-bottom: 1px solid var(--outline-variant);
-      padding-block: var(--space-md);
+      padding-block: var(--space-sm);
     }
     .nav-bar {
       display: flex;
@@ -191,17 +184,12 @@
       letter-spacing: var(--heading-tracking);
       flex-shrink: 0;
     }
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
     .brand-name {
       font-family: var(--font-headline);
       font-weight: 700;
       font-size: 1.0625rem;
       letter-spacing: var(--heading-tracking);
-      color: var(--on-surface);
     }
     .brand-sub {
       font-size: var(--label-size);
@@ -211,7 +199,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: var(--space-sm);
+      gap: var(--space-xs);
       flex-wrap: wrap;
     }
     .nav-link {
@@ -226,28 +214,28 @@
       font-weight: 500;
       transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
     }
-    .nav-link:hover {
-      background: var(--surface-container-low);
-      color: var(--primary);
+    .nav-link:hover { background: var(--surface-container-low); color: var(--primary); }
+    .nav-link.is-external::after {
+      content: var(--external);
+      font-size: 0.75em;
+      color: var(--on-surface-variant);
+      margin-left: 0.2em;
+      transform: translateY(-0.15em);
+      display: inline-block;
     }
     .nav-link.is-cta {
       background: var(--primary);
       color: var(--on-primary);
       padding-inline: var(--space-lg);
     }
-    .nav-link.is-cta:hover {
-      background: var(--on-primary-container);
-      color: var(--on-primary);
-    }
+    .nav-link.is-cta:hover { background: var(--primary-hover); color: var(--on-primary); }
 
-    /* Centered Headline Stack */
+    /* ===== Headline stacks ===== */
     .headline-stack {
       text-align: center;
       padding-block: var(--space-lg) var(--space-xl);
     }
-    .headline-stack.is-hero {
-      padding-block: var(--space-xl) var(--space-lg);
-    }
+    .headline-stack.is-hero { padding-block: var(--space-xl) var(--space-lg); }
     .eyebrow {
       display: inline-block;
       margin: 0 0 var(--space-sm);
@@ -264,7 +252,6 @@
       font-weight: 700;
       letter-spacing: var(--headline-tracking);
       line-height: 1.06;
-      color: var(--on-surface);
     }
     .headline-stack h2 {
       margin: 0 auto;
@@ -274,7 +261,6 @@
       font-weight: 700;
       letter-spacing: var(--heading-tracking);
       line-height: 1.1;
-      color: var(--on-surface);
     }
     .headline-stack .lede {
       margin: var(--space-md) auto 0;
@@ -284,7 +270,7 @@
       line-height: 1.5;
     }
 
-    /* Buttons & Links */
+    /* ===== Buttons ===== */
     .action-row {
       display: flex;
       align-items: center;
@@ -293,30 +279,7 @@
       flex-wrap: wrap;
       margin-top: var(--space-lg);
     }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-sm);
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-lg);
-      border-radius: var(--rounded);
-      background: var(--primary);
-      color: var(--on-primary);
-      border: 0;
-      font-family: var(--font-label);
-      font-size: 0.875rem;
-      font-weight: 500;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
-    }
-    .btn-primary:hover {
-      background: var(--on-primary-container);
-    }
-    .btn-primary:active {
-      transform: scale(0.98);
-    }
+    .btn-primary,
     .btn-secondary {
       display: inline-flex;
       align-items: center;
@@ -325,19 +288,21 @@
       min-height: 44px;
       padding: var(--space-sm) var(--space-lg);
       border-radius: var(--rounded);
-      background: var(--surface-container);
-      color: var(--on-surface);
       border: 0;
       font-family: var(--font-label);
       font-size: 0.875rem;
       font-weight: 500;
       text-decoration: none;
       cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
     }
-    .btn-secondary:hover {
-      background: var(--surface-container-high);
-    }
+    .btn-primary { background: var(--primary); color: var(--on-primary); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-secondary { background: var(--surface-container); color: var(--on-surface); }
+    .btn-secondary:hover { background: var(--surface-container-high); }
+    .btn-secondary:active { transform: scale(0.98); }
+
     .link-more {
       display: inline-flex;
       align-items: center;
@@ -352,19 +317,21 @@
       cursor: pointer;
     }
     .link-more::after { content: var(--chevron); }
+    .link-more.is-external::after {
+      content: var(--external);
+      font-size: 0.8em;
+      transform: translateY(-0.1em);
+      display: inline-block;
+    }
     .link-more:hover { text-decoration: underline; }
 
-    /* Borderless Rounded Tiles */
+    /* ===== Tiles ===== */
     .tile {
       background: var(--surface-container-low);
       border-radius: var(--rounded-lg);
       padding: var(--space-lg);
       border: 0;
       transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
-    }
-    .tile.is-clickable:hover {
-      box-shadow: var(--tile-shadow-hover);
-      transform: translateY(-2px);
     }
     .tile.figure {
       text-align: center;
@@ -382,7 +349,6 @@
       font-weight: 700;
       letter-spacing: var(--figure-tracking);
       line-height: 1.1;
-      color: var(--on-surface);
       font-variant-numeric: tabular-nums;
     }
     .tile.figure .value .unit {
@@ -398,7 +364,7 @@
       color: var(--on-surface-variant);
     }
 
-    /* Grids */
+    /* ===== Grids ===== */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -410,18 +376,23 @@
       gap: var(--space-md);
     }
     .span-12 { grid-column: span 12; }
-    .span-8 { grid-column: span 8; }
-    .span-7 { grid-column: span 7; }
-    .span-6 { grid-column: span 6; }
-    .span-5 { grid-column: span 5; }
-    .span-4 { grid-column: span 4; }
+    .span-8  { grid-column: span 8; }
+    .span-7  { grid-column: span 7; }
+    .span-6  { grid-column: span 6; }
+    .span-5  { grid-column: span 5; }
+    .span-4  { grid-column: span 4; }
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
     .card-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
       gap: var(--space-md);
     }
 
-    /* Chips & Badges */
+    /* ===== Chips ===== */
     .chip {
       display: inline-flex;
       align-items: center;
@@ -434,43 +405,13 @@
       font-weight: 500;
       line-height: 1.2;
     }
-    .chip.positive {
-      background: var(--positive-container);
-      color: var(--positive);
-    }
-    .chip.warning {
-      background: var(--warning-container);
-      color: var(--warning);
-    }
-    .chip.error {
-      background: var(--error-container);
-      color: var(--error);
-    }
-    .chip.neutral {
-      background: var(--surface-container);
-      color: var(--on-surface);
-    }
-    .chip-btn {
-      display: inline-flex;
-      align-items: center;
-      min-height: 36px;
-      padding: var(--space-xs) var(--space-md);
-      border-radius: var(--rounded);
-      background: var(--background);
-      color: var(--primary);
-      border: 1px solid var(--outline);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out);
-    }
-    .chip-btn:hover {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-    }
+    .chip.positive  { background: var(--positive-container); color: var(--positive); }
+    .chip.warning   { background: var(--warning-container); color: var(--warning); }
+    .chip.secondary { background: var(--secondary-container); color: var(--secondary); }
+    .chip.neutral   { background: var(--surface-container); color: var(--on-surface); }
+    .band.alt .chip.neutral { background: var(--surface-container-high); color: var(--on-surface); }
 
-    /* Segmented Control */
+    /* ===== Segmented control ===== */
     .segmented {
       display: inline-flex;
       flex-wrap: wrap;
@@ -480,7 +421,7 @@
       background: var(--surface-container);
     }
     .seg-btn {
-      min-height: 40px;
+      min-height: 36px;
       padding: var(--space-xs) var(--space-md);
       border-radius: var(--rounded);
       border: 0;
@@ -497,8 +438,10 @@
       color: var(--on-surface);
       box-shadow: var(--seg-shadow);
     }
+    .band.alt .segmented { background: var(--surface-container-high); }
+    .band.alt .seg-btn.is-active { background: var(--background); }
 
-    /* Tile Headings & Copy */
+    /* ===== Tile typography ===== */
     .tile-header {
       display: flex;
       align-items: flex-start;
@@ -514,24 +457,16 @@
       font-weight: 700;
       letter-spacing: var(--heading-tracking);
       line-height: 1.2;
-      color: var(--on-surface);
     }
     .tile-subtitle {
       margin: var(--space-xs) 0 0;
       font-size: 0.875rem;
       color: var(--on-surface-variant);
       max-width: 62ch;
-    }
-    .prose {
-      max-width: 65ch;
-      color: var(--on-surface);
-      margin: 0;
-    }
-    .muted {
-      color: var(--on-surface-variant);
+      line-height: 1.5;
     }
 
-    /* Feature List */
+    /* ===== Feature list ===== */
     .feature-list {
       list-style: none;
       margin: var(--space-md) 0 0;
@@ -544,60 +479,133 @@
       align-items: flex-start;
       gap: var(--space-sm);
       font-size: 0.9375rem;
-    }
-    .feature-icon {
-      color: var(--primary);
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    /* Charts */
-    .chart-box {
-      position: relative;
-      width: 100%;
-      min-height: 290px;
-    }
-    .chart-box.compact {
-      min-height: 240px;
-    }
-
-    /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-variant-numeric: tabular-nums;
-    }
-    th {
-      text-align: left;
-      padding: var(--space-sm) var(--space-sm);
-      font-size: var(--label-size);
-      font-weight: 500;
       color: var(--on-surface-variant);
-      border-bottom: 1px solid var(--outline-variant);
+      line-height: 1.5;
     }
-    td {
-      padding: var(--space-sm) var(--space-sm);
-      font-size: 0.875rem;
-      border-bottom: 1px solid var(--outline-variant);
-      vertical-align: middle;
+    .feature-list strong { color: var(--on-surface); }
+    .feature-icon { color: var(--primary); flex-shrink: 0; margin-top: 3px; }
+
+    /* ===== Stat strip ===== */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
     }
-    tr:last-child td {
-      border-bottom: 0;
+    .mini-stat {
+      background: var(--surface-container);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
     }
-    .num {
-      text-align: right;
+    .band.alt .mini-stat { background: var(--surface-container-low); }
+    .mini-stat .k {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .mini-stat .v {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
       font-variant-numeric: tabular-nums;
+      margin-top: var(--space-xs);
     }
 
-    /* Inputs & Forms */
+    /* ===== App cards ===== */
+    .app-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      text-decoration: none;
+      color: inherit;
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .band.alt .app-card { background: var(--background); }
+    .app-card:hover { box-shadow: var(--tile-shadow-hover); transform: translateY(-3px); }
+    .app-card-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .app-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--rounded-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      flex-shrink: 0;
+    }
+    .app-icon.green  { background: var(--positive-container); color: var(--positive); }
+    .app-icon.orange { background: var(--secondary-container); color: var(--secondary); }
+    .app-icon.purple { background: var(--data-4-soft); color: var(--data-4); }
+    .app-card h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.2;
+    }
+    .app-url {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 500;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+    .app-card p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+    .app-cta {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--primary);
+      font-weight: 500;
+      font-size: 0.875rem;
+      padding-top: var(--space-sm);
+    }
+    .app-cta::after {
+      content: var(--external);
+      font-size: 0.8em;
+      transform: translateY(-0.1em);
+      display: inline-block;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .app-card:hover .app-cta::after { transform: translate(2px, -0.1em); }
+
+    /* ===== Notices ===== */
+    .notice {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded-md);
+      font-size: 0.875rem;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      line-height: 1.5;
+    }
+    .notice.info     { background: var(--primary-container); color: var(--on-primary-container); }
+    .notice.positive { background: var(--positive-container); color: var(--positive); }
+    .notice.error    { background: var(--error-container); color: var(--error); }
+
+    /* ===== Forms ===== */
     .form-row {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-md);
-      align-items: flex-end;
     }
     .field {
       display: flex;
@@ -609,6 +617,10 @@
       font-size: 0.8125rem;
       font-weight: 500;
       color: var(--on-surface);
+    }
+    .field .hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
     }
     .input, .select {
       min-height: 44px;
@@ -622,136 +634,34 @@
       width: 100%;
       transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
     }
-    .select {
-      padding-right: var(--space-xl);
-    }
+    .select { padding-right: var(--space-xl); }
     .input:focus, .select:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: var(--focus-ring);
     }
-
-    /* Status Notice */
-    .notice {
-      margin-top: var(--space-md);
-      padding: var(--space-md);
-      border-radius: var(--rounded-md);
-      font-size: 0.875rem;
-      display: flex;
-      align-items: flex-start;
-      gap: var(--space-sm);
-    }
-    .notice.error {
-      background: var(--error-container);
-      color: var(--error);
-    }
-    .notice.positive {
-      background: var(--positive-container);
-      color: var(--positive);
-    }
-    .notice.info {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-    }
-
-    /* Parent Inquiry Result Dossier */
-    .inquiry-portal {
-      background: var(--surface-container-low);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-xl) var(--space-lg);
-    }
-    .dossier-grid {
+    .checkbox-grid {
       display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: var(--space-md);
-      margin-top: var(--space-lg);
-    }
-    .dossier-card {
-      background: var(--background);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-lg);
-    }
-    .student-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-      flex-wrap: wrap;
-    }
-    .student-name {
-      margin: 0;
-      font-family: var(--font-headline);
-      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
-      font-weight: 700;
-      letter-spacing: var(--heading-tracking);
-    }
-    .progress-track {
-      height: 10px;
-      border-radius: var(--rounded);
-      background: var(--surface-container);
-      overflow: hidden;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm);
       margin-top: var(--space-xs);
     }
-    .progress-fill {
-      height: 100%;
-      border-radius: var(--rounded);
-      background: var(--primary);
-      transition: width var(--dur-long) var(--ease-out);
-    }
-    .progress-fill.positive { background: var(--positive); }
-    .progress-fill.warning { background: var(--warning); }
-    .progress-fill.error { background: var(--error); }
-
-    .advice-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-      gap: var(--space-md);
-      margin-top: var(--space-md);
-    }
-    .advice-card {
-      background: var(--surface-container-low);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-lg);
-    }
-    .advice-card h4 {
-      margin: var(--space-sm) 0 var(--space-xs);
-      font-family: var(--font-headline);
-      font-size: 1.0625rem;
-      font-weight: 700;
-      letter-spacing: var(--heading-tracking);
-    }
-    .advice-card p {
-      margin: 0;
-      font-size: 0.875rem;
-      color: var(--on-surface-variant);
-    }
-
-    /* Empty state */
-    .empty-state {
-      margin-top: var(--space-lg);
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
       background: var(--background);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-xl) var(--space-lg);
-      text-align: center;
-    }
-    .empty-state p {
-      max-width: 52ch;
-      margin: var(--space-xs) auto var(--space-md);
-      color: var(--on-surface-variant);
-      font-size: 0.9375rem;
-    }
-
-    /* Expandable drawers (Blog & Policy) */
-    .drawer-content {
-      margin-top: var(--space-md);
-      padding-top: var(--space-md);
-      border-top: 1px solid var(--outline-variant);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-md);
       font-size: 0.875rem;
-      color: var(--on-surface);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
     }
-    .is-hidden { display: none !important; }
+    .checkbox-item:hover { border-color: var(--primary); background: var(--primary-container); }
+    .checkbox-item input { accent-color: var(--primary); width: 16px; height: 16px; flex-shrink: 0; }
 
-    /* Footer */
+    /* ===== Footer ===== */
     .site-footer {
       background: var(--background);
       border-top: 1px solid var(--outline-variant);
@@ -761,47 +671,76 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: var(--space-lg);
+      gap: var(--space-xl);
       flex-wrap: wrap;
     }
-    .footer-links {
-      display: flex;
-      align-items: center;
-      gap: var(--space-md);
-      flex-wrap: wrap;
-    }
-    .footer-btn {
-      background: transparent;
-      border: 0;
-      padding: var(--space-xs) var(--space-sm);
-      min-height: 44px;
-      color: var(--primary);
-      font-family: var(--font-body);
+    .footer-brand { max-width: 34ch; }
+    .footer-brand p {
+      margin: var(--space-sm) 0 0;
       font-size: 0.875rem;
-      font-weight: 500;
-      cursor: pointer;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
     }
-    .footer-btn:hover { text-decoration: underline; }
-
-    /* Sign-up grid */
-    .signup-grid {
+    .footer-cols {
+      display: flex;
+      gap: var(--space-2xl);
+      flex-wrap: wrap;
+    }
+    .footer-col h4 {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
       display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .footer-col a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    .footer-col a:hover { color: var(--primary); text-decoration: underline; }
+    .footer-col a.ext::after {
+      content: var(--external);
+      font-size: 0.75em;
+      color: var(--on-surface-variant);
+      margin-left: 0.25em;
+      transform: translateY(-0.1em);
+      display: inline-block;
+    }
+    .footer-bottom {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      justify-content: space-between;
       gap: var(--space-md);
+      flex-wrap: wrap;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
     }
 
-    /* Reveal animation */
+    /* ===== Reveal ===== */
     .reveal {
       opacity: 0;
       transform: translateY(12px);
       transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
     }
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-    /* Responsive adjustments */
+    /* ===== Responsive ===== */
     @media (max-width: 960px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .span-8, .span-7, .span-6, .span-5, .span-4 { grid-column: span 12; }
@@ -810,15 +749,16 @@
       .container { padding-inline: var(--space-md); }
       .band { padding-block: var(--space-xl); }
       .kpi-grid { grid-template-columns: 1fr; }
-      .nav-links { width: 100%; }
-      .tile, .inquiry-portal, .dossier-card { padding: var(--space-md); }
+      .stat-strip { grid-template-columns: 1fr; }
+      .nav-links { width: 100%; gap: var(--space-xs); }
+      .tile, .app-card { padding: var(--space-md); }
+      .footer-cols { gap: var(--space-lg); }
     }
-
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
       }
       .reveal { opacity: 1; transform: none; }
     }
@@ -826,1502 +766,626 @@
 </head>
 <body>
 
-  <!-- Top Navigation -->
-  <header class="site-header" id="home">
+<!-- ============================= HEADER ============================= -->
+<header class="site-header">
+  <div class="container">
+    <nav class="nav-bar" aria-label="Primary navigation">
+      <a href="/" class="brand-group">
+        <span class="brand-mark" aria-hidden="true">eE</span>
+        <span class="brand-text">
+          <span class="brand-name">techieTEACHER</span>
+          <span class="brand-sub">explainexplore.com · #explainexplore</span>
+        </span>
+      </a>
+      <div class="nav-links">
+        <a href="#cies" class="nav-link">CIES</a>
+        <a href="https://classrecord.explainexplore.com" class="nav-link is-external">ClassRecord</a>
+        <a href="https://generalmath11.explainexplore.com" class="nav-link is-external">Math@11</a>
+        <a href="#apps" class="nav-link">Apps</a>
+        <a href="/blog/" class="nav-link">Blog</a>
+        <a href="#signup" class="nav-link is-cta">Sign Up Free</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============================= HERO ============================= -->
+  <section class="band" id="home">
     <div class="container">
-      <nav class="nav-bar" aria-label="Primary navigation">
-        <a href="#home" class="brand-group">
+      <div class="headline-stack is-hero">
+        <p class="eyebrow">explainexplore.com · techieTEACHER · #explainexplore</p>
+        <h1>ClassRecord, Math@11, and free edtech — one ecosystem.</h1>
+        <p class="lede">
+          DO.15s2026-compliant grading, automated item analysis, an offline-ready General Mathematics PWA, and live parent grade inquiry — built for Grades 4–12 educators, SSHS learners, and Molave Vocational Technical School.
+        </p>
+        <div class="action-row">
+          <a href="#apps" class="btn-primary">
+            <i data-lucide="layout-grid" width="16" height="16" aria-hidden="true"></i>
+            Open the app suite
+          </a>
+          <a href="#signup" class="btn-secondary">Request free account</a>
+          <a href="#cies" class="link-more">How the ecosystem fits together</a>
+        </div>
+      </div>
+
+      <div class="kpi-grid reveal">
+        <div class="tile figure">
+          <div class="fig-label">DepEd Compliance</div>
+          <div class="value">Grades 4–12</div>
+          <div class="caption">DO 015, s. 2026 · ClassRecordCIES v3.0.4</div>
+        </div>
+        <div class="tile figure">
+          <div class="fig-label">Live Apps</div>
+          <div class="value">3 <span class="unit">deployed</span></div>
+          <div class="caption">ClassRecord · Math@11 · TestChecker</div>
+        </div>
+        <div class="tile figure">
+          <div class="fig-label">A***4 GenMath Mean</div>
+          <div class="value">90.31</div>
+          <div class="caption">Highest of 3 sections · Term 2</div>
+        </div>
+        <div class="tile figure">
+          <div class="fig-label">Account Provisioning</div>
+          <div class="value">48 <span class="unit">hrs</span></div>
+          <div class="caption">Free email activation · Windows &amp; Mac</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= CIES EXPLORER ============================= -->
+  <section class="band alt" id="cies">
+    <div class="container">
+      <div class="headline-stack">
+        <p class="eyebrow">techieTEACHER CIES Ecosystem</p>
+        <h2>Built for classroom reality, offline or online</h2>
+        <p class="lede">
+          The CIES family unites a desktop offline installer, a cross-platform web-app, and the Math@11 General Mathematics learning aid — all under one explainexplore.com account.
+        </p>
+      </div>
+
+      <div class="bento-grid reveal">
+        <div class="tile span-7">
+          <div class="tile-header">
+            <div>
+              <span class="chip">Platform Architecture</span>
+              <h3 class="tile-title" style="margin-top: var(--space-sm);">Deployment &amp; Compliance Explorer</h3>
+            </div>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Platform view selector">
+            <button type="button" class="seg-btn is-active" id="spec-btn-windows" role="tab" aria-selected="true" onclick="selectSpecTab('windows')">Offline Windows Install</button>
+            <button type="button" class="seg-btn" id="spec-btn-web" role="tab" aria-selected="false" onclick="selectSpecTab('web')">Web-App · Mac &amp; All OS</button>
+            <button type="button" class="seg-btn" id="spec-btn-sshs" role="tab" aria-selected="false" onclick="selectSpecTab('sshs')">SSHS GenMath Students</button>
+          </div>
+          <div id="spec-panel" style="margin-top: var(--space-lg);" role="tabpanel"></div>
+        </div>
+
+        <div class="tile span-5">
+          <span class="chip positive">Free Educator &amp; School Access</span>
+          <h3 class="tile-title" style="margin-top: var(--space-sm);">Registration &amp; 48-Hour Delivery</h3>
+          <p class="tile-subtitle">
+            Educators and department coordinators receive verified installer links and web-app credentials by email within 48 hours of sign-up.
+          </p>
+          <ul class="feature-list">
+            <li>
+              <i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
+              <span><strong>DO.15s2026 ready:</strong> SF9 Trimester Mastersheets, MPS reports, and Bloom's item statistics.</span>
+            </li>
+            <li>
+              <i data-lucide="laptop" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
+              <span><strong>Zero-barrier access:</strong> offline-first Windows build plus a browser app for macOS, Linux, and tablets.</span>
+            </li>
+            <li>
+              <i data-lucide="shield-check" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
+              <span><strong>Signatory workflow:</strong> ready for Subject Teacher, Department Head, and School Principal IV endorsement.</span>
+            </li>
+          </ul>
+          <div style="margin-top: var(--space-lg);">
+            <a href="#signup" class="link-more">Request free account activation</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= APP LAUNCHER ============================= -->
+  <section class="band" id="apps">
+    <div class="container">
+      <div class="headline-stack">
+        <p class="eyebrow">Sign Up · Free Edtech Apps</p>
+        <h2>One account. Useful tools. Each with its own home.</h2>
+        <p class="lede">
+          Every app below is live on its own subdomain. Open it directly, or request free access and we'll provision your account within 48 hours.
+        </p>
+      </div>
+
+      <div class="app-grid reveal">
+        <!-- ClassRecord -->
+        <a class="app-card" href="https://classrecord.explainexplore.com">
+          <div class="app-card-head">
+            <div class="app-icon"><i data-lucide="clipboard-list" width="24" height="24" aria-hidden="true"></i></div>
+            <div>
+              <h3>ClassRecord</h3>
+              <div class="app-url">classrecord.explainexplore.com</div>
+            </div>
+          </div>
+          <p>
+            DO.15s2026 grading engine with SF9 mastersheets, weighted score computation, Bloom's item analysis, and signatory endorsement exports.
+          </p>
+          <span class="app-cta">Open ClassRecord</span>
+        </a>
+
+        <!-- Math@11 -->
+        <a class="app-card" href="https://generalmath11.explainexplore.com">
+          <div class="app-card-head">
+            <div class="app-icon green"><i data-lucide="sigma" width="24" height="24" aria-hidden="true"></i></div>
+            <div>
+              <h3>Math@11</h3>
+              <div class="app-url">generalmath11.explainexplore.com</div>
+            </div>
+          </div>
+          <p>
+            Grade 11 General Mathematics learning aid — offline PWA, 100+ Term 2 item bank, in-app LAS viewer, and worked solutions on every practice item.
+          </p>
+          <span class="app-cta">Open Math@11</span>
+        </a>
+
+        <!-- TestChecker -->
+        <a class="app-card" href="https://testchecker.explainexplore.com">
+          <div class="app-card-head">
+            <div class="app-icon orange"><i data-lucide="check-square" width="24" height="24" aria-hidden="true"></i></div>
+            <div>
+              <h3>TestChecker</h3>
+              <div class="app-url">testchecker.explainexplore.com</div>
+            </div>
+          </div>
+          <p>
+            Scan and score answer sheets, export item analysis, and sync results straight into ClassRecord — no manual encoding.
+          </p>
+          <span class="app-cta">Open TestChecker</span>
+        </a>
+
+        <!-- NCPClassHub -->
+        <a class="app-card" href="#signup">
+          <div class="app-card-head">
+            <div class="app-icon purple"><i data-lucide="users" width="24" height="24" aria-hidden="true"></i></div>
+            <div>
+              <h3>NCPClassHub</h3>
+              <div class="app-url">Parent grade inquiry · by request</div>
+            </div>
+          </div>
+          <p>
+            Live parent inquiry portal for the Grade 11 - A***4 cohort at Molave VTS. Consolidates Term 1 and Term 2 standings in one shareable dossier.
+          </p>
+          <span class="app-cta">Request inquiry access</span>
+        </a>
+      </div>
+
+      <div class="notice info">
+        <i data-lucide="mail" width="18" height="18" aria-hidden="true" style="flex-shrink:0;"></i>
+        <span>
+          <strong>48-hour delivery:</strong> credentials and download links are sent to your registered email after verification. Use a school email address for fastest processing.
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= CLASSRECORD PREVIEW ============================= -->
+  <section class="band alt" id="classrecord">
+    <div class="container">
+      <div class="headline-stack">
+        <p class="eyebrow">Preview · ClassRecord</p>
+        <h2>Every quiz check feeds directly into skill mastery</h2>
+        <p class="lede">
+          Term 2 question banks link straight to your section roster — surfacing skill gaps across Piecewise Functions, Trigonometry, Probability, and Sampling without a single re-encode.
+        </p>
+      </div>
+
+      <div class="tile reveal">
+        <div class="tile-header">
+          <div>
+            <span class="chip positive">Grade 11 - A***4 · Molave VTS</span>
+            <h3 class="tile-title" style="margin-top: var(--space-sm);">Term 2 performance snapshot</h3>
+            <p class="tile-subtitle">
+              Sir Neljohn Class  · 31 active learners.
+            </p>
+          </div>
+          <a class="btn-secondary" href="https://classrecord.explainexplore.com">
+            Open full ClassRecord
+            <i data-lucide="arrow-up-right" width="16" height="16" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="stat-strip">
+          <div class="mini-stat">
+            <div class="k">GenMath Section Mean</div>
+            <div class="v">90.31</div>
+          </div>
+          <div class="mini-stat">
+            <div class="k">Honors Standing (90+)</div>
+            <div class="v">19 / 31</div>
+          </div>
+          <div class="mini-stat">
+            <div class="k">Term Exam MPS (Active 31)</div>
+            <div class="v">72.4%</div>
+          </div>
+        </div>
+
+        <div class="notice info">
+          <i data-lucide="info" width="18" height="18" aria-hidden="true" style="flex-shrink:0;"></i>
+          <span>
+            <strong>Intervention target:</strong> Mabisang Komunikasyon slipped from 88.4 to 80.0 in Term 2 and is flagged for Term 3. Effective Communication held at 89.4, keeping the EC/MK composite at 84.9.
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= MATH@11 PREVIEW ============================= -->
+  <section class="band" id="math11">
+    <div class="container">
+      <div class="headline-stack">
+        <p class="eyebrow">Preview · Math@11</p>
+        <h2>Installed like a native app. Built to survive zero signal.</h2>
+        <p class="lede">
+          Students open Generalmath11.explainexplore.com once, tap Add to Home Screen, and carry Term 2 practice banks, worked solutions, and PDF activity sheets in their pocket.
+        </p>
+      </div>
+
+      <div class="bento-grid reveal">
+        <div class="tile span-6">
+          <div class="tile-header">
+            <div>
+              <span class="chip">Term 2 Pacing · 10 Weeks</span>
+              <h3 class="tile-title" style="margin-top: var(--space-sm);">What ships with Math@11</h3>
+            </div>
+          </div>
+          <ul class="feature-list">
+            <li>
+              <i data-lucide="wifi-off" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
+              <span><strong>Offline-first service worker:</strong> <code>sw.js</code> pre-caches the core shell, weekly schedules, and practice banks.</span>
+            </li>
+            <li>
+              <i data-lucide="file-text" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
+              <span><strong>In-app PDF LAS viewer:</strong> bundled <code>pdf.min.js</code> renders worksheets inside the browser sandbox.</span>
+            </li>
+            <li>
+              <i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
+              <span><strong>Worked solutions on every item:</strong> step-by-step explanations at the moment of practice, not after grading.</span>
+            </li>
+            <li>
+              <i data-lucide="layers" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
+              <span><strong>Bloom-aligned item bank:</strong> 100+ EX, PR &amp; CK items mapped across Remember → Create.</span>
+            </li>
+          </ul>
+          <div style="margin-top: var(--space-lg);">
+            <a class="btn-primary" href="https://generalmath11.explainexplore.com">
+              Open Math@11
+              <i data-lucide="arrow-up-right" width="16" height="16" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="tile span-6">
+          <div class="tile-header">
+            <div>
+              <span class="chip secondary">Interactive Labs</span>
+              <h3 class="tile-title" style="margin-top: var(--space-sm);">Manipulate the math inside the lesson</h3>
+              <p class="tile-subtitle">Live geometric and statistical labs ship with the app — here's a taste.</p>
+            </div>
+          </div>
+          <div class="stat-strip" style="grid-template-columns: 1fr;">
+            <div class="mini-stat">
+              <div class="k">Lab 01 · T2W8–T2W9</div>
+              <div class="v" style="font-size: 1.0625rem; font-weight: 600; letter-spacing: var(--heading-tracking);">Normal Distribution &amp; Z-Score Explorer</div>
+              <p class="tile-subtitle" style="margin-top: var(--space-xs);">Convert raw scores into z-scores and visualize cumulative probability areas under the normal curve.</p>
+            </div>
+            <div class="mini-stat">
+              <div class="k">Lab 02 · T2W10</div>
+              <div class="v" style="font-size: 1.0625rem; font-weight: 600; letter-spacing: var(--heading-tracking);">Slovin's Sample Size &amp; Strata Planner</div>
+              <p class="tile-subtitle" style="margin-top: var(--space-xs);">Compute sample sizes with n = N ÷ (1 + Ne²) and allocate proportional SHS strata.</p>
+            </div>
+          </div>
+          <div class="notice positive">
+            <i data-lucide="smartphone" width="18" height="18" aria-hidden="true" style="flex-shrink:0;"></i>
+            <span>Both labs run offline once the PWA is installed — ideal for low-bandwidth classrooms.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= BLOG ============================= -->
+  <section class="band alt" id="blog">
+    <div class="container">
+      <div class="headline-stack">
+        <p class="eyebrow">Home · Articles &amp; Blog</p>
+        <h2>Notes from the classroom, the spreadsheet, and the staffroom</h2>
+        <p class="lede">
+          Practical write-ups on DO.15s2026 compliance, item analysis, offline PWA deployment, and the small workflow wins that keep teachers out of encoding overtime.
+        </p>
+      </div>
+
+      <div class="card-grid reveal">
+        <a class="app-card" href="/blog/do15s2026-sf9-to-mastersheet/">
+          <div>
+            <span class="chip">ClassRecord</span>
+            <h3 style="margin-top: var(--space-sm);">DO.15s2026 in practice: from SF9 to mastersheet without re-encoding</h3>
+            <p style="margin-top: var(--space-xs);">A walkthrough of the signatory workflow and the exact CSV template that survives the department head review.</p>
+          </div>
+          <span class="app-cta" style="--external: ' \203A';">Read article</span>
+        </a>
+
+        <a class="app-card" href="/blog/z-table-mistakes-grade-11/">
+          <div>
+            <span class="chip positive">Math@11</span>
+            <h3 style="margin-top: var(--space-sm);">Five z-table mistakes Grade 11 students keep making</h3>
+            <p style="margin-top: var(--space-xs);">Left tail vs right tail, the 0.5000 baseline, and why worked solutions matter more than the answer key.</p>
+          </div>
+          <span class="app-cta" style="--external: ' \203A';">Read article</span>
+        </a>
+
+        <a class="app-card" href="/blog/offline-pwa-no-signal/">
+          <div>
+            <span class="chip secondary">Deployment</span>
+            <h3 style="margin-top: var(--space-sm);">Shipping an offline PWA to a barangay with no signal</h3>
+            <p style="margin-top: var(--space-xs);">Service worker strategy, cache invalidation on slow connections, and the PDF viewer that made LAS packets usable on 2GB phones.</p>
+          </div>
+          <span class="app-cta" style="--external: ' \203A';">Read article</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= SIGN UP ============================= -->
+  <section class="band" id="signup">
+    <div class="container">
+      <div class="headline-stack">
+        <p class="eyebrow">Sign Up · Free Edtech Apps</p>
+        <h2>Request your free explainexplore.com account</h2>
+        <p class="lede">
+          Register once to unlock ClassRecord, Math@11, TestChecker, and the NCPClassHub inquiry portal. Accounts are provisioned by email within 48 hours.
+        </p>
+      </div>
+
+      <div class="tile reveal" style="max-width: 760px; margin-inline: auto;">
+        <form onsubmit="handleSignup(event)" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="signup-name">Full Name</label>
+              <input id="signup-name" class="input" type="text" placeholder="Juan Dela Cruz" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="signup-email">School Email</label>
+              <input id="signup-email" class="input" type="email" placeholder="teacher@school.edu.ph" autocomplete="email" required>
+              <span class="hint">School addresses are verified fastest.</span>
+            </div>
+          </div>
+
+          <div class="form-row" style="margin-top: var(--space-md);">
+            <div class="field">
+              <label for="signup-school">School / Division</label>
+              <input id="signup-school" class="input" type="text" placeholder="Molave Vocational Technical School" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="signup-role">Role</label>
+              <select id="signup-role" class="select">
+                <option>Subject Teacher</option>
+                <option>Department Head</option>
+                <option>School Principal</option>
+                <option>ICT Coordinator</option>
+                <option>Student / Parent</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="field" style="border:0; padding:0; margin-top: var(--space-md);">
+            <legend style="font-size:0.8125rem; font-weight:500; padding:0;">Apps Requested</legend>
+            <div class="checkbox-grid">
+              <label class="checkbox-item"><input type="checkbox" name="apps" value="ClassRecord" checked> ClassRecord</label>
+              <label class="checkbox-item"><input type="checkbox" name="apps" value="Math@11" checked> Math@11</label>
+              <label class="checkbox-item"><input type="checkbox" name="apps" value="TestChecker" checked> TestChecker</label>
+              <label class="checkbox-item"><input type="checkbox" name="apps" value="NCPClassHub"> NCPClassHub</label>
+            </div>
+          </fieldset>
+
+          <div style="margin-top: var(--space-lg); display:flex; align-items:center; gap: var(--space-md); flex-wrap:wrap;">
+            <button type="submit" class="btn-primary">Request free account</button>
+            <span class="tile-subtitle" style="margin:0;">48-hour email delivery · no credit card</span>
+          </div>
+
+          <div id="signup-status" class="notice positive" style="display:none;" role="status" aria-live="polite">
+            <i data-lucide="check-circle-2" width="18" height="18" aria-hidden="true" style="flex-shrink:0;"></i>
+            <span id="signup-status-text"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================= FOOTER ============================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="brand-group">
           <span class="brand-mark" aria-hidden="true">eE</span>
           <span class="brand-text">
             <span class="brand-name">techieTEACHER</span>
             <span class="brand-sub">explainexplore.com · #explainexplore</span>
           </span>
         </a>
-        <div class="nav-links">
-          <a href="#home" class="nav-link">Home</a>
-          <a href="#cies-app" class="nav-link">CIES App</a>
-          <a href="#ncpclasshub" class="nav-link">NCPClassHub</a>
-          <a href="#blog" class="nav-link">Blog</a>
-          <a href="#products" class="nav-link">Products</a>
-          <a href="#signup" class="nav-link is-cta">Sign Up Free</a>
-        </div>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- Hero Showcase -->
-    <section class="band">
-      <div class="container">
-        <div class="headline-stack is-hero">
-          <p class="eyebrow">explainexplore.com · techieTEACHER · #explainexplore</p>
-          <h1>ClassRecord | Math@11 Learning App | EdTech blogs</h1>
-          <p class="lede">
-            DO.15s2026 compliant grading, automated item analysis, and live parent grade inquiry for Grades 4–12 educators, SSHS General Mathematics students, and work station (school).
-          </p>
-          <div class="action-row">
-            <a href="#ncpclasshub" class="btn-primary">
-              <i data-lucide="layout-dashboard" width="16" height="16" aria-hidden="true"></i>
-              Open NCPClassHub (Grade 11 - A***4)
-            </a>
-            <a href="#cies-app" class="btn-secondary">Explore CIES App</a>
-            <a href="#signup" class="link-more">Free account (48-hour email delivery)</a>
-          </div>
-        </div>
-
-        <div class="kpi-grid reveal">
-          <div class="tile figure">
-            <div class="fig-label">DepEd Compliance</div>
-            <div class="value">Grades 4–12</div>
-            <div class="caption">DO 015, s. 2026 ClassRecordCIES v3.0.4</div>
-          </div>
-          <div class="tile figure">
-            <div class="fig-label">NCPClassHub Cohort</div>
-            <div class="value">31 <span class="unit">active</span></div>
-            <div class="caption">Grade 11 - A***4 · Molave VTS</div>
-          </div>
-          <div class="tile figure">
-            <div class="fig-label">GenMath Section Mean</div>
-            <div class="value">90.31</div>
-            <div class="caption">#1 across A***4, A***5 &amp; T*****2</div>
-          </div>
-          <div class="tile figure">
-            <div class="fig-label">Account Provisioning</div>
-            <div class="value">48 <span class="unit">hrs</span></div>
-            <div class="caption">Free email activation · Windows &amp; Mac</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CIES App Showcase -->
-    <section class="band alt" id="cies-app">
-      <div class="container">
-        <div class="headline-stack">
-          <p class="eyebrow">techieTEACHER CIES Ecosystem</p>
-          <h2>Built for classroom reality, offline or online</h2>
-          <p class="lede">
-            Mimicking the techieTEACHER CIES hub on sites.google.com/view/techieteacherph/cies-app, this homepage unifies desktop offline resilience with cross-platform web access and live student analytics.
-          </p>
-        </div>
-
-        <div class="bento-grid reveal">
-          <div class="tile span-7">
-            <div class="tile-header">
-              <div>
-                <span class="chip">Platform Architecture</span>
-                <h3 class="tile-title" style="margin-top: var(--space-sm);">Interactive Deployment &amp; Compliance Explorer</h3>
-              </div>
-            </div>
-            <div class="segmented" role="tablist" aria-label="Platform view selector">
-              <button type="button" class="seg-btn is-active" id="spec-btn-windows" onclick="selectSpecTab('windows')">Offline Windows Install</button>
-              <button type="button" class="seg-btn" id="spec-btn-web" onclick="selectSpecTab('web')">Online Web-App (Mac &amp; All OS)</button>
-              <button type="button" class="seg-btn" id="spec-btn-sshs" onclick="selectSpecTab('sshs')">SSHS General Math Students</button>
-            </div>
-            <div id="spec-panel" style="margin-top: var(--space-lg);">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-
-          <div class="tile span-5">
-            <span class="chip positive">Free Educator &amp; School Access</span>
-            <h3 class="tile-title" style="margin-top: var(--space-sm);">Registration &amp; 48-Hour Delivery</h3>
-            <p class="tile-subtitle">
-              Educators and department coordinators receive verified ClassRecordCIES v3.0.4 installer links and web-app credentials directly by email within 48 hours of sign-up.
-            </p>
-            <ul class="feature-list">
-              <li>
-                <i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
-                <span><strong>DO.15s2026 Ready:</strong> Automates SF9 Trimester Mastersheets, MPS reports, and Bloom's item statistics.</span>
-              </li>
-              <li>
-                <i data-lucide="laptop" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
-                <span><strong>Zero-Barrier Access:</strong> Offline-first Windows build plus browser-based web-app for macOS, Linux, and tablets.</span>
-              </li>
-              <li>
-                <i data-lucide="shield-check" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
-                <span><strong>Signatory Workflow:</strong> Ready for Subject Teacher, Department Head, and School Principal IV endorsement.</span>
-              </li>
-            </ul>
-            <div style="margin-top: var(--space-lg);">
-              <a href="#signup" class="link-more">Request free account activation</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- NCPClassHub Live Class Hub -->
-    <section class="band" id="ncpclasshub">
-      <div class="container">
-        <div class="headline-stack">
-          <p class="eyebrow">NCPClassHub · Live Class Hub</p>
-          <h2>Grade 11 - A***4 Performance &amp; Parent Portal</h2>
-          <p class="lede">
-            work station (school) · Adviser: Neljohn C. Parojinog, Teacher VI · Consolidated Term 1 &amp; Term 2 performance across 31 active learners (excluding inactive record , ).
-          </p>
-        </div>
-
-        <!-- 4 Active-Class Summary Figures -->
-        <div class="kpi-grid reveal" id="active-kpi-grid">
-          <div class="tile figure">
-            <div class="fig-label">Active Weighted Average</div>
-            <div class="value" id="kpi-wgt-avg">89.3 <span class="unit">→ 90.0</span></div>
-            <div class="caption">31 active students · Term 1 to Term 2</div>
-          </div>
-          <div class="tile figure">
-            <div class="fig-label">Honors Standing (90+)</div>
-            <div class="value" id="kpi-honors">19 <span class="unit">/ 31</span></div>
-            <div class="caption" id="kpi-honors-cap">61.3% in T2 (up from 14/31 in T1)</div>
-          </div>
-          <div class="tile figure">
-            <div class="fig-label">GenMath TE MPS (Active 31)</div>
-            <div class="value" id="kpi-mps">53.6% <span class="unit">→ 72.4%</span></div>
-            <div class="caption" id="kpi-mps-cap">Pass rate surged 3.2% → 58.1% (18/31)</div>
-          </div>
-          <div class="tile figure">
-            <div class="fig-label">Priority Flagged Subject</div>
-            <div class="value">80.0 <span class="unit">T2</span></div>
-            <div class="caption">Mabisang Komunikasyon (down from 88.4)</div>
-          </div>
-        </div>
-
-        <!-- Charts & Analytics Bento -->
-        <div class="bento-grid reveal" style="margin-top: var(--space-lg);">
-          <!-- Subject Performance: Core vs Single-Term Electives -->
-          <div class="tile span-7">
-            <div class="tile-header">
-              <div>
-                <h3 class="tile-title">Term 1 vs Term 2 Subject Means (31 Active Students)</h3>
-                <p class="tile-subtitle">
-                  Core subjects (including EC/MK composite of Effective Communication and Mabisang Komunikasyon) alongside Single-Term Electives (Philosophy T1 vs PPG T2).
-                </p>
-              </div>
-              <div class="segmented" role="group" aria-label="Subject group filter">
-                <button type="button" class="seg-btn is-active" id="subj-filter-all" onclick="setSubjectChartMode('all')">All Subjects</button>
-                <button type="button" class="seg-btn" id="subj-filter-core" onclick="setSubjectChartMode('core')">Core Only</button>
-                <button type="button" class="seg-btn" id="subj-filter-elective" onclick="setSubjectChartMode('elective')">Electives</button>
-              </div>
-            </div>
-            <div class="chart-box">
-              <canvas id="subjectChart" aria-label="Term 1 and Term 2 subject means chart"></canvas>
-            </div>
-            <div class="notice info" style="margin-top: var(--space-md);">
-              <i data-lucide="info" width="18" height="18" aria-hidden="true" style="flex-shrink:0;"></i>
-              <span>
-                <strong>EC/MK Composite Note:</strong> Effective Communication (T1 88.9 → T2 89.4) and Mabisang Komunikasyon (T1 88.4 → T2 80.0) combine equally (WGT 1 + 1 = 2) into EC/MK (T1 88.8 → T2 84.9). Mabisang Komunikasyon T2 is the primary intervention target ahead of Term 3.
-              </span>
-            </div>
-          </div>
-
-          <!-- Cross-Section General Mathematics Comparison -->
-          <div class="tile span-5">
-            <div class="tile-header">
-              <div>
-                <span class="chip positive">All Terms · 3 Sections</span>
-                <h3 class="tile-title" style="margin-top: var(--space-xs);">General Mathematics Cross-Section Comparison</h3>
-                <p class="tile-subtitle">Official Term 2 Grade Distribution report across 93 learners.</p>
-              </div>
-            </div>
-            <div class="chart-box compact">
-              <canvas id="crossSectionChart" aria-label="General Mathematics cross-section comparison chart"></canvas>
-            </div>
-            <div class="table-wrap" style="margin-top: var(--space-md);">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Section</th>
-                    <th class="num">N</th>
-                    <th class="num">Mean</th>
-                    <th class="num">Range</th>
-                    <th class="num">Pass Rate</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Grade 11 - A***4</strong></td>
-                    <td class="num">32</td>
-                    <td class="num"><strong>90.31</strong></td>
-                    <td class="num">74–94</td>
-                    <td class="num">96.9%</td>
-                  </tr>
-                  <tr>
-                    <td>Grade 11 - A***5</td>
-                    <td class="num">32</td>
-                    <td class="num">85.50</td>
-                    <td class="num">80–93</td>
-                    <td class="num">100.0%</td>
-                  </tr>
-                  <tr>
-                    <td>Grade 11 - T*****2</td>
-                    <td class="num">29</td>
-                    <td class="num">83.66</td>
-                    <td class="num">60–91</td>
-                    <td class="num">96.6%</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="tile-subtitle" style="margin-top: var(--space-sm);">
-              A***4 holds 25 Advancing (90–100) and 6 Benchmarking (80–89) learners; the single Developing (74) mark belongs to inactive student  (all 31 active learners passed at 83–94).
-            </p>
-          </div>
-
-          <!-- General Mathematics Exam Progress & Bloom's Taxonomy -->
-          <div class="tile span-12">
-            <div class="tile-header">
-              <div>
-                <span class="chip">General Mathematics · 60-Item Term Exam</span>
-                <h3 class="tile-title" style="margin-top: var(--space-xs);">Term 1 to Term 2 Exam Progress &amp; Bloom's Taxonomy Diagnostics</h3>
-                <p class="tile-subtitle">
-                  Whole-class MPS rose from 54.01% (Mean 32.41, SD 6.26) in Term 1 to 70.16% (Mean 42.09, SD 10.87) in Term 2—and to 72.42% (Mean 43.45/60) across the 31 active students.
-                </p>
-              </div>
-              <div class="segmented" role="group" aria-label="Exam diagnostic view">
-                <button type="button" class="seg-btn is-active" id="exam-tab-blooms" onclick="setExamView('blooms')">Bloom's Taxonomy (T2)</button>
-                <button type="button" class="seg-btn" id="exam-tab-items" onclick="setExamView('items')">Flagged Items (T1 vs T2)</button>
-              </div>
-            </div>
-
-            <div id="exam-view-blooms" class="bento-grid" style="margin-top: var(--space-sm);">
-              <div class="span-7">
-                <div class="chart-box compact">
-                  <canvas id="bloomsChart" aria-label="Term 2 Bloom's Taxonomy accuracy chart"></canvas>
-                </div>
-              </div>
-              <div class="span-5">
-                <div class="table-wrap">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Bloom's Level</th>
-                        <th class="num">Items</th>
-                        <th class="num">Share</th>
-                        <th class="num">Accuracy</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>Understanding</td>
-                        <td class="num">9</td>
-                        <td class="num">15.0%</td>
-                        <td class="num"><span class="chip positive">78.1%</span></td>
-                      </tr>
-                      <tr>
-                        <td>Evaluating</td>
-                        <td class="num">4</td>
-                        <td class="num">6.7%</td>
-                        <td class="num"><span class="chip positive">76.6%</span></td>
-                      </tr>
-                      <tr>
-                        <td>Analyzing</td>
-                        <td class="num">6</td>
-                        <td class="num">10.0%</td>
-                        <td class="num"><span class="chip positive">75.5%</span></td>
-                      </tr>
-                      <tr>
-                        <td>Remembering</td>
-                        <td class="num">12</td>
-                        <td class="num">20.0%</td>
-                        <td class="num"><span class="chip positive">75.5%</span></td>
-                      </tr>
-                      <tr>
-                        <td><strong>Applying</strong></td>
-                        <td class="num"><strong>29</strong></td>
-                        <td class="num"><strong>48.3%</strong></td>
-                        <td class="num"><span class="chip warning">63.5%</span></td>
-                      </tr>
-                      <tr>
-                        <td><strong>Whole Class Total</strong></td>
-                        <td class="num"><strong>60</strong></td>
-                        <td class="num"><strong>100%</strong></td>
-                        <td class="num"><strong>70.2%</strong></td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-
-            <div id="exam-view-items" class="is-hidden" style="margin-top: var(--space-sm);">
-              <div class="card-grid">
-                <div class="advice-card" style="background: var(--background);">
-                  <span class="chip positive">Term 1 Item Health: 60 / 60 DF Good</span>
-                  <h4>Balanced Difficulty, 7 Flawed DX Items</h4>
-                  <p>
-                    All 60 Term 1 items landed in the 20–90% Difficulty Index band (2 Difficult: #21 at 34.4%, #32 at 37.5%; 2 Easy: #43, #56 at 75.0%). Seven items (#1, #2, #15, #29, #43, #47, #49) showed negative Discrimination Index (DX −0.11 to −0.22) and were revised for Term 2.
-                  </p>
-                </div>
-                <div class="advice-card" style="background: var(--background);">
-                  <span class="chip warning">Term 2 Item Health: 41 / 60 Good · 19 Review</span>
-                  <h4>Applying Bottleneck &amp; Extreme Items</h4>
-                  <p>
-                    41 of 60 items performed within DF 20–90%, with strong discrimination up to DX 0.78 (#2, #32). Nineteen items need revision: 11 Too Easy (&gt;90% DF) and 8 Too Difficult (0–6.3% DF: #25, #27, #28, #43, #46, #50, #52, #60), plus negative DX on #18 (−0.33) and #43 (−0.11).
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Parent Grade Inquiry Portal -->
-        <div class="inquiry-portal reveal" id="parent-portal" style="margin-top: var(--space-xl);">
-          <div class="tile-header">
-            <div>
-              <span class="chip">Parent Grade Inquiry Portal · DO 015, s. 2026</span>
-              <h3 class="tile-title" style="margin-top: var(--space-xs);">Look Up Individual Learner Report</h3>
-              <p class="tile-subtitle">
-                Enter the learner's access code using the format <strong>LASTNAMEbirthdatemmddyyyy</strong> (for example, <strong>CRUZ03242010</strong>). Core Subjects (including EC/MK), Single-Term Electives, General Mathematics exam progress, and Term 3 advice cards will unlock below.
-              </p>
-            </div>
-          </div>
-
-          <form onsubmit="handleInquirySubmit(event)" class="form-row">
-            <div class="field">
-              <label for="access-code-input">Access Code (LASTNAMEbirthdatemmddyyyy)</label>
-              <input
-                type="text"
-                id="access-code-input"
-                class="input"
-                autocomplete="off"
-                placeholder="e.g., CRUZ03242010"
-              >
-            </div>
-            <button type="submit" class="btn-primary">
-              <i data-lucide="key-round" width="16" height="16" aria-hidden="true"></i>
-              Unlock Student Report
-            </button>
-            <button type="button" class="btn-secondary" onclick="clearInquiry()">Lock / Clear</button>
-          </form>
-
-          <div style="display:flex; align-items:center; gap:var(--space-sm); flex-wrap:wrap; margin-top:var(--space-md);">
-            <span class="muted" style="font-size:0.8125rem;">Quick demo codes:</span>
-            <button type="button" class="chip-btn" onclick="tryCode('YU07032010')">YUN07032010</button>
-            <button type="button" class="chip-btn" onclick="tryCode('ROB09242010')">ROB09242010</button>
-            <button type="button" class="chip-btn" onclick="tryCode('DI04302010')">DIN04302010</button>
-            <button type="button" class="chip-btn" onclick="tryCode('ZON09082010')">ZON09082010</button>
-            <button type="button" class="chip-btn" onclick="tryCode('BAS10172010')">BAS10172010</button>
-          </div>
-
-          <div id="inquiry-feedback"></div>
-
-          <div id="inquiry-empty" class="empty-state">
-            <i data-lucide="lock" width="28" height="28" style="color:var(--primary);" aria-hidden="true"></i>
-            <h4 style="margin:var(--space-sm) 0 0; font-family:var(--font-headline); font-size:1.125rem;">Portal Locked for Learner Privacy</h4>
-            <p>
-              Enter a Grade 11 - A***4 student's LASTNAME + 8-digit birthdate (mmddyyyy) above to view Core Subjects, Single-Term Electives, General Mathematics TE1 vs TE2 progress, and tailored Term 3 advice cards.
-            </p>
-          </div>
-
-          <div id="inquiry-result" class="is-hidden"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Blog & Field Notes -->
-    <section class="band alt" id="blog">
-      <div class="container">
-        <div class="headline-stack">
-          <p class="eyebrow">Blog · #explainexplore Field Notes</p>
-          <h2>Insights from SY 2026–2027 Assessment Data</h2>
-          <p class="lede">
-            Practical classroom takeaways documented by techieTEACHER on DepEd Order No. 015, s. 2026 grading, composite language tracking, and item-level remediation.
-          </p>
-        </div>
-<div class="card">
-  <img src="gmlogo.png" alt="Math@11 Logo">
-  <h3>MATH@11 Book Ecosystem</h3>
-  <p>Access offline-first lesson packets, activity sheets, and ClassRecord management.</p>
-  <a href="https://Generalmath11.explainexplore.com" class="btn">Launch Math@11</a>
-</div>
-        <div class="card-grid reveal">
-          <article class="tile is-clickable">
-            <span class="chip warning">Language Diagnostics</span>
-            <h3 class="tile-title" style="margin-top: var(--space-sm);">Why Mabisang Komunikasyon Dropped in Term 2—and How EC/MK Exposes It</h3>
-            <p class="tile-subtitle">
-              Effective Communication climbed slightly (88.9 → 89.4), yet Mabisang Komunikasyon fell 8.4 points (88.4 → 80.0), pulling the EC/MK composite down across A***4.
-            </p>
-            <button type="button" class="link-more" onclick="toggleDrawer('blog-1', this)">Read summary</button>
-            <div id="blog-1" class="drawer-content is-hidden">
-              In the SF9 Trimester Mastersheet, EC/MK carries Weight 2 by averaging Effective Communication (WGT 1) and Mabisang Komunikasyon (WGT 1). Separating the two components in NCPClassHub ensures parents see that Filipino academic communication—not English—accounted for the Term 2 dip, enabling targeted Term 3 writing and oral workshops.
-            </div>
-          </article>
-
-          <article class="tile is-clickable">
-            <span class="chip">General Mathematics</span>
-            <h3 class="tile-title" style="margin-top: var(--space-sm);">From 53.6% to 72.4% MPS: Using Bloom's Item Analysis Between Terms</h3>
-            <p class="tile-subtitle">
-              After revising 7 negative-DX items from Term 1, active learners gained +11.29 points on the 60-item exam, though Applying items (63.5%) still trail Understanding (78.1%).
-            </p>
-            <button type="button" class="link-more" onclick="toggleDrawer('blog-2', this)">Read summary</button>
-            <div id="blog-2" class="drawer-content is-hidden">
-              Only 1 of 31 active students reached 75% on the Term 1 TE. By Term 2, 18 of 31 passed (58.1%). The Term 2 Bloom's breakdown reveals 29 of 60 items (48.3%) tested Applying skills at 63.5% accuracy, pinpointing multi-step problem application as the highest-leverage Term 3 review priority.
-            </div>
-          </article>
-
-          <article class="tile is-clickable">
-            <span class="chip positive">EdTech Workflow</span>
-            <h3 class="tile-title" style="margin-top: var(--space-sm);">Offline-First Windows + Cross-OS Web Sync for Zamboanga del Sur</h3>
-            <p class="tile-subtitle">
-              ClassRecordCIES v3.0.4 lets teachers encode scores offline in Molave classrooms and publish transparent parent-gated inquiry views online.
-            </p>
-            <button type="button" class="link-more" onclick="toggleDrawer('blog-3', this)">Read summary</button>
-            <div id="blog-3" class="drawer-content is-hidden">
-              By pairing an offline-first Windows installation with a lightweight web companion on explainexplore.com for Mac and mobile users, departments avoid connectivity bottlenecks during encoding while still giving parents and department heads verified DO 015, s. 2026 analytics.
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Products -->
-    <section class="band" id="products">
-      <div class="container">
-        <div class="headline-stack">
-          <p class="eyebrow">Products</p>
-          <h2>Tools in the techieTEACHER Suite</h2>
-          <p class="lede">
-            Designed for Grades 4–12 teachers, Senior High School Mathematics cohorts, and school department heads under DepEd Order No. 015, s. 2026.
-          </p>
-        </div>
-
-        <div class="card-grid reveal">
-          <div class="tile">
-            <span class="chip">Windows Desktop</span>
-            <h3 class="tile-title" style="margin-top: var(--space-sm);">ClassRecordCIES Offline-First Desktop</h3>
-            <p class="tile-subtitle">
-              Native offline Windows installation (ClassRecordCIES v3.0.4) for reliable grade computation, SF9 Trimester Mastersheets, MPS reports, and automated 60-item Bloom's Difficulty &amp; Discrimination analysis.
-            </p>
-            <ul class="feature-list">
-              <li><i data-lucide="check" width="16" height="16" class="feature-icon" aria-hidden="true"></i><span>Grades 4–12 &amp; SHS Trimester templates</span></li>
-              <li><i data-lucide="check" width="16" height="16" class="feature-icon" aria-hidden="true"></i><span>Zero-internet classroom operation</span></li>
-              <li><i data-lucide="check" width="16" height="16" class="feature-icon" aria-hidden="true"></i><span>Print-ready DepEd signatory blocks</span></li>
-            </ul>
-          </div>
-
-          <div class="tile">
-            <span class="chip positive">Mac · Linux · Chromebook · iPad</span>
-            <h3 class="tile-title" style="margin-top: var(--space-sm);">CIES Online Web-App</h3>
-            <p class="tile-subtitle">
-              Browser-native companion on explainexplore.com engineered for macOS and all modern operating systems, supporting SSHS General Math Students and cross-section reporting.
-            </p>
-            <ul class="feature-list">
-              <li><i data-lucide="check" width="16" height="16" class="feature-icon" aria-hidden="true"></i><span>Works natively on Mac &amp; mobile browsers</span></li>
-              <li><i data-lucide="check" width="16" height="16" class="feature-icon" aria-hidden="true"></i><span>Cross-section proficiency charts</span></li>
-              <li><i data-lucide="check" width="16" height="16" class="feature-icon" aria-hidden="true"></i><span>SSHS General Math item diagnostics</span></li>
-            </ul>
-          </div>
-
-          <div class="tile">
-            <span class="chip neutral">Class Portal</span>
-            <h3 class="tile-title" style="margin-top: var(--space-sm);">NCPClassHub Inquiry Module</h3>
-            <p class="tile-subtitle">
-              Parent-facing grade lookup powered by LASTNAMEbirthdatemmddyyyy codes, separating Core Subjects from Single-Term Electives with automated Term 3 guidance.
-            </p>
-            <ul class="feature-list">
-              <li><i data-lucide="check" width="16" height="16" class="feature-icon" aria-hidden="true"></i><span>Birthdate-gated individual report cards</span></li>
-              <li><i data-lucide="check" width="16" height="16" class="feature-icon" aria-hidden="true"></i><span>EC/MK composite + component transparency</span></li>
-              <li><i data-lucide="check" width="16" height="16" class="feature-icon" aria-hidden="true"></i><span>Data Privacy Act (RA 10173) aligned</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sign Up Free -->
-    <section class="band alt" id="signup">
-      <div class="container">
-        <div class="headline-stack">
-          <p class="eyebrow">Sign Up Free</p>
-          <h2>Request Your Free CIES &amp; #explainexplore Account</h2>
-          <p class="lede">
-            Free for Grades 4–12 teachers and SSHS General Math cohorts. Account credentials and Windows/Web onboarding instructions are delivered via email within 48 hours.
-          </p>
-        </div>
-
-        <div class="signup-grid reveal">
-          <div class="tile span-7">
-            <h3 class="tile-title">Free Account Registration</h3>
-            <p class="tile-subtitle">Submit your school details below to generate your verified 48-hour delivery request.</p>
-
-            <form id="signup-form" onsubmit="handleSignupSubmit(event)" style="margin-top: var(--space-lg); display:grid; gap:var(--space-md);">
-              <div class="form-row">
-                <div class="field">
-                  <label for="su-name">Teacher / Coordinator Full Name</label>
-                  <input type="text" id="su-name" class="input" placeholder="e.g., John Calosi" required>
-                </div>
-                <div class="field">
-                  <label for="su-email">DepEd or Institutional Email</label>
-                  <input type="email" id="su-email" class="input" placeholder="name@deped.gov.ph" required>
-                </div>
-              </div>
-
-              <div class="form-row">
-                <div class="field">
-                  <label for="su-school">School &amp; District</label>
-                  <input type="text" id="su-school" class="input" placeholder="e.g., work station (school)" required>
-                </div>
-                <div class="field">
-                  <label for="su-grade">Grade Level / Cohort</label>
-                  <select id="su-grade" class="select">
-                    <option value="Grades 11-12 (SHS / SSHS General Math)">Grades 11–12 (SHS / SSHS General Math)</option>
-                    <option value="Grades 7-10 (Junior High School)">Grades 7–10 (Junior High School)</option>
-                    <option value="Grades 4-6 (Elementary)">Grades 4–6 (Elementary)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="su-platform">Preferred Deployment</label>
-                <select id="su-platform" class="select">
-                  <option value="Offline-first Windows Install + Online Web-App">Offline-first Windows Install + Online Web-App</option>
-                  <option value="Online Web-App Only (Mac / Chromebook / All OS)">Online Web-App Only (Mac / Chromebook / All OS)</option>
-                </select>
-              </div>
-
-              <div style="display:flex; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
-                <button type="submit" class="btn-primary">Submit Free Registration</button>
-                <button type="button" class="btn-secondary" onclick="resetSignupForm()">Reset Form</button>
-              </div>
-            </form>
-
-            <div id="signup-status"></div>
-          </div>
-
-          <div class="tile span-5">
-            <span class="chip positive">48-Hour Email Delivery</span>
-            <h3 class="tile-title" style="margin-top: var(--space-sm);">What Arrives in Your Inbox</h3>
-            <ul class="feature-list">
-              <li>
-                <i data-lucide="mail-check" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
-                <span><strong>Account Activation within 48 Hours:</strong> Verified educator access key sent directly to your registered email.</span>
-              </li>
-              <li>
-                <i data-lucide="hard-drive-download" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
-                <span><strong>Offline Windows Package:</strong> ClassRecordCIES v3.0.4 installer for zero-connectivity grading.</span>
-              </li>
-              <li>
-                <i data-lucide="globe" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
-                <span><strong>Mac &amp; Cross-OS Web Access:</strong> Direct login instructions for the online web-app and SSHS General Math module.</span>
-              </li>
-              <li>
-                <i data-lucide="users" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
-                <span><strong>NCPClassHub Setup Guide:</strong> Steps to publish parent-gated LASTNAMEmmddyyyy grade portals safely.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer & Compliance -->
-  <footer class="site-footer" id="compliance">
-    <div class="container">
-      <div class="footer-top">
-        <div>
-          <strong style="font-family:var(--font-headline); font-size:1rem;">techieTEACHER · #explainexplore · explainexplore.com</strong>
-          <p class="muted" style="margin: var(--space-xs) 0 0; font-size:0.8125rem; max-width:68ch;">
-            Grade 11 - A***4 Hub · work station (school),  · SY 2026–2027 · Teacher VI: Sir Neljohn 
-          </p>
-          <p class="muted" style="margin: var(--space-xs) 0 0; font-size:0.75rem;">
-            Sources: ClassRecordCIES v3.0 / v3.0.4 (DO 015, s. 2026 Compliant), Term 1 &amp; Term 2 General Mathematics MPS &amp; Item Analysis Reports, Cross-Section Grade Distribution (A***4, A***5, T*****2), and Consolidated SF9 Trimester Mastersheet.
-          </p>
-        </div>
-        <div class="footer-links" role="group" aria-label="Legal and compliance policies">
-          <button type="button" class="footer-btn" onclick="togglePolicy('terms')">Terms and Conditions</button>
-          <button type="button" class="footer-btn" onclick="togglePolicy('privacy')">Privacy Policy</button>
-          <button type="button" class="footer-btn" onclick="togglePolicy('dpa')">Data Privacy Act</button>
-        </div>
+        <p>
+          Classroom-grade edtech for DepEd educators and SSHS General Mathematics learners. Built by a teacher, for teachers.
+        </p>
       </div>
 
-      <div id="policy-drawer" class="tile is-hidden" style="margin-top: var(--space-md);">
-        <!-- Populated by JS -->
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#cies">CIES ecosystem</a></li>
+            <li><a href="#apps">App suite</a></li>
+            <li><a href="/blog/">Articles &amp; blog</a></li>
+            <li><a href="#signup">Sign up free</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Apps</h4>
+          <ul>
+            <li><a class="ext" href="https://classrecord.explainexplore.com">ClassRecord</a></li>
+            <li><a class="ext" href="https://generalmath11.explainexplore.com">Math@11</a></li>
+            <li><a class="ext" href="https://testchecker.explainexplore.com">TestChecker</a></li>
+            <li><a href="#signup">NCPClassHub inquiry</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/privacy.html">Privacy policy</a></li>
+            <li><a href="/terms.html">Terms of use</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
       </div>
     </div>
-  </footer>
 
-  <api-shim></api-shim>
-  <script>
-    // =========================================================================
-    // 1. VERIFIED SOURCE DATA — Grade 11 - A***4 (31 Active Students)
-    //    Excluded from active T1-T2 cohort summary: #28 , 
-    // =========================================================================
-    const ACTIVE_STUDENTS = [
-      { no: 1, last: `ADLAON`, first: `VINCE KENNETH`, middle: `QT`, dob: `07032010`, ec: [88, 90], mk: [86, 76], ecmk: [87, 83], gm: [85, 90], gs: [89, 90], lcs: [88, 91], pklp: [90, 94], phil: 89, ppg: 82, wgt: [88, 89], te1: 31, te2: 48 },
-      { no: 2, last: `BERMEJO`, first: `JAN KARL`, middle: ``, dob: `01172009`, ec: [86, 87], mk: [86, 76], ecmk: [86, 82], gm: [84, 91], gs: [85, 89], lcs: [87, 89], pklp: [90, 94], phil: 90, ppg: 85, wgt: [87, 89], te1: 20, te2: 43 },
-      { no: 3, last: `LLOPEZ`, first: `DAVID GABRIEL`, middle: `E`, dob: `09222009`, ec: [88, 86], mk: [86, 76], ecmk: [87, 81], gm: [88, 89], gs: [95, 94], lcs: [91, 91], pklp: [89, 92], phil: 90, ppg: 85, wgt: [90, 90], te1: 20, te2: 44 },
-      { no: 4, last: `MACMOD`, first: `AHSAN`, middle: `A`, dob: `03262010`, ec: [87, 88], mk: [86, 75], ecmk: [87, 82], gm: [86, 88], gs: [90, 91], lcs: [87, 88], pklp: [90, 93], phil: 87, ppg: 84, wgt: [88, 88], te1: 29, te2: 46 },
-      { no: 5, last: `MAGBANUA`, first: `JOHN VERGEL`, middle: `L`, dob: `01182010`, ec: [92, 93], mk: [90, 82], ecmk: [91, 88], gm: [86, 93], gs: [95, 93], lcs: [90, 92], pklp: [91, 94], phil: 97, ppg: 90, wgt: [92, 93], te1: 31, te2: 51 },
-      { no: 6, last: `ORTE`, first: `SAMUEL III`, middle: `R`, dob: `06292010`, ec: [87, 89], mk: [87, 78], ecmk: [87, 84], gm: [85, 93], gs: [90, 91], lcs: [87, 86], pklp: [90, 93], phil: 92, ppg: 86, wgt: [89, 90], te1: 22, te2: 40 },
-      { no: 7, last: `SEVILLE`, first: `JAZEN`, middle: `D`, dob: `11012010`, ec: [88, 86], mk: [87, 77], ecmk: [88, 82], gm: [85, 90], gs: [90, 92], lcs: [85, 87], pklp: [91, 94], phil: 88, ppg: 81, wgt: [88, 89], te1: 36, te2: 46 },
-      { no: 8, last: `YABO`, first: `VINCENT KYLE`, middle: `L`, dob: `10222010`, ec: [91, 93], mk: [90, 85], ecmk: [91, 89], gm: [87, 92], gs: [90, 92], lcs: [92, 92], pklp: [91, 91], phil: 91, ppg: 86, wgt: [90, 91], te1: 34, te2: 47 },
-      { no: 9, last: `ACOSTA`, first: `AMBER TEFFAMAE`, middle: `O`, dob: `12312009`, ec: [88, 88], mk: [88, 77], ecmk: [88, 83], gm: [89, 93], gs: [88, 92], lcs: [87, 88], pklp: [92, 90], phil: 89, ppg: 83, wgt: [89, 89], te1: 32, te2: 50 },
-      { no: 10, last: `ALISER`, first: `STACY MARIAE`, middle: `PA`, dob: `08212010`, ec: [91, 94], mk: [90, 81], ecmk: [91, 88], gm: [87, 90], gs: [93, 95], lcs: [92, 94], pklp: [92, 93], phil: 94, ppg: 89, wgt: [92, 92], te1: 32, te2: 39 },
-      { no: 11, last: `BACACAO`, first: `ALEIA`, middle: `ET`, dob: `08112010`, ec: [89, 87], mk: [87, 75], ecmk: [88, 81], gm: [90, 93], gs: [90, 92], lcs: [87, 88], pklp: [89, 91], phil: 90, ppg: 81, wgt: [89, 89], te1: 40, te2: 50 },
-      { no: 12, last: `BALUCOS`, first: `AVRIEL ROSE`, middle: `NA`, dob: `04102010`, ec: [86, 87], mk: [88, 80], ecmk: [87, 84], gm: [84, 89], gs: [78, 82], lcs: [87, 87], pklp: [90, 93], phil: 89, ppg: 80, wgt: [86, 87], te1: 27, te2: 33 },
-      { no: 13, last: `BAÑAS`, first: `RHEA LOURINE`, middle: `M`, dob: `10272010`, ec: [90, 93], mk: [89, 80], ecmk: [90, 87], gm: [84, 92], gs: [91, 92], lcs: [88, 92], pklp: [90, 94], phil: 92, ppg: 90, wgt: [89, 91], te1: 32, te2: 45 },
-      { no: 14, last: `CALIAO`, first: `KRISTY LEE`, middle: `C`, dob: `12122009`, ec: [89, 88], mk: [88, 81], ecmk: [89, 85], gm: [84, 92], gs: [93, 91], lcs: [89, 92], pklp: [90, 93], phil: 91, ppg: 90, wgt: [89, 91], te1: 33, te2: 50 },
-      { no: 15, last: `CAMIGUING`, first: `ALTHEA KITH`, middle: `M`, dob: `10162010`, ec: [88, 86], mk: [87, 76], ecmk: [88, 81], gm: [85, 91], gs: [91, 90], lcs: [88, 89], pklp: [93, 94], phil: 89, ppg: 82, wgt: [89, 89], te1: 28, te2: 49 },
-      { no: 16, last: `CASAS`, first: `PRECIOUS LARA`, middle: `B`, dob: `03302010`, ec: [87, 90], mk: [87, 80], ecmk: [87, 85], gm: [89, 90], gs: [90, 92], lcs: [91, 92], pklp: [91, 93], phil: 92, ppg: 87, wgt: [90, 91], te1: 37, te2: 44 },
-      { no: 17, last: `DELA CERNA`, first: `ARVENA MARIE`, middle: ``, dob: `09242010`, ec: [89, 90], mk: [87, 86], ecmk: [88, 88], gm: [88, 93], gs: [94, 95], lcs: [89, 90], pklp: [91, 91], phil: 91, ppg: 82, wgt: [90, 91], te1: 38, te2: 46 },
-      { no: 18, last: `DIAN`, first: `SHAIRA`, middle: `J`, dob: `03302010`, ec: [92, 94], mk: [91, 88], ecmk: [92, 91], gm: [89, 91], gs: [96, 96], lcs: [91, 92], pklp: [92, 94], phil: 93, ppg: 90, wgt: [92, 93], te1: 32, te2: 44 },
-      { no: 19, last: `DIZON`, first: `ATHENA MARIE`, middle: `CA`, dob: `09082010`, ec: [86, 84], mk: [87, 75], ecmk: [87, 80], gm: [81, 83], gs: [78, 82], lcs: [86, 87], pklp: [87, 90], phil: 80, ppg: 78, wgt: [83, 83], te1: 16, te2: 20 },
-      { no: 20, last: `EMBUSCADO`, first: `AUDREY NICOLE`, middle: `V`, dob: `11022009`, ec: [90, 91], mk: [91, 80], ecmk: [91, 86], gm: [84, 93], gs: [90, 91], lcs: [90, 93], pklp: [93, 94], phil: 92, ppg: 87, wgt: [90, 91], te1: 31, te2: 45 },
-      { no: 21, last: `JOROLAN`, first: `ZYRIELANNE`, middle: `N`, dob: `03222010`, ec: [89, 90], mk: [89, 81], ecmk: [89, 86], gm: [87, 91], gs: [91, 91], lcs: [92, 92], pklp: [89, 92], phil: 92, ppg: 90, wgt: [90, 91], te1: 34, te2: 44 },
-      { no: 22, last: `MAGHANOY`, first: `LAIKA`, middle: `M`, dob: `01182010`, ec: [89, 90], mk: [90, 83], ecmk: [90, 87], gm: [88, 94], gs: [95, 93], lcs: [89, 93], pklp: [92, 93], phil: 92, ppg: 85, wgt: [91, 92], te1: 34, te2: 49 },
-      { no: 23, last: `MANAYAN`, first: `GREMAILA`, middle: `S`, dob: `09112010`, ec: [88, 89], mk: [88, 80], ecmk: [88, 85], gm: [85, 92], gs: [87, 88], lcs: [87, 90], pklp: [89, 94], phil: 88, ppg: 81, wgt: [87, 89], te1: 31, te2: 49 },
-      { no: 24, last: `MOLEJON`, first: `ELLEN MAE`, middle: `A`, dob: `05172010`, ec: [87, 86], mk: [87, 77], ecmk: [87, 82], gm: [89, 91], gs: [91, 92], lcs: [87, 91], pklp: [87, 90], phil: 88, ppg: 85, wgt: [88, 89], te1: 40, te2: 47 },
-      { no: 25, last: `PACULBA`, first: `JHONAH JANE`, middle: `B`, dob: `12292009`, ec: [91, 94], mk: [90, 84], ecmk: [91, 89], gm: [89, 87], gs: [92, 92], lcs: [94, 94], pklp: [94, 93], phil: 93, ppg: 88, wgt: [92, 91], te1: 38, te2: 23 },
-      { no: 26, last: `PRIETO`, first: `ALLYSSA JESHELLE`, middle: `D`, dob: `09272010`, ec: [92, 93], mk: [91, 88], ecmk: [92, 91], gm: [88, 92], gs: [94, 94], lcs: [89, 92], pklp: [90, 94], phil: 93, ppg: 89, wgt: [91, 93], te1: 31, te2: 45 },
-      { no: 27, last: `QUEZON`, first: `RHEA MAE`, middle: `N`, dob: `08072010`, ec: [88, 88], mk: [89, 80], ecmk: [89, 84], gm: [89, 93], gs: [90, 93], lcs: [88, 90], pklp: [92, 93], phil: 89, ppg: 85, wgt: [89, 90], te1: 39, te2: 49 },
-      { no: 29, last: `ROBLE`, first: `JHAMAIKAH ZNEIL`, middle: `T`, dob: `08242010`, ec: [92, 94], mk: [91, 90], ecmk: [92, 92], gm: [90, 91], gs: [95, 96], lcs: [92, 93], pklp: [93, 94], phil: 97, ppg: 94, wgt: [93, 94], te1: 45, te2: 44 },
-      { no: 30, last: `URSABIA`, first: `ANGEL FAITH`, middle: `U`, dob: `10142010`, ec: [89, 88], mk: [89, 78], ecmk: [89, 83], gm: [86, 91], gs: [89, 91], lcs: [90, 90], pklp: [93, 93], phil: 90, ppg: 83, wgt: [90, 90], te1: 34, te2: 50 },
-      { no: 31, last: `VARGAS`, first: `ELLYSA MAE`, middle: `B`, dob: `11162009`, ec: [88, 87], mk: [89, 80], ecmk: [89, 84], gm: [87, 88], gs: [84, 86], lcs: [91, 91], pklp: [91, 93], phil: 90, ppg: 82, wgt: [89, 89], te1: 34, te2: 23 },
-      { no: 32, last: `WAMINAL`, first: `DAPHNIE SOPHIA MAEVE`, middle: ``, dob: `04272009`, ec: [90, 89], mk: [91, 81], ecmk: [91, 85], gm: [85, 90], gs: [89, 90], lcs: [89, 92], pklp: [91, 93], phil: 90, ppg: 88, wgt: [89, 90], te1: 36, te2: 44 }
-    ];
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> explainexplore.com · techieTEACHER · #explainexplore</span>
+      <span>ClassRecordCIES v3.0.4 · DO 015, s. 2026 · General Mathematics Term 2 Item Bank (T2W1–T2W10)</span>
+    </div>
+  </div>
+</footer>
 
-    const SPEC_CONTENT = {
-      windows: {
-        badge: `Offline-First Desktop · ClassRecordCIES v3.0.4`,
-        title: `Windows Local Installer for Zero-Connectivity Classrooms`,
-        body: `Designed for teachers working in low-bandwidth campuses across Molave East District and Region IX. All DepEd Order No. 015, s. 2026 weighted averages, SF9 Trimester Mastersheets, MPS reports, and 60-item Bloom's statistics compute locally on Windows without requiring active internet.`,
-        bullets: [
-          `Local offline storage with instant SF9 Trimester & MPS PDF export`,
-          `Automated Difficulty Index (DF) and Discrimination Index (DX) checks`,
-          `Ready-to-sign Department Head and School Principal IV footers`
-        ]
-      },
-      web: {
-        badge: `Cross-Platform Cloud · Mac, Linux & Chromebook`,
-        title: `Online Web-App for All Operating Systems Including Mac`,
-        body: `No Windows PC required. Open the browser-based CIES Web-App on explainexplore.com from macOS, iPadOS, Linux, or Chromebook to review live section metrics, publish parent inquiry hubs, and compare Term 1 and Term 2 mastery across sections.`,
-        bullets: [
-          `Full macOS Safari, Chrome, and Edge compatibility with zero setup`,
-          `Cross-section Grade Distribution views (A***4 vs A***5 vs T*****2)`,
-          `Synchronized class records ready for NCPClassHub parent lookup`
-        ]
-      },
-      sshs: {
-        badge: `Learner Support · General Mathematics`,
-        title: `SSHS General Mathematics Students & Exam Diagnostics`,
-        body: `Tailored for Senior High School General Mathematics cohorts preparing for 60-item Term Exams. Maps student scores against DepEd descriptors (Emerging, Developing, Connecting, Benchmarking, Advancing) and isolates weak Bloom's cognitive tiers.`,
-        bullets: [
-          `Tracks 60-item TE1 vs TE2 score growth and 75% (45/60) passing threshold`,
-          `Highlights high-volume Applying items (48.3% of TE2) needing practice`,
-          `Delivers individualized Term 3 advice cards inside NCPClassHub`
-        ]
-      }
-    };
+<script>
+  /* =========================================================================
+     CIES — Deployment & Compliance Explorer
+     ========================================================================= */
+  const SPEC_CONTENT = {
+    windows: `
+      <h4 style="margin:0 0 var(--space-sm); font-family:var(--font-headline); font-size:1.125rem; letter-spacing:var(--heading-tracking);">Offline Windows Install · ClassRecordCIES v3.0.4</h4>
+      <p class="tile-subtitle" style="margin:0 0 var(--space-md);">A self-contained desktop build for computer labs and school offices with unreliable connectivity. Installs the full DO.15s2026 grading engine, SF9 mastersheets, and Bloom's item analysis locally.</p>
+      <ul class="feature-list">
+        <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Zero internet needed:</strong> all templates, item banks, and report generators ship in the installer.</span></li>
+        <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Automatic sync:</strong> connect once to push rosters and scores to the NCPClassHub inquiry portal.</span></li>
+        <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Signatory-ready:</strong> exports Subject Teacher → Department Head → Principal IV endorsement PDFs.</span></li>
+      </ul>
+      <div class="notice info"><i data-lucide="monitor" width="18" height="18" aria-hidden="true" style="flex-shrink:0;"></i><span>Recommended for Windows 10/11, 4 GB RAM, 500 MB disk.</span></div>
+      <div style="margin-top: var(--space-lg);"><a href="#signup" class="link-more">Request the installer</a></div>
+    `,
+    web: `
+      <h4 style="margin:0 0 var(--space-sm); font-family:var(--font-headline); font-size:1.125rem; letter-spacing:var(--heading-tracking);">Online Web-App · macOS, Linux &amp; All OS</h4>
+      <p class="tile-subtitle" style="margin:0 0 var(--space-md);">Browser-based access for teachers on macOS, Linux, ChromeOS, and tablets. Same grading engine, no installer, updates automatically.</p>
+      <ul class="feature-list">
+        <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Universal access:</strong> Chrome, Edge, Safari, and Firefox on any modern device.</span></li>
+        <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Cloud-backed:</strong> rosters, scores, and item analyses stored in your explainexplore.com workspace.</span></li>
+        <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Parent portal ready:</strong> NCPClassHub inquiry works out of the box on any phone.</span></li>
+      </ul>
+      <div class="notice info"><i data-lucide="globe" width="18" height="18" aria-hidden="true" style="flex-shrink:0;"></i><span>No install, no admin rights — sign in and start grading.</span></div>
+      <div style="margin-top: var(--space-lg);"><a href="https://classrecord.explainexplore.com" class="link-more is-external">Open the web-app</a></div>
+    `,
+    sshs: `
+      <h4 style="margin:0 0 var(--space-sm); font-family:var(--font-headline); font-size:1.125rem; letter-spacing:var(--heading-tracking);">SSHS General Mathematics Students · Math@11</h4>
+      <p class="tile-subtitle" style="margin:0 0 var(--space-md);">Term 2 General Mathematics learners use Math@11 as a standalone PWA: install once, study offline, receive worked solutions on every PR/CK/EX item.</p>
+      <ul class="feature-list">
+        <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Offline LAS packets:</strong> PDF activity sheets render inside the app via bundled <code>pdf.min.js</code>.</span></li>
+        <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Skill mastery sync:</strong> every practice item feeds the teacher's ClassRecord mastery chart.</span></li>
+        <li><i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i><span><strong>Bloom-aligned banks:</strong> 100+ Term 2 items across Remember → Create.</span></li>
+      </ul>
+      <div class="notice positive"><i data-lucide="smartphone" width="18" height="18" aria-hidden="true" style="flex-shrink:0;"></i><span>Open <strong>generalmath11.explainexplore.com</strong> and tap Add to Home Screen to install.</span></div>
+      <div style="margin-top: var(--space-lg);"><a href="https://generalmath11.explainexplore.com" class="link-more is-external">Open Math@11</a></div>
+    `
+  };
 
-    const POLICIES = {
-      terms: {
-        title: `Terms and Conditions — explainexplore.com & techieTEACHER`,
-        text: `ClassRecordCIES v3.0.4 and the NCPClassHub portal on explainexplore.com are provided free of charge for authorized Grades 4–12 educators, SSHS General Mathematics learners, and parents/guardians of work station (school). Official school grades remain governed by signed DepEd SF9 records endorsed by the Subject Teacher, Department Head, and School Principal IV.`
-      },
-      privacy: {
-        title: `Privacy Policy`,
-        text: `Parent Grade Inquiry lookups are processed client-side and gated by each learner's LASTNAMEbirthdatemmddyyyy code. Inactive records without an assigned birthdate code (e.g., , ) cannot be queried. Free account registration requests are used solely to verify educator status and deliver onboarding credentials within 48 hours.`
-      },
-      dpa: {
-        title: `Data Privacy Act Compliance (Republic Act No. 10173)`,
-        text: `In alignment with the Philippine Data Privacy Act of 2012 (RA 10173) and DepEd Order No. 015, s. 2026, learner performance records are minimized to academic grades, exam metrics, and access-gated advisory views. Parents and guardians should safeguard their child's birthdate access code and contact Adviser Neljohn C. Parojinog for any record correction.`
-      }
-    };
+  function selectSpecTab(key) {
+    ['windows', 'web', 'sshs'].forEach(function (k) {
+      const btn = document.getElementById('spec-btn-' + k);
+      if (!btn) return;
+      const active = k === key;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    const panel = document.getElementById('spec-panel');
+    if (panel) {
+      panel.innerHTML = SPEC_CONTENT[key];
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+  }
 
-    // App State
-    let appState = {
-      specTab: `windows`,
-      subjectMode: `all`,
-      examView: `blooms`,
-      unlockedCode: ``,
-      signupSubmission: null,
-      activePolicy: ``
-    };
+  /* =========================================================================
+     Sign-up form (front-end only — no backend wired)
+     ========================================================================= */
+  function handleSignup(event) {
+    event.preventDefault();
 
-    let subjectChartInstance = null;
-    let crossSectionChartInstance = null;
-    let bloomsChartInstance = null;
+    const nameEl = document.getElementById('signup-name');
+    const emailEl = document.getElementById('signup-email');
+    const status = document.getElementById('signup-status');
+    const statusText = document.getElementById('signup-status-text');
 
-    // Helpers
-    function getCssToken(name) {
-      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    const name = nameEl ? nameEl.value.trim() : '';
+    const email = emailEl ? emailEl.value.trim() : '';
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    if (!status || !statusText) return;
+
+    if (!name || !emailOk) {
+      status.className = 'notice error';
+      status.style.display = 'flex';
+      statusText.textContent = 'Please enter your full name and a valid email address so we can send your credentials.';
+      if (!name && nameEl) nameEl.focus();
+      else if (!emailOk && emailEl) emailEl.focus();
+      return;
     }
 
-    function avg(arr) {
-      if (!arr.length) return 0;
-      return arr.reduce((a, b) => a + b, 0) / arr.length;
+    const apps = Array.from(document.querySelectorAll('input[name="apps"]:checked'))
+      .map(function (el) { return el.value; });
+
+    if (apps.length === 0) {
+      status.className = 'notice error';
+      status.style.display = 'flex';
+      statusText.textContent = 'Select at least one app to request access to.';
+      return;
     }
 
-    function normalizeCode(raw) {
-      return (raw || ``)
-        .toUpperCase()
-        .replace(/Ñ/g, `N`)
-        .replace(/[^A-Z0-9]/g, ``);
-    }
+    status.className = 'notice positive';
+    status.style.display = 'flex';
+    statusText.textContent =
+      'Thanks, ' + name.split(' ')[0] + '! Your request for ' + apps.join(', ') +
+      ' is queued. Check ' + email + ' within 48 hours for your activation link.';
 
-    function getDescriptor(score, maxScore) {
-      const pct = (score / maxScore) * 100;
-      if (pct >= 90) return { label: `Advancing (Napauunlad)`, status: `PASSED`, cls: `positive` };
-      if (pct >= 80) return { label: `Benchmarking (Napamamalas)`, status: `PASSED`, cls: `positive` };
-      if (pct >= 75) return { label: `Connecting (Natutungo)`, status: `PASSED`, cls: `positive` };
-      if (pct >= 65) return { label: `Developing (Napaunlad)`, status: `FAILED`, cls: `warning` };
-      return { label: `Emerging (Nagsisimula)`, status: `FAILED`, cls: `error` };
-    }
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  }
 
-    async function persistState() {
-      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
-        try {
-          await window.notebookAppApi.setAppState(appState);
-        } catch (err) {
-          // Graceful fallback outside host
-        }
-      }
-    }
+  /* =========================================================================
+     Init
+     ========================================================================= */
+  document.addEventListener('DOMContentLoaded', function () {
+    if (typeof lucide !== 'undefined') lucide.createIcons();
 
-    // =========================================================================
-    // 2. COMPUTE & RENDER CLASS SUMMARY KPIs (31 Active Students)
-    // =========================================================================
-    function renderClassSummaryKpis() {
-      const wgtT1 = avg(ACTIVE_STUDENTS.map(s => s.wgt[0]));
-      const wgtT2 = avg(ACTIVE_STUDENTS.map(s => s.wgt[1]));
-      const honorsT1 = ACTIVE_STUDENTS.filter(s => s.wgt[0] >= 90).length;
-      const honorsT2 = ACTIVE_STUDENTS.filter(s => s.wgt[1] >= 90).length;
-      const te1Mean = avg(ACTIVE_STUDENTS.map(s => s.te1));
-      const te2Mean = avg(ACTIVE_STUDENTS.map(s => s.te2));
-      const te1Mps = (te1Mean / 60) * 100;
-      const te2Mps = (te2Mean / 60) * 100;
-      const passT1 = ACTIVE_STUDENTS.filter(s => s.te1 >= 45).length;
-      const passT2 = ACTIVE_STUDENTS.filter(s => s.te2 >= 45).length;
+    selectSpecTab('windows');
 
-      const elWgt = document.getElementById(`kpi-wgt-avg`);
-      if (elWgt) elWgt.innerHTML = `${wgtT1.toFixed(1)} <span class="unit">→ ${wgtT2.toFixed(1)}</span>`;
+    const year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
 
-      const elHon = document.getElementById(`kpi-honors`);
-      if (elHon) elHon.innerHTML = `${honorsT2} <span class="unit">/ 31</span>`;
-
-      const elHonCap = document.getElementById(`kpi-honors-cap`);
-      if (elHonCap) elHonCap.textContent = `${((honorsT2 / 31) * 100).toFixed(1)}% in T2 (up from ${honorsT1}/31 in T1)`;
-
-      const elMps = document.getElementById(`kpi-mps`);
-      if (elMps) elMps.innerHTML = `${te1Mps.toFixed(1)}% <span class="unit">→ ${te2Mps.toFixed(1)}%</span>`;
-
-      const elMpsCap = document.getElementById(`kpi-mps-cap`);
-      if (elMpsCap) elMpsCap.textContent = `Pass rate surged ${((passT1 / 31) * 100).toFixed(1)}% → ${((passT2 / 31) * 100).toFixed(1)}% (${passT2}/31)`;
-    }
-
-    // =========================================================================
-    // 3. CIES SPEC TABS
-    // =========================================================================
-    function selectSpecTab(tabKey) {
-      appState.specTab = tabKey;
-      const keys = [`windows`, `web`, `sshs`];
-      keys.forEach(k => {
-        const btn = document.getElementById(`spec-btn-${k}`);
-        if (btn) btn.classList.toggle(`is-active`, k === tabKey);
-      });
-
-      const data = SPEC_CONTENT[tabKey] || SPEC_CONTENT.windows;
-      const panel = document.getElementById(`spec-panel`);
-      if (!panel) return;
-      panel.innerHTML = `
-        <span class="chip neutral">${data.badge}</span>
-        <h4 style="margin: var(--space-sm) 0 var(--space-xs); font-family: var(--font-headline); font-size: 1.1875rem; font-weight: 700; letter-spacing: var(--heading-tracking);">${data.title}</h4>
-        <p class="prose muted" style="font-size: 0.9375rem;">${data.body}</p>
-        <ul class="feature-list">
-          ${data.bullets.map(b => `
-            <li>
-              <i data-lucide="arrow-right" width="16" height="16" class="feature-icon" aria-hidden="true"></i>
-              <span>${b}</span>
-            </li>
-          `).join(``)}
-        </ul>
-      `;
-      if (window.lucide && typeof window.lucide.createIcons === `function`) {
-        window.lucide.createIcons();
-      }
-      persistState();
-    }
-
-    // =========================================================================
-    // 4. CHARTS (Chart.js using Showroom CSS Tokens)
-    // =========================================================================
-    function renderSubjectChart() {
-      const canvas = document.getElementById(`subjectChart`);
-      if (!canvas || typeof Chart === `undefined`) return;
-
-      const c1 = getCssToken(`--data-1`);
-      const c2 = getCssToken(`--data-2`);
-      const c3 = getCssToken(`--data-3`);
-      const gridColor = getCssToken(`--outline-variant`);
-      const textColor = getCssToken(`--on-surface-variant`);
-
-      const coreItems = [
-        { label: `EC/MK (Composite)`, t1: avg(ACTIVE_STUDENTS.map(s => s.ecmk[0])), t2: avg(ACTIVE_STUDENTS.map(s => s.ecmk[1])) },
-        { label: `Effective Comm.`, t1: avg(ACTIVE_STUDENTS.map(s => s.ec[0])), t2: avg(ACTIVE_STUDENTS.map(s => s.ec[1])) },
-        { label: `Mabisang Kom. ⚠`, t1: avg(ACTIVE_STUDENTS.map(s => s.mk[0])), t2: avg(ACTIVE_STUDENTS.map(s => s.mk[1])) },
-        { label: `General Math`, t1: avg(ACTIVE_STUDENTS.map(s => s.gm[0])), t2: avg(ACTIVE_STUDENTS.map(s => s.gm[1])) },
-        { label: `General Science`, t1: avg(ACTIVE_STUDENTS.map(s => s.gs[0])), t2: avg(ACTIVE_STUDENTS.map(s => s.gs[1])) },
-        { label: `Life & Career`, t1: avg(ACTIVE_STUDENTS.map(s => s.lcs[0])), t2: avg(ACTIVE_STUDENTS.map(s => s.lcs[1])) },
-        { label: `Kasaysayan (PKLP)`, t1: avg(ACTIVE_STUDENTS.map(s => s.pklp[0])), t2: avg(ACTIVE_STUDENTS.map(s => s.pklp[1])) }
-      ];
-
-      const electiveItems = [
-        { label: `Intro to Philosophy (T1 Elective)`, t1: avg(ACTIVE_STUDENTS.map(s => s.phil)), t2: null },
-        { label: `Philippine Politics & Gov (T2 Elective)`, t1: null, t2: avg(ACTIVE_STUDENTS.map(s => s.ppg)) }
-      ];
-
-      let items = [];
-      if (appState.subjectMode === `core`) items = coreItems;
-      else if (appState.subjectMode === `elective`) items = electiveItems;
-      else items = [...coreItems, ...electiveItems];
-
-      if (subjectChartInstance) subjectChartInstance.destroy();
-      subjectChartInstance = new Chart(canvas, {
-        type: `bar`,
-        data: {
-          labels: items.map(i => i.label),
-          datasets: [
-            {
-              label: `Term 1 Mean`,
-              data: items.map(i => i.t1 !== null ? Number(i.t1.toFixed(2)) : null),
-              backgroundColor: c1,
-              borderRadius: 5,
-              borderSkipped: false
-            },
-            {
-              label: `Term 2 Mean`,
-              data: items.map(i => i.t2 !== null ? Number(i.t2.toFixed(2)) : null),
-              backgroundColor: c2,
-              borderRadius: 5,
-              borderSkipped: false
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: {
-              position: `top`,
-              labels: { color: textColor, font: { family: `Inter`, size: 12 } }
-            }
-          },
-          scales: {
-            y: {
-              min: 70,
-              max: 100,
-              grid: { color: gridColor },
-              border: { display: false },
-              ticks: { color: textColor, font: { family: `Inter`, size: 11 } }
-            },
-            x: {
-              grid: { display: false },
-              border: { display: false },
-              ticks: { color: textColor, font: { family: `Inter`, size: 11 } }
-            }
-          }
-        }
-      });
-    }
-
-    function setSubjectChartMode(mode) {
-      appState.subjectMode = mode;
-      [`all`, `core`, `elective`].forEach(m => {
-        const btn = document.getElementById(`subj-filter-${m}`);
-        if (btn) btn.classList.toggle(`is-active`, m === mode);
-      });
-      renderSubjectChart();
-      persistState();
-    }
-
-    function renderCrossSectionChart() {
-      const canvas = document.getElementById(`crossSectionChart`);
-      if (!canvas || typeof Chart === `undefined`) return;
-
-      const c1 = getCssToken(`--data-1`);
-      const ctxColor = getCssToken(`--data-context`);
-      const gridColor = getCssToken(`--outline-variant`);
-      const textColor = getCssToken(`--on-surface-variant`);
-
-      if (crossSectionChartInstance) crossSectionChartInstance.destroy();
-      crossSectionChartInstance = new Chart(canvas, {
-        type: `bar`,
-        data: {
-          labels: [`Grade 11 - A***4`, `Grade 11 - A***5`, `Grade 11 - T*****2`],
-          datasets: [{
-            label: `Mean Grade (GenMath)`,
-            data: [90.31, 85.50, 83.66],
-            backgroundColor: [c1, ctxColor, ctxColor],
-            borderRadius: 6,
-            borderSkipped: false
-          }]
-        },
-        options: {
-          indexAxis: `y`,
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false }
-          },
-          scales: {
-            x: {
-              min: 70,
-              max: 95,
-              grid: { color: gridColor },
-              border: { display: false },
-              ticks: { color: textColor, font: { family: `Inter`, size: 11 } }
-            },
-            y: {
-              grid: { display: false },
-              border: { display: false },
-              ticks: { color: textColor, font: { family: `Inter`, size: 12, weight: `600` } }
-            }
-          }
-        }
-      });
-    }
-
-    function renderBloomsChart() {
-      const canvas = document.getElementById(`bloomsChart`);
-      if (!canvas || typeof Chart === `undefined`) return;
-
-      const c1 = getCssToken(`--data-1`);
-      const c2 = getCssToken(`--data-2`);
-      const gridColor = getCssToken(`--outline-variant`);
-      const textColor = getCssToken(`--on-surface-variant`);
-
-      if (bloomsChartInstance) bloomsChartInstance.destroy();
-      bloomsChartInstance = new Chart(canvas, {
-        type: `bar`,
-        data: {
-          labels: [`Understanding (9)`, `Evaluating (4)`, `Analyzing (6)`, `Remembering (12)`, `Applying (29)`],
-          datasets: [{
-            label: `% Correct (Whole Class TE2)`,
-            data: [78.1, 76.6, 75.5, 75.5, 63.5],
-            backgroundColor: [c1, c1, c1, c1, c2],
-            borderRadius: 6,
-            borderSkipped: false
-          }]
-        },
-        options: {
-          indexAxis: `y`,
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false }
-          },
-          scales: {
-            x: {
-              min: 0,
-              max: 100,
-              grid: { color: gridColor },
-              border: { display: false },
-              ticks: {
-                color: textColor,
-                font: { family: `Inter`, size: 11 },
-                callback: v => `${v}%`
-              }
-            },
-            y: {
-              grid: { display: false },
-              border: { display: false },
-              ticks: { color: textColor, font: { family: `Inter`, size: 12, weight: `500` } }
-            }
-          }
-        }
-      });
-    }
-
-    function setExamView(viewKey) {
-      appState.examView = viewKey;
-      const bloomsEl = document.getElementById(`exam-view-blooms`);
-      const itemsEl = document.getElementById(`exam-view-items`);
-      const btnBlooms = document.getElementById(`exam-tab-blooms`);
-      const btnItems = document.getElementById(`exam-tab-items`);
-
-      if (bloomsEl) bloomsEl.classList.toggle(`is-hidden`, viewKey !== `blooms`);
-      if (itemsEl) itemsEl.classList.toggle(`is-hidden`, viewKey !== `items`);
-      if (btnBlooms) btnBlooms.classList.toggle(`is-active`, viewKey === `blooms`);
-      if (btnItems) btnItems.classList.toggle(`is-active`, viewKey === `items`);
-      if (viewKey === `blooms`) renderBloomsChart();
-      persistState();
-    }
-
-    // =========================================================================
-    // 5. PARENT GRADE INQUIRY PORTAL
-    // =========================================================================
-    function findStudentByCode(rawInput) {
-      const target = normalizeCode(rawInput);
-      if (!target) return null;
-      return ACTIVE_STUDENTS.find(s => normalizeCode(`${s.last}${s.dob}`) === target) || null;
-    }
-
-    function buildAdviceCards(s) {
-      const mkDelta = s.mk[1] - s.mk[0];
-      const teDelta = s.te2 - s.te1;
-      const te2Pct = (s.te2 / 60) * 100;
-
-      // Card 1: Language / EC-MK
-      let langChip = `positive`;
-      let langTag = `Strong Communication Base`;
-      let langAdvice = `Maintained steady mastery in both Effective Communication (${s.ec[1]}) and Mabisang Komunikasyon (${s.mk[1]}), keeping the EC/MK composite at ${s.ecmk[1]}. Continue peer-modeling Filipino academic writing in Term 3.`;
-      if (s.mk[1] < 80) {
-        langChip = `warning`;
-        langTag = `Priority: Mabisang Komunikasyon`;
-        langAdvice = `Mabisang Komunikasyon dipped by ${Math.abs(mkDelta)} points (${s.mk[0]} → ${s.mk[1]}), pulling EC/MK down to ${s.ecmk[1]} despite strong Effective Communication (${s.ec[1]}). Prioritize Term 3 Filipino reading comprehension and rubric-guided outputs.`;
-      } else if (mkDelta <= -5) {
-        langChip = `warning`;
-        langTag = `Stabilize Mabisang Komunikasyon`;
-        langAdvice = `While passing at ${s.mk[1]}, Mabisang Komunikasyon fell ${Math.abs(mkDelta)} points from Term 1 (${s.mk[0]}). Recovering 4–6 points here directly lifts the EC/MK composite (Weight 2) in Term 3.`;
-      }
-
-      // Card 2: General Mathematics Exam & Applying Skills
-      let mathChip = `positive`;
-      let mathTag = `GenMath TE2 Passed (${te2Pct.toFixed(1)}%)`;
-      let mathAdvice = `Improved by +${teDelta} items from TE1 (${s.te1}/60) to TE2 (${s.te2}/60), pairing with a ${s.gm[1]} Term 2 class grade. Focus Term 3 review on Applying items (class accuracy 63.5%) to enter Advancing (90%+) territory.`;
-      if (teDelta < 0) {
-        mathChip = `warning`;
-        mathTag = `Rebound Focus (${s.te1} → ${s.te2}/60)`;
-        mathAdvice = `TE2 score (${s.te2}/60, ${te2Pct.toFixed(1)}%) dropped ${Math.abs(teDelta)} points compared to TE1 (${s.te1}/60), even with a ${s.gm[1]} class grade. Schedule targeted practice on Applying word problems (29 of 60 exam items) before Term 3 assessments.`;
-      } else if (s.te2 < 45) {
-        mathChip = te2Pct >= 65 ? `warning` : `error`;
-        mathTag = `Bridge to 75% Exam Mastery`;
-        mathAdvice = `Gained +${teDelta} points from TE1 (${s.te1}/60) to TE2 (${s.te2}/60) and holds ${s.gm[1]} in General Math class standing. Bridging the remaining ${45 - s.te2} items to hit 45/60 starts with worked examples on Applying problems.`;
-      }
-
-      // Card 3: Term 3 Elective (Creative Composition 1) & Honors Standing
-      let elecChip = `positive`;
-      let elecTag = `Honors Trajectory (${s.wgt[1]} Avg)`;
-      let elecAdvice = `Currently at ${s.wgt[1]} Weighted Average (With Honors). With Creative Composition 1 (Weight 3) replacing PPG (${s.ppg}) in Term 3, maintaining 92+ across Core Subjects keeps With High Honors (95) within reach.`;
-      if (s.wgt[1] >= 88 && s.wgt[1] < 90) {
-        elecChip = `neutral`;
-        elecTag = `1–2 Pts from With Honors`;
-        elecAdvice = `Weighted Average rose to ${s.wgt[1]} in Term 2. Because Term 3's single-term elective Creative Composition 1 carries Weight 3, strong performance there plus a Mabisang Komunikasyon rebound can push Term 3 over 90.`;
-      } else if (s.wgt[1] < 88) {
-        elecChip = `warning`;
-        elecTag = `Term 3 Consolidation Plan`;
-        elecAdvice = `Held a ${s.wgt[1]} Weighted Average in Term 2 with ${s.ppg} in PPG. Use early drafting check-ins in Term 3's Creative Composition 1 (Weight 3) and weekly General Math/Science tutorials to lift overall standing.`;
-      }
-
-      return [
-        { chip: langChip, tag: langTag, title: `Language & EC/MK Composite`, body: langAdvice },
-        { chip: mathChip, tag: mathTag, title: `General Mathematics Exam Growth`, body: mathAdvice },
-        { chip: elecChip, tag: elecTag, title: `Creative Composition 1 & Term 3 Target`, body: elecAdvice }
-      ];
-    }
-
-    function renderStudentDossier(s) {
-      const container = document.getElementById(`inquiry-result`);
-      const empty = document.getElementById(`inquiry-empty`);
-      if (!container || !empty) return;
-
-      const wgtDelta = s.wgt[1] - s.wgt[0];
-      const wgtDeltaText = wgtDelta > 0 ? `+${wgtDelta}` : `${wgtDelta}`;
-      const te1Pct = ((s.te1 / 60) * 100).toFixed(1);
-      const te2Pct = ((s.te2 / 60) * 100).toFixed(1);
-      const teDelta = s.te2 - s.te1;
-      const te1Desc = getDescriptor(s.te1, 60);
-      const te2Desc = getDescriptor(s.te2, 60);
-      const advice = buildAdviceCards(s);
-      const honorBadge = s.wgt[1] >= 90
-        ? `<span class="chip positive">With Honors Standing (${s.wgt[1]})</span>`
-        : `<span class="chip neutral">Active Standing (${s.wgt[1]})</span>`;
-
-      container.innerHTML = `
-        <div class="dossier-grid">
-          <!-- Banner -->
-          <div class="dossier-card span-12">
-            <div class="student-banner">
-              <div>
-                <span class="chip">Grade 11 - A***4 · Student #${s.no}</span>
-                <h4 class="student-name" style="margin-top: var(--space-xs);">${s.last}, ${s.first} ${s.middle}</h4>
-                <p class="muted" style="margin: var(--space-xs) 0 0; font-size:0.875rem;">
-                  Access Code: <strong>${s.last}${s.dob}</strong> · work station (school) · Adviser: Neljohn C. Parojinog
-                </p>
-              </div>
-              <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap; align-items:center;">
-                ${honorBadge}
-                <span class="chip ${wgtDelta >= 0 ? `positive` : `warning`}">WGT AVG: ${s.wgt[0]} → ${s.wgt[1]} (${wgtDeltaText})</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Core Subjects (Separated from Electives) -->
-          <div class="dossier-card span-7">
-            <div class="tile-header" style="margin-bottom: var(--space-sm);">
-              <div>
-                <span class="chip">Core Subjects (Full Year · WGT 10)</span>
-                <h4 class="tile-title" style="margin-top: var(--space-xs);">Trimester Core Subject Grades</h4>
-              </div>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Core Subject</th>
-                    <th class="num">WGT</th>
-                    <th class="num">Term 1</th>
-                    <th class="num">Term 2</th>
-                    <th class="num">Term 3</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>
-                      <strong>EC/MK (Composite)</strong>
-                      <div class="muted" style="font-size:0.75rem;">Weighted average of EC &amp; MK below</div>
-                    </td>
-                    <td class="num">2</td>
-                    <td class="num"><strong>${s.ecmk[0]}</strong></td>
-                    <td class="num"><strong>${s.ecmk[1]}</strong></td>
-                    <td class="num muted">Upcoming</td>
-                  </tr>
-                  <tr>
-                    <td style="padding-left: var(--space-lg);">↳ Effective Communication</td>
-                    <td class="num">1</td>
-                    <td class="num">${s.ec[0]}</td>
-                    <td class="num">${s.ec[1]}</td>
-                    <td class="num muted">—</td>
-                  </tr>
-                  <tr>
-                    <td style="padding-left: var(--space-lg);">↳ Mabisang Komunikasyon</td>
-                    <td class="num">1</td>
-                    <td class="num">${s.mk[0]}</td>
-                    <td class="num"><span class="chip ${s.mk[1] < 80 ? `warning` : `neutral`}">${s.mk[1]}</span></td>
-                    <td class="num muted">—</td>
-                  </tr>
-                  <tr>
-                    <td><strong>General Mathematics</strong></td>
-                    <td class="num">2</td>
-                    <td class="num">${s.gm[0]}</td>
-                    <td class="num"><strong>${s.gm[1]}</strong></td>
-                    <td class="num muted">Upcoming</td>
-                  </tr>
-                  <tr>
-                    <td><strong>General Science</strong></td>
-                    <td class="num">2</td>
-                    <td class="num">${s.gs[0]}</td>
-                    <td class="num"><strong>${s.gs[1]}</strong></td>
-                    <td class="num muted">Upcoming</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Life and Career Skills</strong></td>
-                    <td class="num">2</td>
-                    <td class="num">${s.lcs[0]}</td>
-                    <td class="num"><strong>${s.lcs[1]}</strong></td>
-                    <td class="num muted">Upcoming</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Pag-aaral ng Kasaysayan at Lipunang Pilipino</strong></td>
-                    <td class="num">2</td>
-                    <td class="num">${s.pklp[0]}</td>
-                    <td class="num"><strong>${s.pklp[1]}</strong></td>
-                    <td class="num muted">Upcoming</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Single-Term Electives & GenMath TE Progress -->
-          <div class="dossier-card span-5" style="display:grid; gap:var(--space-lg); align-content:start;">
-            <div>
-              <span class="chip neutral">Single-Term Electives (WGT 3 Each)</span>
-              <h4 class="tile-title" style="margin-top: var(--space-xs);">Trimester Elective Sequence</h4>
-              <div class="table-wrap" style="margin-top: var(--space-sm);">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Term</th>
-                      <th>Elective Subject</th>
-                      <th class="num">Grade</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>Term 1</td>
-                      <td>Introduction to Philosophy</td>
-                      <td class="num"><strong>${s.phil}</strong></td>
-                    </tr>
-                    <tr>
-                      <td>Term 2</td>
-                      <td>Philippine Politics &amp; Governance (PPG)</td>
-                      <td class="num"><strong>${s.ppg}</strong></td>
-                    </tr>
-                    <tr>
-                      <td>Term 3</td>
-                      <td>Creative Composition 1</td>
-                      <td class="num"><span class="chip">Upcoming</span></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div>
-              <span class="chip ${te2Desc.cls}">General Mathematics Exam Progress (60 Items)</span>
-              <h4 class="tile-title" style="margin-top: var(--space-xs);">TE1 vs TE2 Trajectory (${teDelta >= 0 ? `+${teDelta}` : teDelta} pts)</h4>
-              <div style="margin-top: var(--space-sm); display:grid; gap:var(--space-sm);">
-                <div>
-                  <div style="display:flex; justify-content:space-between; font-size:0.8125rem;">
-                    <span>Term 1 TE: <strong>${s.te1}/60 (${te1Pct}%)</strong></span>
-                    <span class="muted">${te1Desc.status} · ${te1Desc.label}</span>
-                  </div>
-                  <div class="progress-track">
-                    <div class="progress-fill ${te1Desc.cls}" style="width: ${te1Pct}%;"></div>
-                  </div>
-                </div>
-                <div>
-                  <div style="display:flex; justify-content:space-between; font-size:0.8125rem;">
-                    <span>Term 2 TE: <strong>${s.te2}/60 (${te2Pct}%)</strong></span>
-                    <span class="muted">${te2Desc.status} · ${te2Desc.label}</span>
-                  </div>
-                  <div class="progress-track">
-                    <div class="progress-fill ${te2Desc.cls}" style="width: ${te2Pct}%;"></div>
-                  </div>
-                </div>
-                <p class="muted" style="margin:0; font-size:0.75rem;">
-                  Passing threshold: 45/60 (75.0%). Active class TE2 mean: 43.45/60 (72.42%).
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Term 3 Advice Cards -->
-          <div class="dossier-card span-12">
-            <span class="chip positive">Personalized Guidance · Ahead of Term 3</span>
-            <h4 class="tile-title" style="margin-top: var(--space-xs);">Term 3 Advice Cards for ${s.first}</h4>
-            <div class="advice-grid">
-              ${advice.map(a => `
-                <div class="advice-card">
-                  <span class="chip ${a.chip}">${a.tag}</span>
-                  <h4>${a.title}</h4>
-                  <p>${a.body}</p>
-                </div>
-              `).join(``)}
-            </div>
-          </div>
-        </div>
-      `;
-
-      empty.classList.add(`is-hidden`);
-      container.classList.remove(`is-hidden`);
-    }
-
-    function handleInquirySubmit(event) {
-      if (event) event.preventDefault();
-      const input = document.getElementById(`access-code-input`);
-      const feedback = document.getElementById(`inquiry-feedback`);
-      if (!input || !feedback) return;
-
-      const raw = input.value.trim();
-      const norm = normalizeCode(raw);
-
-      if (!norm) {
-        feedback.innerHTML = `<div class="notice error"><span>Please enter an access code in the format <strong>LASTNAMEbirthdatemmddyyyy</strong> (for example, <strong>ADLAON07032010</strong>).</span></div>`;
-        return;
-      }
-
-      if (norm.startsWith(``)) {
-        feedback.innerHTML = `<div class="notice info"><span><strong>Inactive Record Notice:</strong> ,  is excluded from the active Term 1–Term 2 Grade 11 - A***4 summary and has no active birthdate inquiry code. Please contact Adviser Neljohn C. Parojinog for registrar records.</span></div>`;
-        return;
-      }
-
-      const student = findStudentByCode(raw);
-      if (!student) {
-        feedback.innerHTML = `<div class="notice error"><span>No active Grade 11 - A***4 record matched <strong>${raw}</strong>. Verify spelling and birthdate order (mmddyyyy, e.g., <strong>ADLAON07032010</strong>), or use one of the quick demo codes above.</span></div>`;
-        return;
-      }
-
-      appState.unlockedCode = `${student.last}${student.dob}`;
-      feedback.innerHTML = `<div class="notice positive"><span>Unlocked active report for <strong>${student.last}, ${student.first}</strong>. Core Subjects, Single-Term Electives, and Term 3 Advice Cards are displayed below.</span></div>`;
-      renderStudentDossier(student);
-      persistState();
-    }
-
-    function tryCode(code) {
-      const input = document.getElementById(`access-code-input`);
-      if (!input) return;
-      input.value = code;
-      handleInquirySubmit(null);
-    }
-
-    function clearInquiry() {
-      const input = document.getElementById(`access-code-input`);
-      const feedback = document.getElementById(`inquiry-feedback`);
-      const container = document.getElementById(`inquiry-result`);
-      const empty = document.getElementById(`inquiry-empty`);
-      if (input) input.value = ``;
-      if (feedback) feedback.innerHTML = ``;
-      if (container) {
-        container.innerHTML = ``;
-        container.classList.add(`is-hidden`);
-      }
-      if (empty) empty.classList.remove(`is-hidden`);
-      appState.unlockedCode = ``;
-      persistState();
-    }
-
-    // =========================================================================
-    // 6. BLOG DRAWERS, SIGN UP FREE & POLICY FOOTER
-    // =========================================================================
-    function toggleDrawer(id, btn) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const hidden = el.classList.toggle(`is-hidden`);
-      if (btn) btn.textContent = hidden ? `Read summary` : `Hide summary`;
-    }
-
-    function renderSignupReceipt(sub) {
-      const status = document.getElementById(`signup-status`);
-      if (!status || !sub) return;
-      status.innerHTML = `
-        <div class="notice positive" style="margin-top: var(--space-lg);">
-          <i data-lucide="check-circle-2" width="18" height="18" aria-hidden="true" style="flex-shrink:0;"></i>
-          <div>
-            <strong>Registration Request Recorded (${sub.ref})</strong><br>
-            Account setup for <strong>${sub.name}</strong> (${sub.school} · ${sub.grade}) using <strong>${sub.platform}</strong> is queued for email delivery to <strong>${sub.email}</strong> within <strong>48 hours</strong>.
-          </div>
-        </div>
-      `;
-      if (window.lucide && typeof window.lucide.createIcons === `function`) {
-        window.lucide.createIcons();
-      }
-    }
-
-    function handleSignupSubmit(event) {
-      if (event) event.preventDefault();
-      const nameEl = document.getElementById(`su-name`);
-      const emailEl = document.getElementById(`su-email`);
-      const schoolEl = document.getElementById(`su-school`);
-      const gradeEl = document.getElementById(`su-grade`);
-      const platEl = document.getElementById(`su-platform`);
-      const status = document.getElementById(`signup-status`);
-      if (!nameEl || !emailEl || !schoolEl || !gradeEl || !platEl || !status) return;
-
-      const name = nameEl.value.trim();
-      const email = emailEl.value.trim();
-      const school = schoolEl.value.trim();
-      if (!name || !email.includes(`@`) || !school) {
-        status.innerHTML = `<div class="notice error"><span>Please enter your full name, a valid email address, and your school name so we can deliver your account within 48 hours.</span></div>`;
-        return;
-      }
-
-      const submission = {
-        ref: `CIES-${String(Date.now()).slice(-6)}`,
-        name,
-        email,
-        school,
-        grade: gradeEl.value,
-        platform: platEl.value
-      };
-      appState.signupSubmission = submission;
-      renderSignupReceipt(submission);
-      persistState();
-    }
-
-    function resetSignupForm() {
-      const form = document.getElementById(`signup-form`);
-      const status = document.getElementById(`signup-status`);
-      if (form) form.reset();
-      if (status) status.innerHTML = ``;
-      appState.signupSubmission = null;
-      persistState();
-    }
-
-    function togglePolicy(key) {
-      const drawer = document.getElementById(`policy-drawer`);
-      if (!drawer) return;
-      if (appState.activePolicy === key && !drawer.classList.contains(`is-hidden`)) {
-        drawer.classList.add(`is-hidden`);
-        appState.activePolicy = ``;
-        persistState();
-        return;
-      }
-      const p = POLICIES[key];
-      if (!p) return;
-      appState.activePolicy = key;
-      drawer.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-md);">
-          <h4 class="tile-title" style="font-size:1rem;">${p.title}</h4>
-          <button type="button" class="btn-secondary" style="min-height:36px; padding:var(--space-xs) var(--space-md);" onclick="togglePolicy('${key}')">Close</button>
-        </div>
-        <p class="prose muted" style="margin-top:var(--space-sm); font-size:0.875rem;">${p.text}</p>
-      `;
-      drawer.classList.remove(`is-hidden`);
-      persistState();
-    }
-
-    // =========================================================================
-    // 7. INITIALIZATION, SCROLL REVEAL & STATE RESTORE
-    // =========================================================================
-    function initReveals() {
-      const items = document.querySelectorAll(`.reveal`);
-      if (!(`IntersectionObserver` in window)) {
-        items.forEach(el => el.classList.add(`is-visible`));
-        return;
-      }
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            entry.target.classList.add(`is-visible`);
-            io.unobserve(entry.target);
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.1 });
-      items.forEach(el => io.observe(el));
+      }, { threshold: 0.08 });
+      reveals.forEach(function (el) { observer.observe(el); });
+    } else {
+      reveals.forEach(function (el) { el.classList.add('is-visible'); });
     }
-
-    async function initApp() {
-      renderClassSummaryKpis();
-      initReveals();
-
-      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-        try {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === `object`) {
-            appState = Object.assign(appState, saved);
-          }
-        } catch (err) {
-          // Ignore unavailable state
-        }
-      }
-
-      selectSpecTab(appState.specTab || `windows`);
-      setSubjectChartMode(appState.subjectMode || `all`);
-      renderCrossSectionChart();
-      setExamView(appState.examView || `blooms`);
-
-      if (appState.unlockedCode) {
-        const student = findStudentByCode(appState.unlockedCode);
-        const input = document.getElementById(`access-code-input`);
-        if (student && input) {
-          input.value = appState.unlockedCode;
-          renderStudentDossier(student);
-        }
-      }
-
-      if (appState.signupSubmission) {
-        renderSignupReceipt(appState.signupSubmission);
-      }
-
-      if (appState.activePolicy && POLICIES[appState.activePolicy]) {
-        const pKey = appState.activePolicy;
-        appState.activePolicy = ``;
-        togglePolicy(pKey);
-      }
-
-      if (window.lucide && typeof window.lucide.createIcons === `function`) {
-        window.lucide.createIcons();
-      }
-
-      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
-        window.notebookAppApi.notifyAppReady();
-      }
-    }
-
-    document.addEventListener(`DOMContentLoaded`, initApp);
-  </script>
+  });
+</script>
 </body>
 </html>
