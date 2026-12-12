@@ -1944,14 +1944,22 @@ function handleSignup(event) {
   event.preventDefault();
   const nameEl = document.getElementById('signup-name');
   const emailEl = document.getElementById('signup-email');
+  const schoolEl = document.getElementById('signup-school');
+  const roleEl = document.getElementById('signup-role');
+  const agreeEl = document.getElementById('signup-agree');
+  
   const status = document.getElementById('signup-status');
   const statusText = document.getElementById('signup-status-text');
+  
   const name = nameEl ? nameEl.value.trim() : '';
   const email = emailEl ? emailEl.value.trim() : '';
+  const school = schoolEl ? schoolEl.value.trim() : '';
+  const role = roleEl ? roleEl.value : '';
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   
   if (!status || !statusText) return;
 
+  // 1. Validate inputs
   if (!name || !emailOk) {
     status.className = 'notice error';
     status.style.display = 'flex';
@@ -1969,13 +1977,57 @@ function handleSignup(event) {
     return;
   }
 
-  status.className = 'notice positive';
-  status.style.display = 'flex';
-  statusText.textContent = 'Thanks, ' + name.split(' ')[0] + '! Your request for ' + apps.join(', ') + ' is queued. Check ' + email + ' within 48 hours for your activation link.';
-  
-  if (typeof lucide !== 'undefined') lucide.createIcons();
-}
+  // 2. Validate Checkbox
+  if (!agreeEl || !agreeEl.checked) {
+    status.className = 'notice error';
+    status.style.display = 'flex';
+    statusText.textContent = 'You must read and agree to the Terms and Conditions and Privacy Notice to proceed.';
+    return;
+  }
 
+  // 3. Prepare data payload
+  const payload = {
+    timestamp: new Date().toISOString(),
+    name: name,
+    email: email,
+    school: school,
+    role: role,
+    apps: apps.join(', '),
+    agree: "Yes"
+  };
+
+  // 4. Show loading state
+  const btn = event.target.querySelector('button[type="submit"]');
+  const originalBtnText = btn.textContent;
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+
+  // 5. Send to Google Sheets (Your specific URL)
+  const scriptUrl = 'https://script.google.com/macros/s/AKfycbxuK_6VB3HAKo6XlcHkptsLbl5bCPfFWo5mwx3kdhDVG69TT0BM5GbuEPFkCLHbj4JR/exec'; 
+
+  fetch(scriptUrl, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+  })
+  .then(response => {
+    status.className = 'notice positive';
+    status.style.display = 'flex';
+    statusText.textContent = 'Thanks, ' + name.split(' ')[0] + '! Your request for ' + apps.join(', ') + ' is queued. Check ' + email + ' within 48 hours for your activation link.';
+    
+    // Reset form
+    event.target.reset();
+    btn.textContent = originalBtnText;
+    btn.disabled = false;
+  })
+  .catch(error => {
+    status.className = 'notice error';
+    status.style.display = 'flex';
+    statusText.textContent = 'There was a connection error. Please check your internet and try again.';
+    btn.textContent = originalBtnText;
+    btn.disabled = false;
+  });
+}
 /* =========================================================================
    9. INIT
    ========================================================================= */
