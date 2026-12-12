@@ -926,6 +926,14 @@
                 Example: <code>LASTNAME11302010</code> or <code>COZ09242010</code>
               </span>
             </div>
+            
+            <!-- INQUIRY AGREEMENT CHECKBOX -->
+            <div style="margin-top: var(--space-sm); display: flex; gap: var(--space-sm); align-items: flex-start;">
+              <input type="checkbox" id="inquiry-agree" style="margin-top: 4px; width: 16px; height: 16px; accent-color: var(--primary);">
+              <label for="inquiry-agree" style="font-size: 0.75rem; line-height: 1.4; color: var(--on-surface-variant); cursor: pointer;">
+                I agree to the <a href="terms.html" target="_blank" style="color: var(--primary); font-weight: 600; text-decoration: underline;">Terms and Conditions</a> and <a href="privacy.html" target="_blank" style="color: var(--primary); font-weight: 600; text-decoration: underline;">Privacy Notice</a> regarding the processing of this student record.
+              </label>
+            </div>
           </form>
           <div id="ash4-inquiry-status" class="inquiry-status" role="status" aria-live="polite"></div>
           <div class="notice info" style="margin-top: var(--space-lg);">
@@ -1246,6 +1254,14 @@
             </div>
           </fieldset>
 
+          <!-- SIGNUP AGREEMENT CHECKBOX -->
+          <div style="margin-top: var(--space-md); display: flex; gap: var(--space-sm); align-items: flex-start;">
+            <input type="checkbox" id="signup-agree" style="margin-top: 4px; width: 16px; height: 16px; accent-color: var(--primary);">
+            <label for="signup-agree" style="font-size: 0.8125rem; line-height: 1.4; color: var(--on-surface); cursor: pointer;">
+              I have read and agree to the <a href="terms.html" target="_blank" style="color: var(--primary); font-weight: 600; text-decoration: underline;">Terms and Conditions</a> and <a href="privacy.html" target="_blank" style="color: var(--primary); font-weight: 600; text-decoration: underline;">Privacy Notice</a> in the use of the specific apps requested.
+            </label>
+          </div>
+
           <div style="margin-top: var(--space-lg); display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap;">
             <button type="submit" class="btn-primary">Request free account</button>
             <span class="tile-subtitle" style="margin: 0;">48-hour email delivery · no credit card</span>
@@ -1275,6 +1291,10 @@
         <p>
           Classroom-grade edtech for DepEd educators and SSHS General Mathematics learners. Built by a teacher, for teachers.
         </p>
+        <p style="margin-top: var(--space-md); font-size: 0.8125rem;">
+          <strong>Support &amp; DPO Contact:</strong><br>
+          <a href="mailto:generalmath11@explainexplore.com" style="color: var(--primary); text-decoration: none;">generalmath11@explainexplore.com</a>
+        </p>
       </div>
 
       <div class="footer-cols">
@@ -1301,9 +1321,9 @@
         <div class="footer-col">
           <h4>Legal</h4>
           <ul>
-            <li><a href="/privacy.html">Privacy policy</a></li>
-            <li><a href="/terms.html">Terms of use</a></li>
-            <li><a href="/sitemap.xml">Sitemap</a></li>
+            <li><a href="privacy.html">Privacy Notice</a></li>
+            <li><a href="terms.html">Terms and Conditions</a></li>
+            <li><a href="/sitemap.md">System Architecture</a></li>
           </ul>
         </div>
       </div>
@@ -1738,7 +1758,16 @@ function handleAsh4Inquiry(evt) {
   if (evt) evt.preventDefault();
   const inputEl = document.getElementById('ash4-access-code');
   const statusEl = document.getElementById('ash4-inquiry-status');
+  const agreeEl = document.getElementById('inquiry-agree');
+  
   if (!inputEl || !statusEl) return;
+
+  // Check Agreement Checkbox
+  if (!agreeEl || !agreeEl.checked) {
+    statusEl.className = 'inquiry-status error visible';
+    statusEl.textContent = 'You must agree to the Terms and Privacy Notice to view the student record.';
+    return;
+  }
 
   const normalized = normalizeAccessInput(inputEl.value);
   if (normalized.length < 10) {
@@ -1782,7 +1811,6 @@ function renderAsh4Student(st) {
   const t2Pct = (st.t2 / 60) * 100;
   const teDiff = st.t2 - st.t1;
   
-  // Fixed Core Average Calculation to correctly handle the updated pk array
   const t1CoreAvg = (st.g.ecmk[0] + st.g.gm[0] + st.g.gs[0] + st.g.lcs[0] + st.g.pk[0]) / 5;
   const t2CoreAvg = (st.g.ecmk[1] + st.g.gm[1] + st.g.gs[1] + st.g.lcs[1] + st.g.pk[1]) / 5;
 
@@ -1852,7 +1880,6 @@ function renderAsh4Advice(st, t1Pct, t2Pct, teDiff) {
   let engSummary = "", tagSummary = "";
   let engBullets = [], tagBullets = [];
 
-  // --- Scenario 1: Big Jump ---
   if (teDiff >= 15) {
     engSummary = `Outstanding Term 2 momentum: ${firstName} gained +${teDiff} points on the General Mathematics Term Exam (${t1Pct.toFixed(1)}% → ${t2Pct.toFixed(1)}%) while earning ${st.g.gm[1]} in SF9 General Mathematics.`;
     tagSummary = `Napakahusay na pag-unlad sa Term 2: Nakuha ni ${firstName} ang +${teDiff} puntos sa General Mathematics Term Exam (${t1Pct.toFixed(1)}% hanggang ${t2Pct.toFixed(1)}%) at nakakuha ng ${st.g.gm[1]} sa SF9.`;
@@ -1860,7 +1887,6 @@ function renderAsh4Advice(st, t1Pct, t2Pct, teDiff) {
     engBullets.push(`Maintain the study habits that powered this +${teDiff}-point gain, and dedicate Term 3 review to multi-step Applying problems (where class accuracy averaged 63.5%).`);
     tagBullets.push(`Panatilihin ang magandang study habits na nagdulot ng +${teDiff} puntos na pagtaas, at maglaan ng oras sa Term 3 para sa pagsasanay sa multi-step Applying problems.`);
   
-  // --- Scenario 2: Needs Remediation ---
   } else if (teDiff < 0 && t2Pct < 60) {
     engSummary = `Priority Exam Alert: While SF9 coursework remained passing (${st.g.gm[1]}), the Term 2 Exam score dropped from ${st.t1}/60 (${t1Pct.toFixed(1)}%) to ${st.t2}/60 (${t2Pct.toFixed(1)}%).`;
     tagSummary = `Paalala sa Pagsusulit: Bagama't pasado ang grado sa SF9 (${st.g.gm[1]}), bumaba ang iskor sa Term 2 Exam mula ${st.t1}/60 (${t1Pct.toFixed(1)}%) patungong ${st.t2}/60 (${t2Pct.toFixed(1)}%).`;
@@ -1868,7 +1894,6 @@ function renderAsh4Advice(st, t1Pct, t2Pct, teDiff) {
     engBullets.push(`Schedule guided practice on Term 2 Applying competencies and timed 60-item mock drills before Term 3 assessments to close the gap.`);
     tagBullets.push(`Magplano ng guided practice sa Term 2 Applying competencies at magsagawa ng timed 60-item mock drills bago ang Term 3 assessments para mahabol ang agwat.`);
 
-  // --- Scenario 3: Strong Standing ---
   } else if (t2Pct >= 75) {
     engSummary = `Strong Term 2 Standing: ${firstName} met the 75% General Mathematics Term Exam benchmark at ${st.t2}/60 (${t2Pct.toFixed(1)}%) alongside an SF9 grade of ${st.g.gm[1]}.`;
     tagSummary = `Matatag na Katayuan sa Term 2: Naabot ni ${firstName} ang 75% na pamantayan sa Term Exam sa ${st.t2}/60 (${t2Pct.toFixed(1)}%) kasama ang ${st.g.gm[1]} na grado sa SF9.`;
@@ -1876,7 +1901,6 @@ function renderAsh4Advice(st, t1Pct, t2Pct, teDiff) {
     engBullets.push(`Consolidate core problem-solving fluency and tackle higher-order Evaluating and Analyzing exercises to move from ${getDescriptor(t2Pct)} into Advancing.`);
     tagBullets.push(`Paghusayin ang problem-solving skills at magsanay sa Evaluating at Analyzing exercises para umangat mula ${getDescriptor(t2Pct)} patungong Advancing.`);
 
-  // --- Scenario 4: Steady / Target Ahead ---
   } else {
     engSummary = `Steady Progress: ${firstName} earned ${st.g.gm[1]} in SF9 General Mathematics and scored ${st.t2}/60 (${t2Pct.toFixed(1)}%) on the Term 2 Exam (${teDiff >= 0 ? '+' + teDiff : teDiff} pts from Term 1).`;
     tagSummary = `Tuluy-tuloy na Pag-unlad: Nakakuha si ${firstName} ng ${st.g.gm[1]} sa SF9 at ${st.t2}/60 (${t2Pct.toFixed(1)}%) sa Term 2 Exam (${teDiff >= 0 ? '+' + teDiff : teDiff} puntos mula Term 1).`;
@@ -1885,7 +1909,6 @@ function renderAsh4Advice(st, t1Pct, t2Pct, teDiff) {
     tagBullets.push(`Tulay sa 75% Passing Standard: Magpokus sa lingguhang pagsasanay ng Applying word problems para makuha ang natitirang ${Math.max(1, 45 - st.t2)} tamang sagot.`);
   }
 
-  // --- Mabisang Komunikasyon (Classwide Watch Area) ---
   const mkT2 = st.g.mk[1];
   const mkDiff = mkT2 - st.g.mk[0];
   if (mkT2 < 80) {
@@ -1896,7 +1919,6 @@ function renderAsh4Advice(st, t1Pct, t2Pct, teDiff) {
     tagBullets.push(`Napapanatili ang ${mkT2} sa Mabisang Komunikasyon at ${st.g.ec[1]} sa Effective Communication — isang matibay na pundasyon para sa Term 3.`);
   }
 
-  // --- Strengths & T3 Elective ---
   const bestCore = [
     { label: 'General Mathematics', tagLabel: 'General Mathematics', val: st.g.gm[1] },
     { label: 'General Science', tagLabel: 'General Science', val: st.g.gs[1] },
@@ -1907,7 +1929,6 @@ function renderAsh4Advice(st, t1Pct, t2Pct, teDiff) {
   engBullets.push(`Strengths & Term 3 Elective (Creative Composition 1): Leverage top performance in ${bestCore.label} (${bestCore.val}) as you transition from PPG (${st.g.ppg}) into Creative Composition 1.`);
   tagBullets.push(`Kalakasan at Term 3 Elective (Creative Composition 1): Gamitin ang mataas na marka sa ${bestCore.tagLabel} (${bestCore.val}) sa pagpasok mula sa PPG (${st.g.ppg}) patungong Creative Composition 1.`);
 
-  // Update DOM with both screen view and print view
   adviceContainer.innerHTML = `
     <div style="width: 100%;" class="screen-only-advice">
       <span class="chip positive">Term 3 Guidance</span>
@@ -1928,7 +1949,6 @@ function renderAsh4Advice(st, t1Pct, t2Pct, teDiff) {
   `;
 }
 
-// Helper function to trigger print and set the date
 function printAsh4Record() {
   const dateEl = document.getElementById('print-date');
   if (dateEl) {
@@ -1959,7 +1979,6 @@ function handleSignup(event) {
   
   if (!status || !statusText) return;
 
-  // 1. Validate inputs
   if (!name || !emailOk) {
     status.className = 'notice error';
     status.style.display = 'flex';
@@ -1977,7 +1996,6 @@ function handleSignup(event) {
     return;
   }
 
-  // 2. Validate Checkbox
   if (!agreeEl || !agreeEl.checked) {
     status.className = 'notice error';
     status.style.display = 'flex';
@@ -1985,7 +2003,6 @@ function handleSignup(event) {
     return;
   }
 
-  // 3. Prepare data payload
   const payload = {
     timestamp: new Date().toISOString(),
     name: name,
@@ -1996,13 +2013,11 @@ function handleSignup(event) {
     agree: "Yes"
   };
 
-  // 4. Show loading state
   const btn = event.target.querySelector('button[type="submit"]');
   const originalBtnText = btn.textContent;
   btn.textContent = 'Sending...';
   btn.disabled = true;
 
-  // 5. Send to Google Sheets (Your specific URL)
   const scriptUrl = 'https://script.google.com/macros/s/AKfycbxuK_6VB3HAKo6XlcHkptsLbl5bCPfFWo5mwx3kdhDVG69TT0BM5GbuEPFkCLHbj4JR/exec'; 
 
   fetch(scriptUrl, {
@@ -2015,7 +2030,6 @@ function handleSignup(event) {
     status.style.display = 'flex';
     statusText.textContent = 'Thanks, ' + name.split(' ')[0] + '! Your request for ' + apps.join(', ') + ' is queued. Check ' + email + ' within 48 hours for your activation link.';
     
-    // Reset form
     event.target.reset();
     btn.textContent = originalBtnText;
     btn.disabled = false;
@@ -2028,6 +2042,7 @@ function handleSignup(event) {
     btn.disabled = false;
   });
 }
+
 /* =========================================================================
    9. INIT
    ========================================================================= */
