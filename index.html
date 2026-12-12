@@ -6,17 +6,19 @@
   <meta name="artifact-type" content="landing">
   <meta name="design-style" content="showroom">
   <title>techieTEACHER — ClassRecord · CIES · Math@11 · NCPClassHub | explainexplore.com</title>
-  
   <meta name="description" content="DO.15s2026-compliant grading, offline PWA, and free edtech apps for Grades 4–12 educators. ClassRecord · Math@11 · TestChecker · NCPClassHub inquiry.">
+  
+  <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="techieTEACHER — ClassRecord · CIES · Math@11 · NCPClassHub">
   <meta property="og:description" content="DO.15s2026-compliant grading, offline PWA, and free edtech apps for Grades 4–12 educators.">
   <meta property="og:url" content="https://explainexplore.com/">
-  <meta property="og:image" content="https://explainexplore.com/assets/og-image.png">
+  <meta property="og:image" content="https://explainexplore.com/explainexplore-logo.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/jpeg" href="/explainexplore-logo.jpg">
-  <link rel="apple-touch-icon" href="/explainexplore-logo.jpg">  
   <link rel="canonical" href="https://explainexplore.com/">
+  <link rel="icon" type="image/jpeg" href="/explainexplore-logo.jpg">
+  <link rel="apple-touch-icon" href="/explainexplore-logo.jpg">
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
@@ -87,24 +89,18 @@
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-    
     html, body {
-      overflow-x: hidden;
+      overflow-x: clip;
       margin: 0; padding: 0;
+   padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: env(safe-area-inset-bottom);
       background: var(--background);
       color: var(--on-surface);
       font-family: var(--font-body);
       font-size: var(--body-size);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-    }
-    
-    body {
-      padding-right: env(safe-area-inset-right);
-      padding-bottom: env(safe-area-inset-bottom);
-      padding-left: env(safe-area-inset-left);
-      min-height: 100vh;
-      min-height: 100dvh; 
     }
     section[id] { scroll-margin-top: 5rem; }
     :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -122,25 +118,18 @@
     .band.alt { background: var(--surface-container-low); }
     .band.alt .tile { background: var(--background); }
 
-    /* Header */
+    /* Header & Logos */
     .site-header {
       position: sticky; top: 0; z-index: 100;
       background: rgba(251, 251, 253, 0.92);
       backdrop-filter: saturate(180%) blur(12px);
       -webkit-backdrop-filter: saturate(180%) blur(12px);
       border-bottom: 1px solid var(--outline-variant);
-      padding-top: calc(var(--space-sm) + env(safe-area-inset-top));
-      padding-bottom: var(--space-sm);
+      padding-block: var(--space-sm);
     }
     .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; }
     .brand-group { display: flex; align-items: center; gap: var(--space-sm); text-decoration: none; color: var(--on-surface); }
-    .brand-mark {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 2.25rem; height: 2.25rem; border-radius: var(--rounded);
-      background: var(--primary); color: var(--on-primary);
-      font-family: var(--font-headline); font-weight: 700; font-size: 0.9375rem;
-      letter-spacing: var(--heading-tracking); flex-shrink: 0;
-    }
+    
     .brand-logo {
       display: inline-block;
       width: 40px;
@@ -150,6 +139,7 @@
       background: var(--background);
       flex-shrink: 0;
     }
+
     .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
     .brand-name { font-family: var(--font-headline); font-weight: 700; font-size: 1.0625rem; letter-spacing: var(--heading-tracking); }
     .brand-sub { font-size: var(--label-size); font-weight: 500; color: var(--on-surface-variant); }
@@ -162,7 +152,6 @@
       transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
     }
     .nav-link:hover { background: var(--surface-container-low); color: var(--primary); }
-    .nav-link.is-external::after { content: var(--external); font-size: 0.75em; color: var(--on-surface-variant); margin-left: 0.2em; transform: translateY(-0.15em); display: inline-block; }
     .nav-link.is-cta { background: var(--primary); color: var(--on-primary); padding-inline: var(--space-lg); }
     .nav-link.is-cta:hover { background: var(--primary-hover); color: var(--on-primary); }
 
@@ -187,6 +176,13 @@
     .headline-stack .lede {
       margin: var(--space-md) auto 0; max-width: 62ch;
       font-size: var(--subhead-size); color: var(--on-surface-variant); line-height: 1.5;
+    }
+    .section-logo {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      margin: 0 auto var(--space-sm);
+      display: block;
     }
 
     /* Buttons */
@@ -294,15 +290,6 @@
     .mini-stat .d.positive { color: var(--positive); }
     .mini-stat .d.negative { color: var(--error); }
 
-    .table-wrapper {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch; 
-    }
-    .table-wrapper table {
-      min-width: 600px; 
-    }
-    
     /* Chart box */
     .chart-box { position: relative; width: 100%; min-height: 280px; }
 
@@ -340,7 +327,7 @@
     .tag.error { background: var(--error-container); color: var(--error); }
     .tag.positive { background: var(--positive-container); color: var(--positive); }
 
-    /* App cards */
+    /* App cards with Logos */
     .app-card {
       display: flex; flex-direction: column; gap: var(--space-md);
       background: var(--surface-container-low); border-radius: var(--rounded-lg);
@@ -351,15 +338,16 @@
     .band.alt .app-card { background: var(--background); }
     .app-card:hover { box-shadow: var(--tile-shadow-hover); transform: translateY(-3px); }
     .app-card-head { display: flex; align-items: center; gap: var(--space-md); }
-    .app-icon {
-      width: 48px; height: 48px; border-radius: var(--rounded-md);
-      display: inline-flex; align-items: center; justify-content: center;
-      background: var(--primary-container); color: var(--on-primary-container);
+    
+    .app-logo {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: var(--rounded-md);
+      background: var(--background);
       flex-shrink: 0;
     }
-    .app-icon.green  { background: var(--positive-container); color: var(--positive); }
-    .app-icon.orange { background: var(--secondary-container); color: var(--secondary); }
-    .app-icon.purple { background: var(--data-4-soft); color: var(--data-4); }
+
     .app-card h3 { margin: 0; font-family: var(--font-headline); font-size: 1.125rem; font-weight: 700; letter-spacing: var(--heading-tracking); line-height: 1.2; }
     .app-url { font-family: var(--font-label); font-size: var(--label-size); color: var(--primary); font-weight: 500; margin-top: 2px; word-break: break-word; }
     .app-card p { margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant); line-height: 1.5; }
@@ -383,13 +371,11 @@
     /* Forms */
     .field { display: flex; flex-direction: column; gap: var(--space-xs); flex: 1 1 240px; }
     .field-label { font-family: var(--font-label); font-size: var(--label-size); font-weight: 500; color: var(--on-surface-variant); }
-    
     .input, .select {
       min-height: 44px; padding: var(--space-sm) var(--space-md);
       border-radius: var(--rounded); border: 1px solid var(--outline);
       background: var(--background); color: var(--on-surface);
-      font-family: var(--font-body); font-size: 16px; 
-      width: 100%;
+      font-family: var(--font-body); font-size: 0.9375rem; width: 100%;
       transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
     }
     .select { padding-right: var(--space-xl); }
@@ -427,6 +413,26 @@
 
     .advice-list { margin: var(--space-sm) 0 0; padding-left: var(--space-lg); display: grid; gap: var(--space-sm); font-size: 0.875rem; line-height: 1.5; }
 
+    /* Collaborator Frame */
+    .avatar-frame {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto var(--space-md);
+      border: 4px solid var(--outline-variant);
+      box-shadow: var(--tile-shadow-hover);
+      position: relative;
+      background: var(--surface-container);
+    }
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* Adjusts the crop to focus on the face in the poster */
+      object-position: center 20%; 
+    }
+
     /* Footer */
     .site-footer { background: var(--background); border-top: 1px solid var(--outline-variant); padding-block: var(--space-xl); }
     .footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-xl); flex-wrap: wrap; }
@@ -447,6 +453,11 @@
     }
     .footer-col a:hover { color: var(--primary); text-decoration: underline; }
     .footer-col a.ext::after { content: var(--external); font-size: 0.75em; color: var(--on-surface-variant); margin-left: 0.25em; transform: translateY(-0.1em); display: inline-block; }
+    
+    /* Footer App Logos */
+    .footer-app-link { display: inline-flex; align-items: center; gap: var(--space-sm); }
+    .footer-app-link img { width: 18px; height: 18px; object-fit: contain; border-radius: 4px; flex-shrink: 0; }
+
     .footer-bottom {
       margin-top: var(--space-xl); padding-top: var(--space-md);
       border-top: 1px solid var(--outline-variant);
@@ -459,24 +470,7 @@
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
     .hidden { display: none !important; }
-    
-    .inquiry-form {
-      display: flex;
-      flex-direction: column;
-      gap: 16px; 
-    }
-    .inquiry-form input,
-    .inquiry-form textarea {
-      font-size: 16px; 
-      padding: 12px;
-      width: 100%;
-      box-sizing: border-box;
-    }
-    .inquiry-form button {
-      min-height: 48px; 
-      font-size: 16px;
-    }
-    
+
     /* Responsive */
     @media (max-width: 960px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -516,6 +510,7 @@
         <a href="#apps" class="nav-link">Apps</a>
         <a href="#ncpclasshub" class="nav-link">NCPClassHub</a>
         <a href="#math11" class="nav-link">Math@11</a>
+        <a href="#collaborators" class="nav-link">Collaborators</a>
         <a href="/blog/" class="nav-link">Blog</a>
         <a href="#signup" class="nav-link is-cta">Sign Up Free</a>
       </div>
@@ -524,7 +519,6 @@
 </header>
 
 <main>
-
   <!-- HERO -->
   <section class="band" id="home">
     <div class="container">
@@ -532,7 +526,7 @@
         <p class="eyebrow">explainexplore.com · techieTEACHER · #explainexplore</p>
         <h1>ClassRecord, Math@11, and free edtech — one ecosystem.</h1>
         <p class="lede">
-          DO.15s2026-compliant grading, automated item analysis, an offline-ready General Mathematics PWA, and the NCPClassHub parent inquiry portal — built for Grades 4–12 educators, SSHS learners, and schools.
+          DO.15s2026-compliant grading, automated item analysis, an offline-ready General Mathematics PWA, and the NCPClassHub parent inquiry portal — built for Grades 4–12 educators, SSHS learners, and (enrolled) SCHOOL.
         </p>
         <div class="action-row">
           <a href="#apps" class="btn-primary">
@@ -631,14 +625,14 @@
         <p class="eyebrow">Sign Up · Free Edtech Apps</p>
         <h2>One account. Four tools. Each with its own home.</h2>
         <p class="lede">
-          Every app below is live on its own subdomain. Open it directly, or request free access and we'll provision your account within 48 hours.
+          Register once to unlock ClassRecord, *Math@11, *TestChecker, and *NCPClassHub inquiry access. Privileges exclusively given to my colleagues in my stationed school, ABSOLUTE NO COST. Others, FREE PRO Accounts are provisioned by email within 48 hours.
         </p>
       </div>
 
       <div class="app-grid reveal">
         <a class="app-card" href="https://classrecord.explainexplore.com">
           <div class="app-card-head">
-            <div class="app-icon"><i data-lucide="clipboard-list" width="24" height="24" aria-hidden="true"></i></div>
+            <img src="classrecord-logo.png" alt="ClassRecord logo" class="app-logo" width="48" height="48">
             <div>
               <h3>ClassRecord</h3>
               <div class="app-url">classrecord.explainexplore.com</div>
@@ -650,7 +644,7 @@
 
         <a class="app-card" href="https://generalmath11.explainexplore.com">
           <div class="app-card-head">
-            <div class="app-icon green"><i data-lucide="sigma" width="24" height="24" aria-hidden="true"></i></div>
+            <img src="math-logo.png" alt="Math@11 logo" class="app-logo" width="48" height="48">
             <div>
               <h3>Math@11</h3>
               <div class="app-url">generalmath11.explainexplore.com</div>
@@ -662,7 +656,7 @@
 
         <a class="app-card" href="https://testchecker.explainexplore.com">
           <div class="app-card-head">
-            <div class="app-icon orange"><i data-lucide="check-square" width="24" height="24" aria-hidden="true"></i></div>
+            <img src="testchecker-logo.png" alt="TestChecker logo" class="app-logo" width="48" height="48">
             <div>
               <h3>TestChecker</h3>
               <div class="app-url">testchecker.explainexplore.com</div>
@@ -674,13 +668,13 @@
 
         <a class="app-card is-internal" href="#ncpclasshub">
           <div class="app-card-head">
-            <div class="app-icon purple"><i data-lucide="users" width="24" height="24" aria-hidden="true"></i></div>
+            <img src="ncpclasshub-logo.png" alt="NCPClassHub logo" class="app-logo" width="48" height="48">
             <div>
               <h3>NCPClassHub</h3>
               <div class="app-url">Parent inquiry · A***4</div>
             </div>
           </div>
-          <p>Parent grade inquiry and class reports for Grade 11 – A***4 at MLV VTS. SHA-256 gated individual lookup, Term 1 vs Term 2 progress, GenMath diagnostics.</p>
+          <p>Parent grade inquiry and class reports for Grade 11 – A***4 at the enrolled school. SHA-256 gated individual lookup, Term 1 vs Term 2 progress, GenMath diagnostics.</p>
           <span class="app-cta">View A***4 reports</span>
         </a>
       </div>
@@ -698,6 +692,7 @@
   <section class="band alt" id="ncpclasshub">
     <div class="container">
       <div class="headline-stack">
+        <img src="ncpclasshub-logo.png" alt="NCPClassHub logo" class="section-logo" width="64" height="64">
         <p class="eyebrow">NCPClassHub · Parent Grade Inquiry</p>
         <h2>Grade 11 – A***4 · Term 1 &amp; Term 2 Progress</h2>
         <p class="lede">
@@ -819,7 +814,7 @@
             </div>
           </div>
         </div>
-        <div class="table-wrapper" style="max-height: 400px; overflow-y: auto;">
+        <div class="table-wrap" style="max-height: 400px; overflow-y: auto;">
           <table class="data-table" aria-label="60-item analysis">
             <thead>
               <tr>
@@ -874,20 +869,20 @@
           <span class="chip">SHA-256 Access Gate</span>
           <h3 class="tile-title" style="margin-top: var(--space-sm);">Unlock Individual Student Record</h3>
           <p class="tile-subtitle">
-            Enter your child's access code using <strong>LASTNAME + MMDDYYYY</strong>. Spaces, case, and Ñ/N variations are normalized automatically. The code is hashed in-browser — no roster or individual grade is ever publicly visible. REMINDER THAT THIS IS NOT OFFICIAL UNLESS DOCUMENT IS SIGNED. See the teacher soon.
+             Enter your child's access code using <strong>LASTNAME + MMDDYYYY</strong>. Spaces, case, and Ñ/N variations are normalized automatically. The code is hashed in-browser — no roster or individual grade is ever publicly visible. REMINDER THAT THIS IS NOT OFFICIAL UNLESS DOCUMENT IS SIGNED. See the teacher soon.
           </p>
           <form id="ash4-inquiry-form" onsubmit="handleAsh4Inquiry(event)" novalidate style="margin-top: var(--space-md);">
             <div class="field">
               <label class="field-label" for="ash4-access-code">Student Access Code</label>
               <div class="inquiry-gate-row">
-                <input id="ash4-access-code" class="input" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. LASTNAME11302010" aria-describedby="ash4-code-help">
+                <input id="ash4-access-code" class="input" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. APLIYEDO07032010" aria-describedby="ash4-code-help">
                 <button type="submit" class="btn-primary">
                   <i data-lucide="lock-open" width="16" height="16" aria-hidden="true"></i>
                   View
                 </button>
               </div>
               <span id="ash4-code-help" class="tile-subtitle" style="font-size: var(--label-size); margin-top: var(--space-xs); display: block;">
-                Example: <code>LASTNAME11302010</code> or <code>COZ09242010</code>
+                Example: <code>APLIYEDO07032010</code> or <code>SURNAMECODENUMBER</code>
               </span>
             </div>
           </form>
@@ -972,7 +967,7 @@
               </div>
             </div>
 
-            <div class="table-wrapper">
+            <div class="table-wrap">
               <table class="data-table" aria-label="Individual student SF9 grades">
                 <thead>
                   <tr>
@@ -1002,7 +997,7 @@
       <div class="notice info reveal" style="margin-top: var(--space-lg);">
         <i data-lucide="user-check" width="18" height="18" aria-hidden="true" style="flex-shrink:0;"></i>
         <span>
-          <strong>Maintained by Sir Neljohn</strong> · Grade 11 – A***4 Adviser · TEACHER VI· ClassRecordCIES v3.0.4 (DO 015, s. 2026 compliant) · Synced from <code>classrecord.explainexplore.com</code>.
+          <strong>Maintained by Sir Neljohn</strong> · Grade 11 – A***4 Adviser · (enrolled) SCHOOL · ClassRecordCIES v3.0.4 (DO 015, s. 2026 compliant) · Synced from <code>classrecord.explainexplore.com</code>.
         </span>
       </div>
     </div>
@@ -1012,6 +1007,7 @@
   <section class="band" id="math11">
     <div class="container">
       <div class="headline-stack">
+        <img src="math-logo.png" alt="Math@11 logo" class="section-logo" width="64" height="64">
         <p class="eyebrow">Preview · Math@11</p>
         <h2>Installed like a native app. Built to survive zero signal.</h2>
         <p class="lede">
@@ -1070,8 +1066,46 @@
     </div>
   </section>
 
+  <!-- COLLABORATORS SECTION (OWNER PROFILE) -->
+  <section class="band alt" id="collaborators">
+    <div class="container">
+      <div class="headline-stack">
+        <p class="eyebrow">Collaborators</p>
+        <h2>Built by educators, for educators</h2>
+        <p class="lede">
+          The explainexplore.com ecosystem is a collaborative effort to bring modern, accessible digital tools to every DepEd classroom. Open for now is Math@11 app to populate lesson contents and you can use the app you your class will ALL FEATURES.
+        </p>
+      </div>
+
+      <div class="card-grid reveal">
+        <div class="tile" style="text-align: center;">
+          <div class="avatar-frame">
+            <!-- Using your updated file name for the owner profile -->
+            <img src="profile-pic-Sir-Neljohn.png" alt="Sir Neljohn">
+          </div>
+          <h3 class="tile-title">Sir Neljohn</h3>
+          <p class="tile-subtitle" style="margin-inline: auto;">Creator &amp; Lead Developer</p>
+          <p class="tile-subtitle" style="margin-inline: auto; margin-top: var(--space-sm);">
+            Teacher VI · (enrolled) SCHOOL · Grade 11 – A***4 Adviser
+          </p>
+          <div style="margin-top: var(--space-md);">
+            <span class="chip">ClassRecordCIES</span>
+            <span class="chip positive" style="margin-left: var(--space-xs);">Math@11</span>
+          </div>
+        </div>
+
+        <div class="tile" style="text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; background: var(--surface-container); border: 1px dashed var(--outline);">
+          <i data-lucide="users" width="48" height="48" style="color: var(--on-surface-variant); margin-bottom: var(--space-md);"></i>
+          <h3 class="tile-title">Open for Collaboration</h3>
+          <p class="tile-subtitle" style="margin-inline: auto;">We are always looking for educators, developers, and designers to help expand the platform.</p>
+          <a href="#signup" class="btn-secondary" style="margin-top: var(--space-lg);">Join the Ecosystem</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- BLOG -->
-  <section class="band alt" id="blog">
+  <section class="band" id="blog">
     <div class="container">
       <div class="headline-stack">
         <p class="eyebrow">Home · Articles &amp; Blog</p>
@@ -1113,7 +1147,7 @@
   </section>
 
   <!-- SIGNUP -->
-  <section class="band" id="signup">
+  <section class="band alt" id="signup">
     <div class="container">
       <div class="headline-stack">
         <p class="eyebrow">Sign Up · Free Edtech Apps</p>
@@ -1140,7 +1174,7 @@
           <div class="form-row" style="margin-top: var(--space-md);">
             <div class="field">
               <label for="signup-school">School / Division</label>
-              <input id="signup-school" class="input" type="text" placeholder="School" autocomplete="organization">
+              <input id="signup-school" class="input" type="text" placeholder="(enrolled) SCHOOL" autocomplete="organization">
             </div>
             <div class="field">
               <label for="signup-role">Role</label>
@@ -1184,7 +1218,7 @@
     <div class="footer-top">
       <div class="footer-brand">
         <a href="/" class="brand-group">
-          <span class="brand-mark" aria-hidden="true">eE</span>
+          <img src="explainexplore-logo.jpg" alt="explainexplore.com" class="brand-logo" width="40" height="40">
           <span class="brand-text">
             <span class="brand-name">techieTEACHER</span>
             <span class="brand-sub">explainexplore.com · #explainexplore</span>
@@ -1202,6 +1236,7 @@
             <li><a href="#cies">CIES ecosystem</a></li>
             <li><a href="#apps">App suite</a></li>
             <li><a href="#ncpclasshub">NCPClassHub inquiry</a></li>
+            <li><a href="#collaborators">Collaborators</a></li>
             <li><a href="/blog/">Articles &amp; blog</a></li>
             <li><a href="#signup">Sign up free</a></li>
           </ul>
@@ -1209,10 +1244,10 @@
         <div class="footer-col">
           <h4>Apps</h4>
           <ul>
-            <li><a class="ext" href="https://classrecord.explainexplore.com">ClassRecord</a></li>
-            <li><a class="ext" href="https://generalmath11.explainexplore.com">Math@11</a></li>
-            <li><a class="ext" href="https://testchecker.explainexplore.com">TestChecker</a></li>
-            <li><a href="#ncpclasshub">NCPClassHub · A***4</a></li>
+            <li><a class="ext footer-app-link" href="https://classrecord.explainexplore.com"><img src="classrecord-logo.png" alt="" width="18" height="18">ClassRecord</a></li>
+            <li><a class="ext footer-app-link" href="https://generalmath11.explainexplore.com"><img src="math-logo.png" alt="" width="18" height="18">Math@11</a></li>
+            <li><a class="ext footer-app-link" href="https://testchecker.explainexplore.com"><img src="testchecker-logo.png" alt="" width="18" height="18">TestChecker</a></li>
+            <li><a class="footer-app-link" href="#ncpclasshub"><img src="ncpclasshub-logo.png" alt="" width="18" height="18">NCPClassHub · A***4</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -1239,6 +1274,7 @@
    ========================================================================= */
 const SPEC_CONTENT = {
   windows: `
+    <img src="classrecord-logo.png" alt="ClassRecord logo" width="48" height="48" style="margin-bottom: var(--space-sm); object-fit: contain; border-radius: var(--rounded-md);">
     <h4 style="margin:0 0 var(--space-sm); font-family:var(--font-headline); font-size:1.125rem; letter-spacing:var(--heading-tracking);">Offline Windows Install · ClassRecordCIES v3.0.4</h4>
     <p class="tile-subtitle" style="margin:0 0 var(--space-md);">A self-contained desktop build for computer labs and school offices with unreliable connectivity. Installs the full DO.15s2026 grading engine, SF9 mastersheets, and Bloom's item analysis locally.</p>
     <ul class="feature-list">
@@ -1250,6 +1286,7 @@ const SPEC_CONTENT = {
     <div style="margin-top: var(--space-lg);"><a href="#signup" class="link-more">Request the installer</a></div>
   `,
   web: `
+    <img src="classrecord-logo.png" alt="ClassRecord logo" width="48" height="48" style="margin-bottom: var(--space-sm); object-fit: contain; border-radius: var(--rounded-md);">
     <h4 style="margin:0 0 var(--space-sm); font-family:var(--font-headline); font-size:1.125rem; letter-spacing:var(--heading-tracking);">Online Web-App · macOS, Linux &amp; All OS</h4>
     <p class="tile-subtitle" style="margin:0 0 var(--space-md);">Browser-based access for teachers on macOS, Linux, ChromeOS, and tablets. Same grading engine, no installer, updates automatically. ClassRecord is online-only at <code>classrecord.explainexplore.com</code>.</p>
     <ul class="feature-list">
@@ -1260,6 +1297,7 @@ const SPEC_CONTENT = {
     <div style="margin-top: var(--space-lg);"><a href="https://classrecord.explainexplore.com" class="link-more is-external">Open ClassRecord web-app</a></div>
   `,
   sshs: `
+    <img src="math-logo.png" alt="Math@11 logo" width="48" height="48" style="margin-bottom: var(--space-sm); object-fit: contain; border-radius: var(--rounded-md);">
     <h4 style="margin:0 0 var(--space-sm); font-family:var(--font-headline); font-size:1.125rem; letter-spacing:var(--heading-tracking);">SSHS General Mathematics Students · Math@11</h4>
     <p class="tile-subtitle" style="margin:0 0 var(--space-md);">Term 2 General Mathematics learners use Math@11 as a standalone PWA: install once, study offline, receive worked solutions on every PR/CK/EX item.</p>
     <ul class="feature-list">
@@ -1474,6 +1512,7 @@ const RAW_VAULT = [
   { k:'JNZVANY59727554', n:'WAMINAL, DAPHNIE SOPHIA MAEVE', bd:'04/27/2009', t1:36, t2:44, g:{ecmk:[91,85],ec:[90,89],mk:[91,81],gm:[85,90],gs:[89,90],lcs:[89,93],pk:[91,93],phi:90,ppg:88} }
 ];
 
+
 const VAULT_MAP = new Map();
 (function buildVault() {
   for (let i = 0; i < RAW_VAULT.length; i++) {
@@ -1655,7 +1694,7 @@ function handleAsh4Inquiry(evt) {
   const normalized = normalizeAccessInput(inputEl.value);
   if (normalized.length < 10) {
     statusEl.className = 'inquiry-status error visible';
-    statusEl.textContent = 'Incomplete access code. Enter the student\'s last name followed by the 8-digit in MMDDYYYY format (e.g., LASTNAME11302010).';
+    statusEl.textContent = 'Incomplete access code. Enter the student\'s last name followed by the 8-digit birthdate in MMDDYYYY format (e.g., APLIYEDO07032010).';
     return;
   }
 
@@ -1669,7 +1708,7 @@ function handleAsh4Inquiry(evt) {
   }
 
   statusEl.className = 'inquiry-status success visible';
-  statusEl.textContent = 'Access verified. Error might occur, it\'s better to get your credential from the teacher. Displaying confidential trimester report for ' + record.n + '.';
+  statusEl.textContent = 'Access verified. Displaying confidential trimester report for ' + record.n + '.';
   renderAsh4Student(record);
 }
 
@@ -1693,8 +1732,8 @@ function renderAsh4Student(st) {
   const t1Pct = (st.t1 / 60) * 100;
   const t2Pct = (st.t2 / 60) * 100;
   const teDiff = st.t2 - st.t1;
-  const t1CoreAvg = (st.g.ecmk[0] + st.g.gm[0] + st.g.gs[0] + st.g.lcs[0] + st.g.pk[0]) / 5;
-  const t2CoreAvg = (st.g.ecmk[1] + st.g.gm[1] + st.g.gs[1] + st.g.lcs[1] + st.g.pk[1]) / 5;
+  const t1CoreAvg = (st.g.ecmk[0] + st.g.gm[0] + st.g.gs[0] + st.g.lcs[0] + st.g.pk) / 5;
+  const t2CoreAvg = (st.g.ecmk[1] + st.g.gm[1] + st.g.gs[1] + st.g.lcs[1]) / 4;
 
   function setText(id, val, cls) {
     const el = document.getElementById(id);
@@ -1729,7 +1768,7 @@ function renderAsh4Student(st) {
       { name: 'General Mathematics', t1: st.g.gm[0], t2: st.g.gm[1] },
       { name: 'General Science', t1: st.g.gs[0], t2: st.g.gs[1] },
       { name: 'Life and Career Skills', t1: st.g.lcs[0], t2: st.g.lcs[1] },
-      { name: 'Pag-aaral ng Kasaysayan', t1: st.g.pk[0], t2: st.g.pk[1] }
+      { name: 'Pag-aaral ng Kasaysayan', t1: st.g.pk, t2: null }
     ];
     let rowsHtml = '<tr class="group-band"><td colspan="5">Core Subjects</td></tr>';
     for (let i = 0; i < coreList.length; i++) {
