@@ -1,10 +1,9 @@
-# terms.html (Code & Documentation)
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Terms & Conditions - tech.explainexplore.com</title>
+  <title>Terms &amp; Conditions — ExplainExplore Platform</title>
   <style>
     :root {
       --navy-dark: #0A192F;
@@ -16,152 +15,473 @@
       --slate-text: #CCD6F6;
       --gold-accent: #FFD700;
       --green-pass: #00E676;
+      --border-cyan: rgba(0, 229, 255, 0.2);
+      --bg-cyan-soft: rgba(0, 229, 255, 0.08);
     }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background-color: var(--navy-dark);
       color: var(--slate-text);
-      line-height: 1.6;
+      line-height: 1.7;
       margin: 0;
       padding: 0;
     }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
     header {
       background: linear-gradient(135deg, #0A192F 0%, #112240 100%);
       border-bottom: 2px solid var(--cyan-electric);
-      padding: 2rem 1rem;
+      padding: 2.5rem 1rem 2rem;
       text-align: center;
     }
+
     header h1 {
       color: var(--white-pure);
-      margin: 0 0 0.5rem 0;
-      font-size: 2.2rem;
-      letter-spacing: 1px;
+      margin: 0 0 0.35rem;
+      font-size: 2.25rem;
+      letter-spacing: 0.5px;
     }
-    header p {
+
+    header .subtitle {
       color: var(--cyan-electric);
       margin: 0;
       font-weight: 600;
+      font-size: 1.05rem;
     }
+
+    header .meta {
+      color: var(--slate-light);
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+
     .badge {
       display: inline-block;
-      background: rgba(0, 229, 255, 0.1);
+      background: var(--bg-cyan-soft);
       color: var(--cyan-electric);
       border: 1px solid var(--cyan-electric);
-      padding: 0.25rem 0.75rem;
-      border-radius: 20px;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
       font-size: 0.85rem;
       margin-top: 1rem;
+      font-weight: 600;
     }
+
     main {
-      max-width: 900px;
-      margin: 2rem auto;
-      padding: 0 1.5rem;
+      padding: 2rem 0 1rem;
     }
+
     section {
       background: var(--navy-card);
-      border: 1px solid rgba(0, 229, 255, 0.2);
-      border-radius: 8px;
-      padding: 1.5rem;
+      border: 1px solid var(--border-cyan);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
       margin-bottom: 1.5rem;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
     }
+
     h2 {
       color: var(--cyan-electric);
-      border-bottom: 1px solid rgba(0, 229, 255, 0.2);
-      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-cyan);
+      padding-bottom: 0.55rem;
       margin-top: 0;
+      font-size: 1.35rem;
+      letter-spacing: 0.2px;
     }
+
     h3 {
       color: var(--white-pure);
-      margin-top: 1rem;
-    }
-    ul, ol {
-      padding-left: 1.2rem;
-    }
-    li {
+      margin-top: 1.25rem;
       margin-bottom: 0.5rem;
+      font-size: 1.05rem;
     }
+
+    p {
+      margin: 0.75rem 0;
+    }
+
+    ul, ol {
+      padding-left: 1.25rem;
+      margin: 0.75rem 0;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    strong {
+      color: var(--white-pure);
+    }
+
     code {
-      background: rgba(0, 229, 255, 0.1);
+      background: var(--bg-cyan-soft);
       color: var(--cyan-electric);
-      padding: 0.2rem 0.4rem;
+      padding: 0.2rem 0.45rem;
       border-radius: 4px;
-      font-family: monospace;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.9em;
     }
+
     table {
       width: 100%;
       border-collapse: collapse;
       margin: 1rem 0;
+      font-size: 0.95rem;
     }
+
     th, td {
-      border: 1px solid rgba(0, 229, 255, 0.2);
-      padding: 0.75rem;
+      border: 1px solid var(--border-cyan);
+      padding: 0.75rem 0.85rem;
       text-align: left;
+      vertical-align: top;
     }
+
     th {
-      background: rgba(0, 229, 255, 0.1);
+      background: var(--bg-cyan-soft);
       color: var(--cyan-electric);
+      font-weight: 600;
     }
-    .footer-note {
-      text-align: center;
-      padding: 2rem 0;
-      color: var(--slate-light);
-      font-size: 0.9rem;
-      border-top: 1px solid rgba(0, 229, 255, 0.1);
-    }
+
     a {
       color: var(--cyan-electric);
       text-decoration: none;
+      transition: color 0.2s ease;
     }
+
     a:hover {
+      color: var(--white-pure);
       text-decoration: underline;
     }
-</style>
+
+    .doc-list {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0 0.5rem;
+    }
+
+    .doc-list li {
+      background: var(--bg-cyan-soft);
+      border: 1px solid var(--border-cyan);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin: 0;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .doc-list li:hover {
+      border-color: var(--cyan-electric);
+      transform: translateY(-2px);
+    }
+
+    .doc-list a {
+      display: block;
+      font-weight: 600;
+    }
+
+    .doc-list small {
+      display: block;
+      color: var(--slate-light);
+      font-size: 0.8rem;
+      margin-top: 0.25rem;
+      font-weight: 400;
+    }
+
+    .callout {
+      background: rgba(255, 215, 0, 0.08);
+      border-left: 4px solid var(--gold-accent);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+      color: var(--slate-text);
+    }
+
+    .callout strong {
+      color: var(--gold-accent);
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 2rem 1rem 2.5rem;
+      color: var(--slate-light);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border-cyan);
+      margin-top: 1rem;
+    }
+
+    .footer-note a {
+      color: var(--cyan-electric);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-weight: 600;
+    }
+
+    .back-link::before {
+      content: "← ";
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.75rem;
+      }
+
+      section {
+        padding: 1.25rem 1.15rem;
+      }
+
+      table {
+        font-size: 0.85rem;
+      }
+    }
+  </style>
 </head>
 <body>
   <header>
-    <h1>eXplain & eXplore Platform</h1>
-    <p>tech.explainexplore.com</p>
-    <div class="badge">Terms and Conditions of Use</div>
+    <div class="container">
+      <h1>eXplain &amp; eXplore Platform</h1>
+      <p class="subtitle">tech.explainexplore.com</p>
+      <div class="badge">Unified Terms and Conditions of Service</div>
+      <p class="meta">
+        Effective Date: 2026 &nbsp;•&nbsp; Developer &amp; Author: ExplainExplore — techieTeacher (Sir Neljohn)
+      </p>
+    </div>
   </header>
-  <main>
-    <section>
-      <h2>1. About the Platform Ecosystem</h2>
+
+  <main class="container">
+    <section id="acceptance">
+      <h2>1. Acceptance of Terms &amp; Scope</h2>
+      <p>
+        By downloading, installing, registering, or accessing any educational software application,
+        web platform, or module under the <strong>ExplainExplore</strong> ecosystem — including
+        <strong>ClassRecordCIES</strong>, <strong>NCPClassHub</strong>, <strong>TestChecker CIES</strong>,
+        and the <code>tech.explainexplore.com</code> portal — you agree to be bound by these Terms and
+        Conditions.
+      </p>
+      <p>
+        A mandatory agreement checkbox is enforced at user login, with logging timestamp and device ID
+        validation.
+      </p>
+    </section>
+
+    <section id="ecosystem">
+      <h2>2. About the Platform Ecosystem</h2>
       <p>The <code>tech.explainexplore.com</code> platform hosts four core educational modules:</p>
       <ul>
-        <li><strong>math@11</strong>: Interactive Grade 11 General Mathematics lab & check-up engine.</li>
-        <li><strong>ncpclasshub</strong>: Student portal, downloadable learning aids, and digital achievement badges.</li>
-        <li><strong>classrecord</strong>: Teacher management hub for rosters, attendance, and DepEd record exports.</li>
-        <li><strong>testchecker</strong>: Optical assessment grading tool and diagnostic item analytics.</li>
+        <li><strong>math@11</strong> — Interactive Grade 11 General Mathematics lab &amp; check-up engine.</li>
+        <li><strong>ncpclasshub</strong> — Student portal, downloadable learning aids, and digital achievement badges.</li>
+        <li><strong>classrecord</strong> — Teacher management hub for rosters, attendance, and DepEd record exports.</li>
+        <li><strong>testchecker</strong> — Optical assessment grading tool and diagnostic item analytics.</li>
       </ul>
     </section>
-    <section>
-      <h2>2. Who May Use the Platform</h2>
-      <p>Designed for Grade 11 General Mathematics learners, teachers, and school staff. Access is authorized via teacher access codes and Student Codes.</p>
+
+    <section id="eligibility">
+      <h2>3. Who May Use the Platform &amp; Access Security</h2>
+      <p>
+        The platform is designed for <strong>Grade 11 General Mathematics learners</strong>,
+        <strong>teachers</strong>, and <strong>school staff</strong>. Access is authorized via teacher
+        access codes and Student Codes.
+      </p>
+      <p>
+        Learners must use only their assigned <strong>Student Code</strong>. Admin access requires
+        hashed teacher codes. Sharing login credentials or using another user's code is prohibited.
+      </p>
     </section>
-    <section>
-      <h2>3. Student Codes and Access Security</h2>
-      <p>Learners must use only their assigned Student Code. Admin access requires hashed teacher codes.</p>
+
+    <section id="license">
+      <h2>4. Software License &amp; Device Tiers</h2>
+      <p>
+        ExplainExplore grants you a non-exclusive, non-transferable license to install and operate the
+        software based on your registered subscription tier:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Tier</th>
+            <th>Device Limit</th>
+            <th>Intended Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Free Tier</strong></td>
+            <td>1 device</td>
+            <td>Individual teacher / student use</td>
+          </tr>
+          <tr>
+            <td><strong>VIP / VIP2 / VIP3</strong></td>
+            <td>Up to 6 devices</td>
+            <td>Small team or personal multi-device use</td>
+          </tr>
+          <tr>
+            <td><strong>VIP4 / VVIP</strong></td>
+            <td>Up to 30 devices</td>
+            <td>Department-wide or institutional deployment</td>
+          </tr>
+        </tbody>
+      </table>
     </section>
-    <section>
-      <h2>4. Acceptable Use Policy</h2>
-      <p>Users agree not to cheat, modify local storage data, bypass check-up submission limits, or tamper with backend scripts.</p>
+
+    <section id="acceptable-use">
+      <h2>5. Acceptable Use Policy</h2>
+
+      <h3>Permitted Uses</h3>
+      <ul>
+        <li>Installing and operating ClassRecordCIES, NCPClassHub, or TestChecker CIES on authorized personal or school computers.</li>
+        <li>Computing, tracking, and managing class records, grades, and item-level test analytics.</li>
+        <li>Exporting official reports in Excel (<code>.xlsx</code>), CSV (<code>.csv</code>), PDF, or HTML formats for school administration, advisers, or department heads.</li>
+      </ul>
+
+      <h3>Prohibited Uses</h3>
+      <ul>
+        <li>Copying, redistributing, decompiling, reverse-engineering, or reselling software source code or binaries.</li>
+        <li>Altering or removing copyright branding, logos, or attribution notices.</li>
+        <li>Using the platform to falsify academic grades, alter official student marks fraudulently, or bypass DepEd guidelines.</li>
+        <li>Sharing login credentials or installing software across more devices than permitted by your subscription plan.</li>
+        <li>Cheating, modifying local storage data, bypassing check-up submission limits, or tampering with backend scripts.</li>
+      </ul>
     </section>
-    <section>
-      <h2>5. Academic Honesty & Official Grades</h2>
-      <p>App check-ups provide formative assessment. Official final grades are determined solely by the teacher under DepEd rules.</p>
+
+    <section id="academic-honesty">
+      <h2>6. Academic Honesty &amp; Official Grades</h2>
+      <p>
+        App check-ups provide <strong>formative assessment</strong>. Official final grades are determined
+        solely by the teacher under DepEd rules. The platform is not a substitute for official school
+        grading policies.
+      </p>
     </section>
-    <section>
-      <h2>6. Intellectual Property</h2>
-      <p>All platform design, branding assets, and mascot artwork (Star & Crescent Moon) belong to Sir Neljohn #techieTeacher explainexplore.</p>
+
+    <section id="privacy">
+      <h2>7. Data Privacy &amp; Local Storage Sovereignty</h2>
+      <ul>
+        <li><strong>100% Local Data Ownership:</strong> All user-entered data (student names, rosters, raw scores, and academic grades) remains the exclusive property of the user and is stored locally in browser storage or local device disk space.</li>
+        <li><strong>Zero Cloud Transmission of Student Data:</strong> ExplainExplore does not collect, track, or transmit student data to any external server.</li>
+        <li><strong>Periodic License Verification:</strong> Software validation connects briefly over HTTPS every 7 days, transmitting only hashed login credentials and a randomized device ID to verify device quotas.</li>
+      </ul>
+      <p>
+        Privacy is governed by our Data Privacy Notice under <strong>RA 10173</strong> (Data Privacy Act
+        of 2012).
+      </p>
     </section>
-    <section>
-      <h2>7. Privacy & Governing Law</h2>
-      <p>Privacy is governed by our Data Privacy Notice under RA 10173. Disputes are governed by the laws of the Republic of the Philippines.</p>
+
+    <section id="backups">
+      <h2>8. User Responsibility &amp; Data Backups</h2>
+      <p>
+        Because ExplainExplore applications run locally without cloud storage backends, users serve as
+        their own local system administrators. Users are solely responsible for:
+      </p>
+      <ul>
+        <li>Performing routine data backups using the <strong>"Save All" (JSON export)</strong> feature before system updates or device maintenance.</li>
+        <li>Safeguarding local backup files stored on physical storage drives.</li>
+      </ul>
+      <div class="callout">
+        <strong>Reminder:</strong> Always export a JSON backup before clearing browser data, updating the
+        application, or performing device maintenance.
+      </div>
     </section>
-    <div class="footer-note">
-      Contact: <code>help@explainexplore.com</code> | App Admin: Sir Neljohn #techieTeacher explainexplore
-    </div>
+
+    <section id="ip">
+      <h2>9. Intellectual Property</h2>
+      <p>
+        All platform design, branding assets, and mascot artwork (<strong>Star &amp; Crescent Moon</strong>)
+        belong to <strong>Sir Neljohn #techieTeacher explainexplore</strong>. Unauthorized copying,
+        redistribution, or removal of attribution is prohibited.
+      </p>
+    </section>
+
+    <section id="deped">
+      <h2>10. Department of Education (DepEd) Non-Affiliation Disclaimer</h2>
+      <p>
+        ClassRecordCIES, NCPClassHub, and ExplainExplore applications are independently developed
+        teacher-made software tools created to assist Philippine educators with
+        <strong>DepEd Order No. 015, s. 2026</strong> grading policy compliance. They are
+        <strong>not officially endorsed, sponsored, or published by the Department of Education of the
+        Philippines</strong>. Grade computations must be verified against official DepEd mandates.
+      </p>
+    </section>
+
+    <section id="liability">
+      <h2>11. Limitation of Liability &amp; Support</h2>
+      <ul>
+        <li><strong>Warranty Disclaimer:</strong> Software is provided "AS IS" without warranties of any kind, express or implied.</li>
+        <li><strong>Limitation of Liability:</strong> ExplainExplore shall not be liable for device data loss, unverified grade errors, or hardware failures.</li>
+      </ul>
+      <p><strong>Technical Support:</strong> Best-effort support is provided via official channels:</p>
+      <ul>
+        <li>Email: <a href="mailto:techieteacher.explore@gmail.com">techieteacher.explore@gmail.com</a></li>
+        <li>Help: <a href="mailto:help@explainexplore.com">help@explainexplore.com</a></li>
+        <li>Facebook: <a href="https://facebook.com/profile.php?id=61592701664393" target="_blank" rel="noopener">facebook.com/profile.php?id=61592701664393</a></li>
+      </ul>
+    </section>
+
+    <section id="governing-law">
+      <h2>12. Governing Law</h2>
+      <p>
+        These Terms and Conditions are governed by the laws of the <strong>Republic of the Philippines</strong>.
+        Disputes shall be subject to the appropriate Philippine courts.
+      </p>
+    </section>
+
+    <section id="documentation">
+      <h2>13. Documentation &amp; Resources</h2>
+      <p>
+        The following files are located in the same repository folder as the portal index. Click any
+        file to view it:
+      </p>
+      <ul class="doc-list">
+        <li>
+          <a href="DOCUMENTATION.md" target="_blank" rel="noopener">DOCUMENTATION.md</a>
+          <small>Full technical and platform documentation</small>
+        </li>
+        <li>
+          <a href="README.md" target="_blank" rel="noopener">README.md</a>
+          <small>Project overview and quick start</small>
+        </li>
+        <li>
+          <a href="SETUP_GUIDE.md" target="_blank" rel="noopener">SETUP_GUIDE.md</a>
+          <small>Installation and configuration guide</small>
+        </li>
+        <li>
+          <a href="USER_GUIDE.md" target="_blank" rel="noopener">USER_GUIDE.md</a>
+          <small>End-user manual and feature guide</small>
+        </li>
+        <li>
+          <a href="Data Privacy Summary Sheet & Orientation Compliance Checklist.md" target="_blank" rel="noopener">
+            Data Privacy Summary Sheet &amp; Orientation Compliance Checklist.md
+          </a>
+          <small>Privacy summary and compliance checklist</small>
+        </li>
+      </ul>
+      <p>
+        <a class="back-link" href="index.html">Return to Portal Index</a>
+      </p>
+    </section>
   </main>
+
+  <footer class="footer-note">
+    <p>
+      Contact: <code>help@explainexplore.com</code> &nbsp;|&nbsp;
+      App Admin: Sir Neljohn #techieTeacher explainexplore
+    </p>
+    <p>
+      Official Portal: <a href="https://tech.explainexplore.com" target="_blank" rel="noopener">tech.explainexplore.com</a>
+      &nbsp;•&nbsp;
+      Terms Link: <a href="https://tech.explainexplore.com/terms" target="_blank" rel="noopener">tech.explainexplore.com/terms</a>
+    </p>
+  </footer>
 </body>
 </html>
-```
