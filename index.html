@@ -393,8 +393,16 @@
       margin-bottom: var(--space-xs);
     }
 
-    /* Scope / nesting diagram */
+   /* Scope / nesting diagram */
     .nest-stack { display: grid; gap: var(--space-md); }
+    .nest-tier {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--primary);
+    }
+    .nest-tier.tier-2 { border-left-color: var(--secondary); margin-left: var(--space-lg); background: var(--background); }
+    .nest-tier.tier-3 { border-left-color: var(--positive); margin-left: calc(var(--space-lg) * 2); background: var(--background); }
     .nest-tier h4 {
       font-family: var(--font-headline);
       font-size: 1rem;
@@ -410,6 +418,10 @@
       display: block;
     }
     .nest-tier p { margin: 0; font-size: 0.875rem; color: var(--on-surface-variant); line-height: 1.55; }
+
+    /* ===== PRINT STYLES (UNCHANGED) ===== */
+    @media print {
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; margin: 0 !important; font-size: 12px; }
 
     /* ===== PRINT STYLES (UNCHANGED) ===== */
     @media print {
@@ -1408,38 +1420,6 @@
     </div>
   </div>
 </div>
-          <div class="nest-stack">
-            <div class="nest-tier">
-              <span class="tier-meta">Tier 1 · Platform</span>
-              <h4>ExplainExplore — Platform Ecosystem</h4>
-              <p>
-                <strong>Stakeholders:</strong> Teachers, Learners, Parents, Leaders ·
-                <strong>Mission:</strong> connect tools + communication + inquiry ·
-                <strong>Vision:</strong> Integrated Human-AI Pedagogy.
-              </p>
-            </div>
-            <div class="nest-tier tier-2">
-              <span class="tier-meta">Tier 2 · Product</span>
-              <h4>ClassRecordCIES-OMR-AI v4.9 — Assessment Product</h4>
-              <p>
-                <strong>Stakeholders:</strong> Teachers, Learners, Advisers ·
-                <strong>Focus:</strong> OMR → Diagnostics → LAS → Closed-Loop.
-                No parent inquiry inside this product.
-              </p>
-            </div>
-            <div class="nest-tier tier-3">
-              <span class="tier-meta">Tier 3 · Platform Module</span>
-              <h4>NCPClassHub — Parent Inquiry &amp; Communication</h4>
-              <p>
-                Lives at the ExplainExplore level as a separate portal — keeping the
-                ClassRecordCIES product scope clean and honest. The v4.9 Copyright
-                Addendum stays accurate as-is.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
   </section>
 
   <!-- ================= CIES EXPLORER ================= -->
