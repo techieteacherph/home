@@ -2073,6 +2073,128 @@ document.addEventListener('DOMContentLoaded', function () {
     reveals.forEach(function (el) { el.classList.add('is-visible'); });
   }
 });
+<script>
+/* ============================================================
+   AUTO-HOME REDIRECT FOR BROKEN / EMPTY INTERNAL LINKS
+   - Intercepts clicks on same-origin <a href> links
+   - If the target is a known-empty route or fails a quick
+     reachability probe, falls back to the homepage (#home)
+   - External links, hash links, mailto:, tel:, and download
+     links are left untouched
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var HOME = '/';               // or '/#home' if you prefer the anchor
+  var HOME_ANCHOR = '#home';
+
+  // Routes known to have no content yet (extend as needed)
+  var EMPTY_ROUTES = [
+    '/blog',
+    '/blog/',
+    '/blog/do15s2026-sf9-to-mastersheet/',
+    '/blog/z-table-mistakes-grade-11/',
+    '/blog/offline-pwa-no-signal/'
+  ];
+
+  // Simple in-memory cache so we probe each URL once per session
+  var probed = Object.create(null);
+
+  function isSameOrigin(url) {
+    try { return new URL(url, location.href).origin === location.origin; }
+    catch (e) { return false; }
+  }
+
+  function isHashOnly(href) {
+    return !href || href.charAt(0) === '#';
+  }
+
+  function isSpecialScheme(href) {
+    return /^(mailto:|tel:|sms:|javascript:|data:)/i.test(href);
+  }
+
+  function isDownload(link) {
+    return link.hasAttribute('download');
+  }
+
+  function normalizePath(href) {
+    try { return new URL(href, location.href).pathname; }
+    catch (e) { return href; }
+  }
+
+  function goHome(reason) {
+    // Soft-fallback: scroll to hero if already on home, else navigate home
+    if (location.pathname === '/' || location.pathname === '/index.html') {
+      var hero = document.getElementById('home');
+      if (hero) {
+        hero.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', HOME_ANCHOR);
+      }
+    } else {
+      location.assign(HOME + HOME_ANCHOR);
+    }
+    if (reason) console.warn('[auto-home]', reason);
+  }
+
+  function probe(url, cb) {
+    if (probed[url] !== undefined) return cb(probed[url]);
+    // HEAD first; if blocked, fall back to GET with no-cors is not usable
+    // for status, so treat network error / 4xx / 5xx as "not available".
+    fetch(url, { method: 'HEAD', redirect: 'follow', cache: 'no-store' })
+      .then(function (res) {
+        // A 200 with an empty body or a redirect to a generic page is
+        // treated as "no content" only when status >= 400.
+        var ok = res.ok; // 200–299
+        probed[url] = ok;
+        cb(ok);
+      })
+      .catch(function () {
+        probed[url] = false;
+        cb(false);
+      });
+  }
+
+  document.addEventListener('click', function (ev) {
+    // Ignore modified clicks (new tab, download, etc.)
+    if (ev.defaultPrevented || ev.button !== 0 ||
+        ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+
+    var link = ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!link) return;
+
+    var href = link.getAttribute('href');
+    if (isHashOnly(href) || isSpecialScheme(href) || isDownload(link)) return;
+    if (!isSameOrigin(href)) return;
+
+    var path = normalizePath(href);
+
+    // 1) Known-empty route → go home immediately, no network wait
+    if (EMPTY_ROUTES.indexOf(path) !== -1) {
+      ev.preventDefault();
+      goHome('empty route: ' + path);
+      return;
+    }
+
+    // 2) Skip same-page hash navigations handled by the browser
+    if (link.hash && normalizePath(link.href) === location.pathname) return;
+
+    // 3) Probe reachability before allowing navigation
+    ev.preventDefault();
+    probe(link.href, function (ok) {
+      if (ok) {
+        location.assign(link.href);
+      } else {
+        goHome('unreachable: ' + link.href);
+      }
+    });
+  }, false);
+
+  // Also catch direct load of an empty route (e.g. user typed /blog)
+  if (EMPTY_ROUTES.indexOf(location.pathname) !== -1) {
+    // Let the page render briefly, then bounce home
+    setTimeout(function () { goHome('direct hit: ' + location.pathname); }, 50);
+  }
+})();
 </script>
 </body>
 </html>
